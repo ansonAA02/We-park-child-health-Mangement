@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>WePark</title>
+  <link rel="icon" type="image/gif" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="./assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <style>
+    body {
+      background-image: url(assets/img/background.png);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: cover;
+    }
+
+    label {
+      font-size: 125%;
+    }
+  </style>
+
+  <title>Wepark</title>
+</head>
+
+<body>
+
+  <div class="container">
+    <!--Logo-->
+    <div class="row justify-content-center m-5">
+      <a href="index.php" class="logo d-flex align-items-center w-auto">
+        <img src="assets/img/logo.svg" alt="">
+
+        <span class="d-none d-lg-block">WePark</span>
+
+      </a>
+
+    </div> <!--End of Logo-->
+    <!--Application form start-->
+    <div class="justify-content-center">
+      <div class="bg-light rounded p-5 w-75 mx-auto">
+
+        <form name="teacher_application" action="function/process_application.php" method="POST"
+          class="g-3 needs-validation row" novalidate>
+          <h5 class="card-title text-center fs-4">教師遊戲培訓申請</h5>
+          <div class="col-12"> <label for="school_name">學校名稱</label>
+            <input type="text" class="form-control" name="school_name" id="school_name" placeholder="" required>
+            <div class="invalid-feedback">
+              請輸入學校名稱
+            </div>
+          </div>
+
+          <div class="col-12 form-group">
+            <label for="school_mail" class="form-label">學校電郵</label>
+            <input type="email" class="form-control" name="school_mail" id="school_mail" value=""
+              placeholder="example@gmail.com" required>
+            <div class="invalid-feedback">
+              電郵格式不正確
+            </div>
+          </div>
+          <div class="col-6 form-group">
+            <label for="contact_person">聯絡人 </label>
+            <input type="text" class="form-control" name="contact_person" id="contact_person" placeholder="陳先生, 陳小姐"
+              required>
+            <div class="invalid-feedback">
+              請輸入聯絡人
+            </div>
+          </div>
+          <div class="col-6 form-group">
+            <label for="contact_phone">聯絡電話 </label>
+            <input type="text" class="form-control " name="contact_phone" id="contact_phone" placeholder="12345678"
+              pattern="\d{8}" required>
+            <div class="invalid-feedback">
+              請輸入香港的電話號碼
+            </div>
+          </div>
+          <div class="col-12 form-group">
+            <label for="venue">地點 </label>
+            <input type="text" class="form-control" name="venue" id="venue" placeholder="香港專業教育學院 沙田分校 幼兒教育中心" required>
+            <div class="invalid-feedback">
+              請輸入地點
+            </div>
+          </div>
+          <div class="col-4 form-group">
+            <label for="training_date">日期 </label>
+            <input type="date" class="form-control" name="training_date" id="training_date" min=""
+              placeholder="香港專業教育學院 沙田分校" required>
+            <div class="invalid-feedback">
+              請輸入日期
+            </div>
+          </div>
+          <div class="col-4 form-group">
+            <label for="start_time">開始時間 </label>
+            <input type="time" class="form-control" name="start_time" id="start_time" placeholder="香港專業教育學院 沙田分校"
+              required>
+            <div class="invalid-feedback">
+              請輸入早於結束時間的開始時間
+            </div>
+          </div>
+          <div class="col-4 form-group">
+            <label for="end_time">結束時間 </label>
+            <input type="time" class="form-control" name="end_time" id="end_time" placeholder="香港專業教育學院 沙田分校" required>
+            <div class="invalid-feedback">
+              請輸入晚於開始時間的結束時間
+            </div>
+          </div>
+
+
+          <div class="col-6 form-group">
+            <label for="no_of_people">教師人數 </label>
+            <input class="form-control" type="number" name="no_of_people" id="no_of_people" min="1" required />
+            <div class="invalid-feedback">
+              請輸入有效人數
+            </div>
+          </div>
+          <div class="form-group" id="program_group">
+            <label>欲參與培訓項目 (可選多於一項)</label><br>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" name="programs[]" value="自由遊戲" id="free_game" required>
+              <label class="form-check-label" for="free_game">自由遊戲</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" name="programs[]" value="角落遊戲" id="corner_game" required>
+              <label class="form-check-label" for="corner_game">角落遊戲</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" name="programs[]" value="建構遊戲" id="construct_game"
+                required>
+              <label class="form-check-label" for="construct_game">建構遊戲</label><br />
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" name="programs[]" value="大自然遊戲" id="natural_game"
+                required>
+              <label class="form-check-label" for="natural_game">大自然遊戲</label><br />
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" name="programs[]" value="遊戲評估" id="game_assessment"
+                id="finance_workshop" required>
+              <label class="form-check-label" for="game_assessment">遊戲評估
+              </label><br />
+            </div>
+          </div>
+          <input type="hidden" name="form" value="teacher_application" />
+          <button class="btn btn-primary col-12 mt-3" type="submit">提交</button>
+
+      </div>
+      </form>
+    </div>
+  </div>
+  </div>
+
+
+  <script src="./assets/script/form_validation.js">
+
+  </script>
+
+</body>
+
+</html>
