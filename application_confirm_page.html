@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>WePark</title>
+    <link rel="icon" type="image/gif" href="assets/img/logo.svg">
+    <link rel="stylesheet" href="./assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+
+    <style>
+        body {
+            background-image: url(assets/img/background.png);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        label {
+            font-size: 125%;
+        }
+    </style>
+    <script>
+        // Extract the new ID from the URL query parameter
+        var urlParams = new URLSearchParams(window.location.search);
+        var newID = urlParams.get('id');
+        if (newID == null || newID.length != 10) {
+            window.location.href = "./index.html"
+        } else {
+            fetch("./function/get_application.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ "application_id": newID })
+            })
+                .then((res) => res.text())
+                .then((data) => {
+                    console.log(data);
+
+
+                });
+
+        }
+    </script>
+    <title>Wepark</title>
+</head>
+
+</head>
+
+<body>
+    <div class="container">
+        <!--Logo-->
+        <div class="row justify-content-center m-5">
+            <a href="index.php" class="logo d-flex align-items-center w-auto">
+                <img src="assets/img/logo.svg" alt="">
+
+                <span class="d-none d-lg-block">WePark</span>
+
+            </a>
+
+        </div>
+
+        <div class="justify-content-center">
+            <div class="bg-light rounded p-5 w-75 mx-auto">
+                <h5 class="card-title text-center fs-4">非常感謝您的申請<br />你的申請正在處理中<br /> 以下是您的申請摘要<br /> 請儲存此摘要以備參考
+                </h5>
+
+
+
+
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
