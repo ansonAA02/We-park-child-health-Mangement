@@ -58,6 +58,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $selected_programs = json_encode($_POST['programs'], JSON_UNESCAPED_UNICODE);
     $status = "submitted";
     $currentDateTime = date('Y-m-d H:i:s');
+    
+    
     /*print_r($selected_programs);
     echo $currentDateTime;
     echo $newID;*/
@@ -183,7 +185,7 @@ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
     }
 
 
-    longInput($pdf, "申請類型: ", "本地社區及海外遊戲交流申請");
+    longInput($pdf, "申請類型: ", $typeInChinese);
     $pdf->Ln();
 
     longInput($pdf, "學校/團體名稱: ", $school_name);
@@ -201,7 +203,7 @@ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
     $pdf->Ln();
 
     shortInput($pdf, "人數: ", $number_of_people);
-    shortInput($pdf, "家長所屬級別: ", isset($_POST["grade"]) ? $_POST["grade"] : "N/A");
+    shortInput($pdf, "所屬級別: ", isset($_POST["grade"]) ? $_POST["grade"] : "N/A");
     $pdf->Ln();
 
     $programs = implode("/", $_POST["programs"]);
