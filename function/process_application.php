@@ -21,6 +21,7 @@ $newID = str_pad($maxId + 1, 10, '0', STR_PAD_LEFT);
 $school_name = $_POST['school_name'];
 $school_mail = $_POST['school_mail'];
 $contact_person = $_POST['contact_person'];
+
 $contact_phone = strval($_POST['contact_phone']);
 $venue = $_POST['venue'];
 $training_date = $_POST['training_date'];
@@ -31,12 +32,15 @@ $number_of_people = $_POST['no_of_people'];
 $selected_programs = json_encode($_POST['programs'], JSON_UNESCAPED_UNICODE);
 $status = "submitted";
 echo $selected_programs;
+
+// Create a prepared statement
+/*
 $sql = "INSERT INTO training_application (training_application_id, training_type, school_name, 
 school_mail, contact_person, contact_phone, belong_grade, `venue`, number_of_people, 
 training_date, training_start_time, training_end_time, training_programs,application_status)
 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
 
-// Create a prepared statement
+
 $stmt = $conn->prepare($sql);
 // Bind the parameters
 try {
@@ -73,4 +77,5 @@ if ($stmt->execute()) {
 
 // Close the prepared statement
 $stmt->close();
+*/
 ?>
