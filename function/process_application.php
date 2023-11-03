@@ -26,10 +26,10 @@ $venue = $_POST['venue'];
 $training_date = $_POST['training_date'];
 $start_time = strval($_POST['start_time']);
 $end_time = strval($_POST['end_time']);
-$grade = null; //$_POST['grade'];
+$grade = isset($_POST['grade']) ? $_POST['grade'] : null;
 $number_of_people = $_POST['no_of_people'];
 $selected_programs = json_encode($_POST['programs'], JSON_UNESCAPED_UNICODE);
-$status="submitted";
+$status = "submitted";
 echo $selected_programs;
 $sql = "INSERT INTO training_application (training_application_id, training_type, school_name, 
 school_mail, contact_person, contact_phone, belong_grade, `venue`, number_of_people, 
