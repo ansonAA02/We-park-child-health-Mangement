@@ -109,7 +109,20 @@
               echo '<i class="bi bi-circle"></i><span>Organization Management</span>
               </a>
             </li>
+
+            <!--new-->
             </ul>
+            <li class="nav-item">';
+            
+            if($_SERVER['SCRIPT_NAME']=='/FYP-WePark/staff/viewAlltheForm.php'){
+                echo ' <a class="nav-link" href="viewAlltheForm.php">';
+               }else{
+                echo '<a class="nav-link collapsed" href="viewAlltheForm.php">';
+               }
+                    echo'<i class="bi-graph-up-arrow"></i>
+                    <span>Report</span>
+                </a>
+            </li>
           </li><!-- End Icons Nav -->
         </ul>
     

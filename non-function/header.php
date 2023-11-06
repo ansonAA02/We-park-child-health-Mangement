@@ -1,4 +1,11 @@
 <style>
+	.barStyle{
+		background-color:#81C443;
+		margin: 10px;
+		border-radius:10px; 
+		width:150px; 
+		text-align:center;
+	}
     /* For screens with a maximum width of 1599px */
     @media only screen and (max-width: 1040px) {
       li {
@@ -24,7 +31,16 @@ echo '
 			<img src="assets/img/logo.svg" alt="" height="40" width="40">
 			<span class="d-none d-lg-block">WePark</span>
 		  </a>  
-		</div><!-- End Logo -->';
+		</div><!-- End Logo -->
+		<!-- NEW -->
+          <ul style="display:flex; list-style:none; margin: 10px;">
+            <li id="bar" class="barStyle" style="background-color: #00BBFF;"><a href="#" style="color: white;">兒童體驗</a></li>
+            <li id="bar" class="barStyle"><a href="teacher_training_form.html" style="color: white;">老師培訓</a> </li>
+            <li id="bar" class="barStyle"><a href="parent_training_form.html" style="color: white;">家長培訓</a></li>
+            <li id="bar" class="barStyle"><a href="communication_application_form.html" style="color:white;">本地社區及海外交流</a></li>
+            <!-- 添加其他导航链接 -->
+          </ul>  
+    <!-- NEW --> ';
 
 if (isset($_SESSION['email'])) {
 
