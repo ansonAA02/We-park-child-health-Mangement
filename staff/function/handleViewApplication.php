@@ -3,9 +3,27 @@ include 'conn.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $keyword = $_POST['keyword'];
+    $sql1 = "SELECT COUNT(training_application_id) as c FROM training_application";
+    $result1 = mysqli_query($conn, $sql1);
+    $data = mysqli_fetch_assoc($result1);
+    $count = $data['c'];
+    $page = isset($_GET['page']) ? (int) $_GET['page'] : 1;
 
 
-    $sql = "SELECT * FROM training_application WHERE 
+    $num = 8;
+
+    $total = ceil($count / $num);
+    if ($page <= 1) {
+        $page = 1;
+    }
+    if ($page >= $total) {
+        $page = $total;
+    }
+    $offset = ($page - 1) * $num;
+    $offset = $offset < 0 ? 0 : $offset;
+   
+
+    $sql = "SELECT * FROM training_application  LIMIT $offset, $num WHERE 
         training_application_id LIKE '%" . $keyword . "%' OR
         training_type LIKE '%" . $keyword . "%' OR
         school_name LIKE '%" . $keyword . "%' OR
