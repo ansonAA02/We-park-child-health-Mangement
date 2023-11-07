@@ -12,7 +12,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     require '../PHPMailer-master/src/Exception.php';
     require '../PHPMailer-master/src/PHPMailer.php';
     require '../PHPMailer-master/src/SMTP.php';
-    include './conn.php';
     require_once("../assets/vendor/tcpdf/tcpdf.php");
     session_start();
     date_default_timezone_set('Asia/Hong_Kong');
@@ -62,8 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             echo "OK";
             $verified = true;
         } else {
-            echo json_encode(["message" => "Verification code does not match."]);
-
+            echo "驗證碼不正確";
         }
     }
     // Assuming you have established a database connection
@@ -72,6 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
     if ($verified) {
+        include './conn.php';
         if ($_POST['form'] === "parent_application") {
             $type = "Parent";
             $typeInChinese = "家長遊戲培訓";
@@ -585,6 +584,7 @@ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
             $mail->addStringAttachment($pdfContent, "WePark-Application-$newID.pdf", 'base64', 'application/pdf');
             $mail->send();
 
+            header("Location:../application_confirm_page.html");
         } catch (Exception $e) {
             echo $e;
         }

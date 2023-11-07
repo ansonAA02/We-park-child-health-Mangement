@@ -7,6 +7,10 @@
   <title>WePark</title>
   <link rel="icon" type="image/gif" href="assets/img/logo.svg">
   <link rel="stylesheet" href="./assets/vendor/bootstrap/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="./assets/vendor/bootstrap/js/bootstrap.min.js"> </script>
+
+
   <link rel="stylesheet" href="./assets/css/style.css">
 
   <style>
@@ -20,6 +24,14 @@
     label {
       font-size: 125%;
     }
+    .modal {
+            width: 500px;
+            height: 500px;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
   </style>
 
   <title>Wepark</title>
@@ -42,8 +54,7 @@
     <div class="justify-content-center">
       <div class="bg-light rounded p-5 w-75 mx-auto">
 
-        <form name="parent_application" action="function/process_application.php" method="POST"
-          class="g-3 needs-validation row" novalidate>
+        <form name="parent_application" id="application_form" class="g-3 needs-validation row" novalidate>
           <h5 class="card-title text-center fs-4">家長遊戲培訓申請</h5>
           <div class="col-12"> <label for="school_name">學校名稱</label>
             <input type="text" class="form-control" name="school_name" id="school_name" placeholder="" required>
@@ -146,16 +157,45 @@
           <input type="hidden" name="form" value="parent_application" />
           <button class="btn btn-primary col-12 mt-3" type="submit">提交</button>
 
+        </form>
+
+        <!-- Verification Modal -->
+        <div class="modal fade" id="verificationModal" tabindex="-1" role="dialog"
+          aria-labelledby="verificationModalLabel" aria-hidden="true">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="verificationModalLabel">請輸入傳送到電郵的驗證碼以提交申請</h5>
+              </div>
+              <div class="modal-body">
+                <form id="verification_form" novalidate>
+                  <div class="form-group">
+                    <input type="text" class="form-control" name="verification_code" id="verification_code"
+                      placeholder="驗證碼" required>
+                      <div id="verificaiton-invalid-feedback">
+
+                      </div>
+                  </div>
+
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal"
+                  id="verification-cancel-btn">取消</button>
+                <button type="submit" class="btn btn-primary" id="btnVerification">提交</button>
+              </div>
+              </form>
+            </div>
+          </div>
+        </div>
       </div>
-      </form>
     </div>
   </div>
   </div>
 
 
   <script src="./form_validation.js">
-
   </script>
+
 
 </body>
 

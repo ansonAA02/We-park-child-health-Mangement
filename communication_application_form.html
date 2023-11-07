@@ -7,13 +7,10 @@
     <title>WePark</title>
     <link rel="icon" type="image/gif" href="assets/img/logo.svg">
     <link rel="stylesheet" href="./assets/vendor/bootstrap/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="./assets/vendor/bootstrap/js/bootstrap.min.js"> </script>
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
-        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
-        crossorigin="anonymous"></script>
+
+
 
     <link rel="stylesheet" href="./assets/css/style.css">
 
@@ -41,6 +38,7 @@
     </style>
 
     <title>Wepark</title>
+
 </head>
 
 <body>
@@ -174,12 +172,12 @@
                                 <h5 class="modal-title" id="verificationModalLabel">請輸入傳送到電郵的驗證碼以提交申請</h5>
                             </div>
                             <div class="modal-body">
-                                <form id="verification_form">
+                                <form class="" id="verification_form" novalidate>
                                     <div class="form-group">
                                         <input type="text" class="form-control" name="verification_code"
                                             id="verification_code" placeholder="驗證碼" required>
-                                        <div class="invalid-feedback">
-                                            請輸入驗證碼
+                                        <div id="verificaiton-invalid-feedback">
+
                                         </div>
                                     </div>
 
@@ -187,7 +185,7 @@
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-secondary" data-dismiss="modal"
                                     id="verification-cancel-btn">取消</button>
-                                <button type="submit" class="btn btn-primary">提交</button>
+                                <button type="submit" class="btn btn-primary" id="btnVerification">提交</button>
                             </div>
                             </form>
                         </div>
@@ -198,62 +196,9 @@
         </div>
     </div>
     </div>
+    </div>
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-
-    <script src="./form_validation.js">
-
-    </script>
-    <script>
-        $(document).ready(function () {
-            var application_form = document.getElementById("application_form");
-
-            $("#application_form").on("submit", function (event) {
-                event.preventDefault();
-                // if (application_form.checkValidity()) {
-                // pop up the verification code
-                let form_data = new FormData();
-                $('#verificationModal').modal('show');
-                form_data.append("set_verification_code", true);
-                form_data.append("school_mail", document.getElementById("school_mail").value);
-
-                fetch("./function/process_application.php", {
-                    method: "POST",
-                    body: form_data
-                }).then(function (res) {
-                    return res.text();
-                }).then(function (data) {
-                    console.log(data)
-                }).catch(function (error) {
-                    console.log(error)
-                })
-
-            })
-            document.getElementById("verification-cancel-btn").addEventListener("click", function () {
-                $('#verificationModal').modal('hide');
-            })
-
-            document.getElementById("verification_form").addEventListener("submit", function (event) {
-                event.preventDefault();
-                let form_data = new FormData(application_form)
-                form_data.append("verifying", true);
-                form_data.append("code", document.getElementById("verification_code").value)
-                fetch("./function/process_application.php", {
-                    method: "POST",
-                    body: form_data
-                }).then(function (res) {
-
-                  return  res.text();
-
-                }).then(function (data) {
-                    console.log(data)
-                }).catch(function (error) {
-                    console.log(error)
-                })
-            })
-        })
-    </script>
+    <script type="text/javascript" src="./form_validation.js"></script>
 
 </body>
 
