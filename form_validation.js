@@ -1,4 +1,6 @@
 //Disable dates before today
+
+
 var date = new Date();
 var tdate = date.getDate() + 1;
 var month = date.getMonth() + 1;
@@ -71,4 +73,69 @@ end_time_input.addEventListener('input', function () {
         start_time_input.value = '';
     }
 });
-//END~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+$(document).ready(function () {
+
+    var application_form = document.getElementById("application_form");
+
+    $("#application_form").on("submit", function (event) {
+        event.preventDefault();
+        if (application_form.checkValidity()) {
+            // pop up the verification code
+            let form_data = new FormData();
+            $('#verificationModal').modal('show');
+
+            form_data.append("set_verification_code", true);
+            form_data.append("school_mail", document.getElementById("school_mail").value);
+            fetch("./function/process_application.php", {
+                method: "POST",
+                body: form_data
+            }).then(function (res) {
+                return res.text();
+            }).then(function (data) {
+                console.log(data)
+            }).catch(function (error) {
+                console.log(error)
+            })
+        }
+    })
+
+    document.getElementById("verification-cancel-btn").addEventListener("click", function () {
+        $('#verificationModal').modal('hide');
+    })
+
+    document.getElementById("verification_form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        let invalid_feedback = document.getElementById("verificaiton-invalid-feedback");
+
+        if (!event.target.checkValidity()) {
+            invalid_feedback.classList.add("text-danger")
+            invalid_feedback.innerHTML = "請輸入驗證碼";
+        }
+
+        if (event.target.checkValidity()) {
+            $("#btnVerification").html("");
+            $("#btnVerification").append(`<div class="spinner-border spinner-border-sm" role="status">
+        <span class="sr-only"></span>
+      </div>`);
+
+            let form_data = new FormData(application_form)
+            form_data.append("verifying", true);
+            form_data.append("code", document.getElementById("verification_code").value)
+            fetch("./function/process_application.php", {
+                method: "POST",
+                body: form_data
+            }).then(function (res) {
+                if (res.redirected) {
+                    window.location.href = res.url;
+                } else {
+                    return res.text();
+                }
+            }).then(function (data) {
+                $("#btnVerification").html("提交");
+                invalid_feedback.innerHTML = data;
+            }).catch(function (error) {
+                console.log(error)
+            })
+        }
+    })
+})

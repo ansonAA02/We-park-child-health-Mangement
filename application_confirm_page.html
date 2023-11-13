@@ -21,29 +21,7 @@
             font-size: 125%;
         }
     </style>
-    <script>
-        // Extract the new ID from the URL query parameter
-        var urlParams = new URLSearchParams(window.location.search);
-        var newID = urlParams.get('id');
-        if (newID == null || newID.length != 10) {
-            window.location.href = "./index.html"
-        } else {
-            fetch("./function/get_application.php", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ "application_id": newID })
-            })
-                .then((res) => res.text())
-                .then((data) => {
-                    console.log(data);
 
-
-                });
-
-        }
-    </script>
     <title>Wepark</title>
 </head>
 
@@ -64,11 +42,8 @@
 
         <div class="justify-content-center">
             <div class="bg-light rounded p-5 w-75 mx-auto">
-                <h5 class="card-title text-center fs-4">非常感謝您的申請<br />你的申請正在處理中<br /> 以下是您的申請摘要<br /> 請儲存此摘要以備參考
+                <h5 class="card-title text-center fs-4">非常感謝您的申請<br />你的申請正在處理中<br />申請摘要已經寄在你的電郵了
                 </h5>
-
-
-
 
             </div>
         </div>

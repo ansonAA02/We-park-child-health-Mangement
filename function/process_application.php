@@ -9,227 +9,261 @@ use PHPMailer\PHPMailer\Exception;
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-
     require '../PHPMailer-master/src/Exception.php';
     require '../PHPMailer-master/src/PHPMailer.php';
     require '../PHPMailer-master/src/SMTP.php';
-
-
-    include './conn.php';
     require_once("../assets/vendor/tcpdf/tcpdf.php");
+    session_start();
     date_default_timezone_set('Asia/Hong_Kong');
 
+    function mail_setting()
+    {
+        $mail = new PHPMailer(true);
+        $mail->IsSMTP();
+        $mail->Host = 'smtp.gmail.com';
+        $mail->isHTML(true);
+        $mail->SMTPAuth = true;
+        $mail->Username = 'program114105.4915m.test@gmail.com';
+        $mail->Password = 'albqpowclifuhfam';
+        $mail->SMTPSecure = 'ssl';
+        $mail->Port = '465';
+        $mail->setFrom('program114105.4915m.test@gmail.com');
+        $mail->CharSet = "GB2312"; //utf-8;
+        $mail->headers = "Content-type: text/plain; charset=utf-8\r\n";
+        return $mail;
+    }
+    //verify 
+    $verified = false;
+    if (isset($_POST["set_verification_code"]) && $_POST["set_verification_code"] === "true") {
+        try {
+            $code = str_pad(mt_rand(1, 999999), 6, 0, STR_PAD_LEFT);
+            $school_mail = trim($_POST['school_mail']);
+            $_SESSION['code'] = $code;
+
+            $mail = mail_setting();
+
+            $subject = "We Park通知: 申請驗證碼 ";
+            $mail->Subject = "=?UTF-8?B?" . base64_encode($subject) . "?=";
+            $mail->addAddress($school_mail, "applicant");
+            $body = $code;
+            $mail->Body = $body;
+            $mail->send();
+            echo 'Email sent successfully!';
+            // sleep(1800);
+            //unset($_SESSION['code']);
+        } catch (Exception $e) {
+            echo $e->getMessage();
+        }
+    }
+
+    if (isset($_POST['verifying']) && $_POST['verifying'] === "true") {
+        if (isset($_POST['code']) && $_SESSION['code'] === trim($_POST['code'])) {
+            echo "OK";
+            $verified = true;
+        } else {
+            echo "驗證碼不正確";
+        }
+    }
     // Assuming you have established a database connection
     //print_r($_POST);
     //echo "\n";
-    if ($_POST['form'] === "parent_application") {
-        $type = "Parent";
-        $typeInChinese = "家長遊戲培訓";
-    } else if ($_POST['form'] === "teacher_application") {
-        $type = "Teacher";
-        $typeInChinese = "教師遊戲培訓";
-    } else {
-        $type = "Communication";
-        $typeInChinese = "本地社區及海外遊戲交流";
-    }
-    $maxIdQuery = "SELECT MAX(training_application_id) AS max_id FROM training_application";
-    $maxIdResult = mysqli_query($conn, $maxIdQuery);
 
-    $rc = $maxIdResult->fetch_assoc();
 
-    if ($rc["max_id"] !== null) {
-        $maxId = substr($rc['max_id'], 1);
-        $newID = "T" . str_pad($maxId + 1, 10, '0', STR_PAD_LEFT);
-        // Retrieve the form data
-        $newID = "T" . str_pad($maxId + 1, 10, '0', STR_PAD_LEFT);
-    } else {
-        $newID = "T0000000001";
-    }
-    $school_name = trim($_POST['school_name']);
-    $school_mail = trim($_POST['school_mail']);
-    $contact_person = trim($_POST['contact_person']);
-    $contact_phone = trim(strval($_POST['contact_phone']));
-    $venue = trim($_POST['venue']);
-    $training_date = trim($_POST['training_date']);
-    $start_time = trim(strval($_POST['start_time']));
-    $end_time = trim(strval($_POST['end_time']));
-    $grade = isset($_POST['grade']) ? $_POST['grade'] : null;
-    $number_of_people = trim($_POST['no_of_people']);
-    $selected_programs = json_encode($_POST['programs'], JSON_UNESCAPED_UNICODE);
-    $status = "submitted";
-    $currentDateTime = date('Y-m-d H:i:s');
-    
-    
-    /*print_r($selected_programs);
-    echo $currentDateTime;
-    echo $newID;*/
-    // Create a prepared statement
+    if ($verified) {
+        include './conn.php';
+        if ($_POST['form'] === "parent_application") {
+            $type = "Parent";
+            $typeInChinese = "家長遊戲培訓";
+        } else if ($_POST['form'] === "teacher_application") {
+            $type = "Teacher";
+            $typeInChinese = "教師遊戲培訓";
+        } else {
+            $type = "Communication";
+            $typeInChinese = "本地社區及海外遊戲交流";
+        }
+        $maxIdQuery = "SELECT MAX(training_application_id) AS max_id FROM training_application";
+        $maxIdResult = mysqli_query($conn, $maxIdQuery);
 
-    $sql = "INSERT INTO training_application (training_application_id, training_type, school_name, 
+        $rc = $maxIdResult->fetch_assoc();
+
+        if ($rc["max_id"] !== null) {
+            $maxId = substr($rc['max_id'], 1);
+            $newID = "T" . str_pad($maxId + 1, 10, '0', STR_PAD_LEFT);
+            // Retrieve the form data
+            $newID = "T" . str_pad($maxId + 1, 10, '0', STR_PAD_LEFT);
+        } else {
+            $newID = "T0000000001";
+        }
+        $school_name = trim($_POST['school_name']);
+        $school_mail = trim($_POST['school_mail']);
+        $contact_person = trim($_POST['contact_person']);
+        $contact_phone = trim(strval($_POST['contact_phone']));
+        $venue = trim($_POST['venue']);
+        $training_date = trim($_POST['training_date']);
+        $start_time = trim(strval($_POST['start_time']));
+        $end_time = trim(strval($_POST['end_time']));
+        $grade = isset($_POST['grade']) ? $_POST['grade'] : null;
+        $number_of_people = trim($_POST['no_of_people']);
+        $selected_programs = json_encode($_POST['programs'], JSON_UNESCAPED_UNICODE);
+        $status = "submitted";
+        $currentDateTime = date('Y-m-d H:i:s');
+
+
+        /*print_r($selected_programs);
+        echo $currentDateTime;
+        echo $newID;*/
+        // Create a prepared statement
+
+        $sql = "INSERT INTO training_application (training_application_id, training_type, school_name, 
 school_mail, contact_person, contact_phone, belong_grade, `venue`, number_of_people, 
 training_date, training_start_time, training_end_time, training_programs,application_status,application_datetime)
 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
 
 
-    $stmt = $conn->prepare($sql);
-    if (!$stmt) {
-        echo 'Error preparing statement: ' . $conn->error;
-    } else {
-        // Bind the parameters
-        try {
-            $stmt->bind_param(
-                "ssssssssissssss",
-                $newID,
-                $type,
-                $school_name,
-                $school_mail,
-                $contact_person,
-                $contact_phone,
-                $grade,
-                $venue,
-                $number_of_people,
-                $training_date,
-                $start_time,
-                $end_time,
-                $selected_programs,
-                $status,
-                $currentDateTime
-            );
-        } catch (Exception $e) {
-            echo 'Error: ' . $e->getMessage();
+        $stmt = $conn->prepare($sql);
+        if (!$stmt) {
+            echo 'Error preparing statement: ' . $conn->error;
+        } else {
+            // Bind the parameters
+            try {
+                $stmt->bind_param(
+                    "ssssssssissssss",
+                    $newID,
+                    $type,
+                    $school_name,
+                    $school_mail,
+                    $contact_person,
+                    $contact_phone,
+                    $grade,
+                    $venue,
+                    $number_of_people,
+                    $training_date,
+                    $start_time,
+                    $end_time,
+                    $selected_programs,
+                    $status,
+                    $currentDateTime
+                );
+            } catch (Exception $e) {
+                echo 'Error: ' . $e->getMessage();
+            }
         }
-    }
 
 
-    // Execute the prepared statement
-    $stmt->execute();
+        // Execute the prepared statement
+        $stmt->execute();
 
-    // Close the prepared statement
-    $stmt->close();
-
-
-
-    $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
-    $logo = './logo.svg';
-
-    $pdf->setPrintHeader(false);
-    $pdf->setPrintFooter(false);
-    $pdf->AddPage();
-    $pdf->Rect(
-        0,
-        0,
-        $pdf->getPageWidth(),
-        $pdf->getPageHeight(),
-        'DF',
-        "",
-        array(248, 249, 250)
-    );
+        // Close the prepared statement
+        $stmt->close();
 
 
-    $font = 'kozminproregular';
 
-    $pdf->SetFont($font, 'B', 13);
-    $pdf->Cell(0, 15, '香港專業教育學院 (沙田)', false, true, 'L', 0, '', false, 'M', 'M');
-    $pdf->ImageSVG('../assets/img/VTC.svg', $x = 165, $y = 5, $w = 40, $h = 20);
+        $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
+        $logo = './logo.svg';
+
+        $pdf->setPrintHeader(false);
+        $pdf->setPrintFooter(false);
+        $pdf->AddPage();
+        $pdf->Rect(
+            0,
+            0,
+            $pdf->getPageWidth(),
+            $pdf->getPageHeight(),
+            'DF',
+            "",
+            array(248, 249, 250)
+        );
 
 
-    $pdf->SetFont($font, '', 11);
+        $font = 'kozminproregular';
 
-    $pdf->Cell(0, 5, '幼兒、長者及社會服務系 幼兒教育中心 新界沙田源禾路 009 室', false, true, 'L', 0, '', false, 'M', 'M');
+        $pdf->SetFont($font, 'B', 13);
+        $pdf->Cell(0, 15, '香港專業教育學院 (沙田)', false, true, 'L', 0, '', false, 'M', 'M');
+        $pdf->ImageSVG('../assets/img/VTC.svg', $x = 165, $y = 5, $w = 40, $h = 20);
 
-    $html = ' <div>
+
+        $pdf->SetFont($font, '', 11);
+
+        $pdf->Cell(0, 5, '幼兒、長者及社會服務系 幼兒教育中心 新界沙田源禾路 009 室', false, true, 'L', 0, '', false, 'M', 'M');
+
+        $html = ' <div>
     <img src="../assets/img/logo.svg" style="width:12px;height:12px;">
     <span style="vertical-align: middle;">WePark</span>
     </div>';
 
 
-    $pdf->writeHTML($html, true, false, true, false, '');
-    $pdf->ln(5);
-    $pdf->SetFont($font, '', 9);
-    $pdf->Cell(50, 5, '電話: 2256 7479', false, false, 'L', 0, '', false, 'M', 'M');
-    $pdf->Cell(0, 5, '電郵: CECTL@vtc.edu.hk', false, true, '', 0, '', false, 'M', 'M');
-    //$pdf->Cell(0, 5, '傳真:  22567460', false, true, 'R', 0, '', false, 'M', 'M');
+        $pdf->writeHTML($html, true, false, true, false, '');
+        $pdf->ln(5);
+        $pdf->SetFont($font, '', 9);
+        $pdf->Cell(50, 5, '電話: 2256 7479', false, false, 'L', 0, '', false, 'M', 'M');
+        $pdf->Cell(0, 5, '電郵: CECTL@vtc.edu.hk', false, true, '', 0, '', false, 'M', 'M');
+        //$pdf->Cell(0, 5, '傳真:  22567460', false, true, 'R', 0, '', false, 'M', 'M');
 
-    $pdf->Line(10, 35, 200, 35);
-    $pdf->ln(8);
+        $pdf->Line(10, 35, 200, 35);
+        $pdf->ln(8);
 
-    $pdf->Cell(0, 8, '申請日期時間: ' . $currentDateTime, false, true, 'R', 0, '', false, 'M', 'M');
-    $pdf->Cell(0, 5, '申請編號: ' . $newID, false, true, 'R', 0, '', false, 'M', 'M');
+        $pdf->Cell(0, 8, '申請日期時間: ' . $currentDateTime, false, true, 'R', 0, '', false, 'M', 'M');
+        $pdf->Cell(0, 5, '申請編號: ' . $newID, false, true, 'R', 0, '', false, 'M', 'M');
 
-    $pdf->ln(5);
-    $pdf->SetFont($font, 'B', 24);
+        $pdf->ln(5);
+        $pdf->SetFont($font, 'B', 24);
 
-    $pdf->Cell(0, 24, '申請摘要', false, true, 'C', 0, '', false, 'M', 'M');
-
-
-
-    // table setting
-    $pdf->SetFont($font, '', 11);
-    $pdf->setCellPadding(5, 0, 0, true);
-    $headerColor = array(211, 211, 211);
-
-    function longInput($pdf, $title, $data)
-    {
-
-        $pdf->SetFillColor(211, 211, 211);
-        $pdf->Cell(40, 10, $title, true, false, 'C', true);
-        $pdf->SetFillColor(255, 255, 255);
-        $pdf->Cell(150, 10, $data, true, false, '', true);
-    }
-    function shortInput($pdf, $title, $data)
-    {
-        $pdf->SetFillColor(211, 211, 211);
-        $pdf->Cell(40, 10, $title, true, false, 'C', true);
-        $pdf->SetFillColor(255, 255, 255);
-        $pdf->Cell(55, 10, $data, true, false, 'L', true);
-    }
-
-
-    longInput($pdf, "申請類型: ", $typeInChinese);
-    $pdf->Ln();
-
-    longInput($pdf, "學校/團體名稱: ", $school_name);
-    $pdf->Ln();
-
-    longInput($pdf, "學校/團體電郵: ", $school_mail);
-    $pdf->Ln();
-
-    shortInput($pdf, "聯絡人: ", $contact_person);
-    shortInput($pdf, "聯絡電話: ", $contact_phone);
-    $pdf->Ln();
-
-    shortInput($pdf, "日期: (日/月/年): ", $training_date);
-    shortInput($pdf, "時段: ", $start_time . " 至 " . $end_time);
-    $pdf->Ln();
-
-    shortInput($pdf, "人數: ", $number_of_people);
-    shortInput($pdf, "所屬級別: ", isset($_POST["grade"]) ? $_POST["grade"] : "N/A");
-    $pdf->Ln();
-
-    $programs = implode("/", $_POST["programs"]);
-
-
-    longInput($pdf, "欲參與培訓項目: ", $programs);
-
-    $pdf->Ln();
-
-
-    $pdf->Output($newID . '.pdf', 'I');
-
-    $mail = new PHPMailer(true);
-
-    $mail->isSMTP();
-    $mail->Host = 'smtp.gmail.com';
-    $mail->SMTPAuth = true;
-    $mail->Username = 'program114105.4915m.test@gmail.com';
-    $mail->Password = 'albqpowclifuhfam';
-    $mail->SMTPSecure = 'ssl';
-    $mail->Port = '465';
+        $pdf->Cell(0, 24, '申請摘要', false, true, 'C', 0, '', false, 'M', 'M');
 
 
 
-    $mail->isHTML(true);
-    $body = "
+        // table setting
+        $pdf->SetFont($font, '', 11);
+        $pdf->setCellPadding(5, 0, 0, true);
+        $headerColor = array(211, 211, 211);
+
+        function longInput($pdf, $title, $data)
+        {
+
+            $pdf->SetFillColor(211, 211, 211);
+            $pdf->Cell(40, 10, $title, true, false, 'C', true);
+            $pdf->SetFillColor(255, 255, 255);
+            $pdf->Cell(150, 10, $data, true, false, '', true);
+        }
+        function shortInput($pdf, $title, $data)
+        {
+            $pdf->SetFillColor(211, 211, 211);
+            $pdf->Cell(40, 10, $title, true, false, 'C', true);
+            $pdf->SetFillColor(255, 255, 255);
+            $pdf->Cell(55, 10, $data, true, false, 'L', true);
+        }
+
+
+        longInput($pdf, "申請類型: ", $typeInChinese);
+        $pdf->Ln();
+
+        longInput($pdf, "學校/團體名稱: ", $school_name);
+        $pdf->Ln();
+
+        longInput($pdf, "學校/團體電郵: ", $school_mail);
+        $pdf->Ln();
+
+        shortInput($pdf, "聯絡人: ", $contact_person);
+        shortInput($pdf, "聯絡電話: ", $contact_phone);
+        $pdf->Ln();
+
+        shortInput($pdf, "日期: (日/月/年): ", $training_date);
+        shortInput($pdf, "時段: ", $start_time . " 至 " . $end_time);
+        $pdf->Ln();
+
+        shortInput($pdf, "人數: ", $number_of_people);
+        shortInput($pdf, "所屬級別: ", isset($_POST["grade"]) ? $_POST["grade"] : "N/A");
+        $pdf->Ln();
+
+        $programs = implode("/", $_POST["programs"]);
+
+
+        longInput($pdf, "欲參與培訓項目: ", $programs);
+
+        $pdf->Ln();
+
+
+        $body = "
     <!DOCTYPE html>
 
 <head>
@@ -530,30 +564,30 @@ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
 
     ";
 
-    try {
-        $mail->CharSet = "GB2312"; //utf-8;
-        $mail->headers = "Content-type: text/plain; charset=utf-8\r\n";
-        $mail->setFrom('program114105.4915m.test@gmail.com');
+        try {
+            //$mail->addAddress($_SESSION['email']);
+            /*
+            $mail->AddCC('210126119@stu.vtc.edu.hk', 'user 1');
+            $mail->AddCC('iamgodwys@gmail.com', 'user 2');*/
 
-        //$mail->addAddress($_SESSION['email']);
-        /*
-        $mail->AddCC('210126119@stu.vtc.edu.hk', 'user 1');
-        $mail->AddCC('iamgodwys@gmail.com', 'user 2');*/
+            // $mail->AddBCC("220076736@stu.vtc.edu.hk", "user1");
+            //$mail->AddBCC("xyz@gmail.com","user2");
+            $pdfContent = $pdf->Output("$newID", "S");
 
-        // $mail->AddBCC("220076736@stu.vtc.edu.hk", "user1");
-        //$mail->AddBCC("xyz@gmail.com","user2");
 
-        $subject = "We Park通知: $typeInChinese 已遞交申請-申請編號: $newID ";
-        $mail->Subject = "=?UTF-8?B?" . base64_encode($subject) . "?=";
-        $mail->addAddress($school_mail, "applicant");
-        $mail->Body = $body;
-        $pdfContent = $pdf->Output($newID . '.pdf', "S");
-        $mail->addStringAttachment($pdfContent, $newID . '.pdf');
-        $mail->send();
+            $mail = mail_setting();
+            $subject = "We Park通知: $typeInChinese 已遞交申請-申請編號: $newID ";
+            $mail->addAddress($school_mail, "applicant");
+            $mail->Body = $body;
+            $mail->Subject = "=?UTF-8?B?" . base64_encode($subject) . "?=";
+            $mail->Body = $body;
+            $mail->addStringAttachment($pdfContent, "WePark-Application-$newID.pdf", 'base64', 'application/pdf');
+            $mail->send();
 
-    } catch (Exception $e) {
-        echo "<script>alert(." . $mail->ErrorInfo . ")</script>";
+            header("Location:../application_confirm_page.html");
+        } catch (Exception $e) {
+            echo $e;
+        }
     }
-
 }
 ?>
