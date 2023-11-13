@@ -54,7 +54,7 @@
             /* 最大宽度 */
             margin-right: 250px;
             /* 向右移动 50px */
-
+            
 
 
         }
@@ -87,7 +87,7 @@
             /* 圆角按钮 */
             cursor: pointer;
             /* 鼠标悬停时显示手型光标 */
-
+            
         }
 
         .viewDetail:hover {
@@ -175,57 +175,9 @@
                 $("body").removeClass("no-scroll");
             })
 
-            $("#search").on("input", function () {
+            $("#search").on("input", function() {
                 var inputValue = $(this).val();
             });
-            $("#search").on("input", function () {
-                var inputValue = $(this).val();
-
-                var dataToSend = {
-                    keyword: inputValue
-                };
-
-                $.ajax({
-                    type: "POST", // 使用 POST 请求
-                    url: "function/handleViewApplication.php",
-                    data: dataToSend,
-                    dataType: "json", // 声明预期的响应数据类型为 JSON
-                    success: function (data) {
-                        $("#formTable").html("");
-
-                        $.each(data, function (index, row) {
-                            // 将每行数据插入表格
-                            var newRow = "<tr>";
-                            newRow += "<td>" + row.training_application_id + "</td>";
-                            newRow += "<td>" + row.training_type + "</td>";
-                            newRow += "<td>" + row.school_name + "</td>";
-                            newRow += "<td>" + row.school_mail + "</td>";
-                            newRow += "<td>" + row.contact_person + "</td>";
-                            newRow += "<td>" + row.contact_phone + "</td>";
-                            newRow += "<td>" + row.application_status + "</td>";
-                            newRow += "<td><button class='viewDetail' value='" + row.training_application_id + "'>View Detail</button></td>";
-                            newRow += "</tr>"
-                            $("#formTable").append(newRow);
-
-                            $(".viewDetail").click(function () {
-                                var formid = $(this).val();
-                                $("body").addClass("no-scroll");
-                                $("#" + formid).css('display', 'block');
-                                var overlay = document.getElementById("overlay");
-                                overlay.style.display = "block";
-                                overlay.addEventListener("click", function (event) {
-                                    event.stopPropagation();
-                                });
-                            });
-                        });
-                    },
-                    error: function (xhr, status, error) {
-                        console.error("Error: " + error);
-                    }
-                });
-
-            });
-
 
         });
     </script>
@@ -239,10 +191,8 @@
 
         <center>
             <table>
-                <tr>
-                    <td colspan="8"> <input type=text id="search" class=form-control value="" placeholder="search..">
-                    </td>
-                </tr>
+                <tr><td colspan="8"> <input type=text id="search" class=form-control
+                        value="" placeholder="search.."></td></tr>
                 <tr>
                     <th>Training Application ID</th>
                     <th>Training Type</th>
@@ -252,29 +202,12 @@
                     <th>Contact Phone</th>
                     <th>Application Status</th>
                     <th>Detail</th>
-
+                   
                 </tr>
 
                 <?php
-                $sql1 = "SELECT COUNT(training_application_id) as c FROM training_application";
-                $result1 = mysqli_query($conn, $sql1);
-                $data = mysqli_fetch_assoc($result1);
-                $count = $data['c'];
-                $page = isset($_GET['page']) ? (int) $_GET['page'] : 1;
 
-
-                $num = 8;
-
-                $total = ceil($count / $num);
-                if ($page <= 1) {
-                    $page = 1;
-                }
-                if ($page >= $total) {
-                    $page = $total;
-                }
-                $offset = ($page - 1) * $num;
-                $offset = $offset < 0 ? 0 : $offset;
-                $sql = "SELECT * FROM training_application LIMIT $offset, $num";
+                $sql = "SELECT * FROM training_application";
                 $result = $conn->query($sql);
 
                 if ($result->num_rows > 0) {
@@ -294,17 +227,8 @@
                     echo "0 results";
                 }
                 ?>
-                <tr id="formTable">
-                </tr>
+
             </table>
-            <?php
-            echo '<center><tr><td colspan="5"><a href="viewAllthrForm.php?page=1" class="btn btn-primary">
-                <i class="bi bi-chevron-bar-left"></i></a>  <a href="viewAlltheForm.php?page=' . ($page - 1) . '" class="btn btn-primary">
-                <i class="bi bi-chevron-left"></i></a>   <a href="viewAlltheForm.php?page=' . ($page + 1) . '" class="btn btn-primary">
-                <i class="bi bi-chevron-right"></i></a>  <a href="viewAlltheForm.php?page=' . $total . '" class="btn btn-primary">
-                <i class="bi bi-chevron-bar-right"></i></a></td></tr></center>';
-            echo "<center>Current Page: $page   Total Pages: $total<center>";
-            ?>
     </div>
 
     </center>
@@ -436,6 +360,10 @@
                     </select>
                     <input type="hidden" name="form" value="teacher_application" />
                     <input type="hidden" name="applicationId" value="<?php echo $row['training_application_id']; ?>" />
+
+                    <input type="hidden" name="trainType" value="<?php echo $row['training_type']; ?>" />
+                    <input type="hidden" name="application_datetime" value="<?php echo $row['application_datetime']; ?>" />
+
                     <button class="btn btn-primary col-12 mt-3" type="submit">更新</button>
 
                     </div>
@@ -582,6 +510,10 @@
 
                     <input type="hidden" name="form" value="teacher_application" />
                     <input type="hidden" name="applicationId" value="<?php echo $row['training_application_id']; ?>" />
+
+                    <input type="hidden" name="trainType" value="<?php echo $row['training_type']; ?>" />
+                    <input type="hidden" name="application_datetime" value="<?php echo $row['application_datetime']; ?>" />
+
                     <button class="btn btn-primary col-12 mt-3" type="submit">更新</button>
 
                     </div>
@@ -599,7 +531,7 @@
                 ?>
                 <form name="teacher_application" action="function/updateApplicationForm.php" method="POST"
                     class="g-3 needs-validation row" novalidate>
-                    <h5 class="card-title text-center fs-4">教師遊戲培訓申請</h5>
+                    <h5 class="card-title text-center fs-4">本地社區及海外遊戲交流申請</h5>
                     <h5 class="card-title text-center fs-4">
                         <?php echo $row['training_application_id']; ?>
                     </h5>
@@ -607,7 +539,7 @@
                         <input type="text" class="form-control" name="school_name" id="school_name" placeholder=""
                             value="<?php echo $row['school_name']; ?>" required>
                         <div class="invalid-feedback">
-                            請輸入學校/團體名稱
+                        請輸入學校/團體名稱
                         </div>
                     </div>
 
@@ -710,7 +642,11 @@
                         </option>
                     </select>
                     <input type="hidden" name="form" value="teacher_application" />
-                    <input type="hidden" name="applicationId" value="<?php echo $row['training_application_id']; ?>" />
+                    <input type="hidden" name="applicationId" value="<?php echo $row['training_application_id']; ?>"/>
+
+                    <input type="hidden" name="trainType" value="<?php echo $row['training_type']; ?>" />
+                    <input type="hidden" name="application_datetime" value="<?php echo $row['application_datetime']; ?>" />
+                    
                     <button class="btn btn-primary col-12 mt-3" type="submit">更新</button>
 
                     </div>
@@ -723,21 +659,7 @@
     }
 
     ?>
-    <script src="../form_validation.js"></script>
-    <script>
-        $(document).ready(function () {
-            $(".viewDetail").click(function () {
-                var formid = $(this).val();
-                $("body").addClass("no-scroll");
-                $("#" + formid).css('display', 'block');
-                var overlay = document.getElementById("overlay");
-                overlay.style.display = "block";
-                overlay.addEventListener("click", function (event) {
-                    event.stopPropagation();
-                });
-            });
-        });
-    </script>
-</body>
 
+</body>
+<script src="../form_validation.js"></script>
 </html>
