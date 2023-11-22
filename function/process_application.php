@@ -32,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $mail->headers = "Content-type: text/plain; charset=utf-8\r\n";
         return $mail;
     }
-    //verify 
+    //send verification code to the user
     $verified = false;
     if (isset($_POST["set_verification_code"]) && $_POST["set_verification_code"] === "true") {
         try {
@@ -55,7 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             echo $e->getMessage();
         }
     }
-
+    //check the verfication code
     if (isset($_POST['verifying']) && $_POST['verifying'] === "true") {
         if (isset($_POST['code']) && $_SESSION['code'] === trim($_POST['code'])) {
             echo "OK";
@@ -68,7 +68,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //print_r($_POST);
     //echo "\n";
 
-
+    // if the code is same, then add into database.
     if ($verified) {
         include './conn.php';
         if ($_POST['form'] === "parent_application") {
@@ -149,15 +149,13 @@ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
             }
         }
 
-
         // Execute the prepared statement
         $stmt->execute();
 
         // Close the prepared statement
         $stmt->close();
 
-
-
+        
         $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
         $logo = './logo.svg';
 
@@ -173,7 +171,6 @@ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
             "",
             array(248, 249, 250)
         );
-
 
         $font = 'kozminproregular';
 
@@ -583,6 +580,8 @@ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
             $mail->Body = $body;
             $mail->addStringAttachment($pdfContent, "WePark-Application-$newID.pdf", 'base64', 'application/pdf');
             $mail->send();
+            session_unset();
+            session_destroy();
 
             header("Location:../application_confirm_page.html");
         } catch (Exception $e) {

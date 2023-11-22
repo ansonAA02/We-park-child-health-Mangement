@@ -140,7 +140,7 @@
                   <th scope='col'>Time Slot</th>
                   <th scope='col'>Children</th>
                   <th scope='col'>Status</th>
-                  <th scope='col' colspan='2'><center>Payment</center></th>
+                  <th scope='col' colspan='2'><center>Check Record</center></th>
                   <th scope='col'></th>
               </tr>
           </thead>
