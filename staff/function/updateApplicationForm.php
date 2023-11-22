@@ -530,7 +530,7 @@ if (isset($_POST['form'])) {
 
         $mail = mail_setting();
         $subject = "We Park通知: $typeInChinese 已遞交申請-申請編號: $applicationId ";
-        $mail->addAddress("220068306@stu.vtc.edu.hk", "applicant");
+        $mail->addAddress("220070732@stu.vtc.edu.hk", "applicant");
         $mail->Body = $body;
         $mail->Subject = "=?UTF-8?B?" . base64_encode($subject) . "?=";
         $mail->Body = $body;
@@ -545,5 +545,5 @@ if (isset($_POST['form'])) {
 
 
 
-header("Location: ../viewAlltheForm.php");
+header("Location: showSuccessEmail.php");
 ?>
