@@ -235,6 +235,7 @@
                 });
             });
 
+<<<<<<< HEAD
             $(".updateForm").click(function () {
                 $("body").addClass("no-scroll");
                 $("#" + formType).css('display', 'none');
@@ -247,6 +248,8 @@
                 });
             });
 
+=======
+>>>>>>> c86612ada59fc6d472344f3381efbbc4606e0d4f
             $(".overlay").click(function () {
                 $("#" + formType).css('display', 'none');
                 $(this).css('display', 'none');
@@ -788,7 +791,11 @@
                     <input type="hidden" name="trainType" value="<?php echo $row['training_type']; ?>" />
                     <input type="hidden" name="application_datetime" value="<?php echo $row['application_datetime']; ?>" />
 
+<<<<<<< HEAD
                     <button class="updateForm btn btn-primary col-12 mt-3" type="submit">更新</button>
+=======
+                    <button class="btn btn-primary col-12 mt-3" type="submit">更新</button>
+>>>>>>> c86612ada59fc6d472344f3381efbbc4606e0d4f
 
                     </div>
                 </form>
