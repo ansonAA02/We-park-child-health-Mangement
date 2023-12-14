@@ -59,6 +59,17 @@
                     <span>Rating</span>
                 </a>
             </li>
+
+            <li class="nav-item">';
+            if($_SERVER['SCRIPT_NAME']=='/FYP-WePark/rating.php'){
+                echo '<a class="nav-link" href="rating.php">';
+               }else{
+                echo '<a class="nav-link collapsed" href="viewAlltheForm.php">';
+               }
+                  echo'<i class="bi bi-table"></i>
+                    <span>My Form</span>
+                </a>
+            </li>
     
         </ul>
     
