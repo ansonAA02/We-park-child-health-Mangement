@@ -28,7 +28,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         mysqli_query($conn, $sql);
     }
 
-    echo "<script>alert('Create Successfully');window.location.href='../login.php';</script>";
+    echo "<script>alert('Create Successfully');";//window.location.href='../login.php';</script>";
     mysqli_close($conn);
 }
 

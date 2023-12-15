@@ -11,9 +11,10 @@
   include "non-function/library_css.php"
     ?>
   <style>
-    .sortable{
+    .sortable, .page-item{
       cursor: pointer;
     }
+    
   </style>
 </head>
 
@@ -74,118 +75,14 @@
                   <tbody id='myTable'>
 
                   </tbody>
-                  <nav id="page" aria-label="...">
-                    <ul class="pagination justify-content-center" id="pages">
+                </table>
+                <nav id="page" aria-label="...">
+                  <ul class="pagination justify-content-center" id="pages">
 
-                    </ul>
-                  </nav>
-                  <!-- Default Table -->
-                  <?php
-                  require_once("function/conn.php");
-
-                  $email = $_SESSION['email'];
-
-                  $count_sql = "SELECT COUNT(bookingId) as c FROM booking WHERE `IsDeleted`='F'";
-                  $result = mysqli_query($conn, $count_sql);
-                  $data = mysqli_fetch_assoc($result);
-                  //得到總的使用者數
-                  $count = $data['c'];
-                  $page = isset($_GET['page']) ? (int) $_GET['page'] : 1;
-
-                  //每頁顯示數
-                  $num = 8;
-                  //得到總頁數
-                  $total = ceil($count / $num);
-                  if ($page <= 1) {
-                    $page = 1;
-                  }
-                  if ($page >= $total) {
-                    $page = $total;
-                  }
-                  $offset = ($page - 1) * $num;
-                  $offset = $offset < 0 ? 0 : $offset;
-
-                  //$email = $_SESSION['email'];
-                  //$sql = "SELECT * FROM booking , events,public_user WHERE booking.eventId = events.eventId AND booking.email=public_user.email AND booking.email = '$email' AND `booking`.`IsDeleted`='F'";
-                  //$sql="SELECT p.bookingId, p.email,p.bookingStatus,p.freeback,p.rating,p.receiptPath, events.start,events.end ,c1.phone, c2.phone FROM events ,booking AS p LEFT JOIN organization AS c1 ON p.email=c1.email LEFT JOIN public_user AS c2 ON p.email = c2.email WHERE events.eventId= p.eventId;";
-                  /*   $sql = "SELECT p.number, p.bookingId, p.email,p.bookingStatus,p.freeback,p.rating,p.receiptPath, events.start,events.end ,c1.phone AS phone1, c2.phone AS phone2 FROM events ,booking AS p LEFT JOIN organization AS c1 ON p.email=c1.email LEFT JOIN public_user AS c2 ON p.email = c2.email WHERE events.eventId= p.eventId AND events.isCancel='F' ORDER BY p.bookingId DESC limit $offset , $num";
-                     $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));*/
-
-                  //$rc = mysqli_fetch_assoc($rs);  
-                  /*  $tableStr = "
-              <div class='table-responsive'><table class='table'>
-          <thead class='thead-dark'>
-              <tr>
-                  <th scope='col'>#</th>
-                  <th scope='col'><input type='checkbox' value='remember-me'></th>
-                  <th scope='col'>Email</th>
-                  <th scope='col'>Phone</th>
-                  <th scope='col'>Date</th>
-                  <th scope='col'>Time Slot</th>
-                  <th scope='col'>Children</th>
-                  <th scope='col'>Status</th>
-                  <th scope='col'><center>View Receipt</center></th>
-                  <th scope='col'><center>Manage</center></th>
-                  <th scope='col'></th>
-              </tr>
-          </thead>
-          <tbody id='myTable'>
-          ";
-
-                  $rowNum = ($page - 1) * 8;
-                  while ($rc = mysqli_fetch_assoc($rs)) {
-                    $status = "";
-                    if ($rc['bookingStatus'] == "Reject") {
-                      $status = "<p class='badge rounded-pill bg-danger'>Rejected</p>";
-                    } else if ($rc['bookingStatus'] == "Waiting Payment") {
-                      $status = "<p class='badge rounded-pill bg-warning text-dark'>Waiting Payment</p>";
-                    } else if ($rc['bookingStatus'] == "Completed") {
-                      $status = "<p class='badge rounded-pill bg-info text-dark'>Completed</p>";
-                    } else if ($rc['bookingStatus'] == "Approve") {
-                      $status = "<p class='badge rounded-pill bg-success'>Approved</p>";
-                    } else if ($rc['bookingStatus'] == "Waiting Approve") {
-                      $status = "<p class='badge rounded-pill bg-secondary'>Waiting Approved</p>";
-                    }
-
-                    $path = $rc['receiptPath'];
-                    $rowNum += 1;
-                    $disabled = "";
-                    if ($path == "") {
-                      $disabled = "disabled";
-                    }
-                    $phone = $rc['phone1'] == null ? $rc['phone2'] : $rc['phone1'];
-                    $rowNum = $rowNum;
-                    //$date = date_format($rc['start'], "Y/m/d");
-                    $startDate = date_format(date_create($rc['start']), "Y/m/d");
-                    $startTime = date_format(date_create($rc['start']), "H:i"); //H:i is php the format of hours and minute
-                    $endTime = date_format(date_create($rc['end']), "H:i"); //H:i is php the format of hours and minute
-                    $tableStr = $tableStr . "
-            <tr>
-            <th scope='row'>$rowNum</th>
-            <td>$rc[email]</td>
-            <td>$phone</td>
-            <td>$startDate</td>
-            <td>$startTime-$endTime</td>
-            <td>$rc[number]</td>
-            <td>$status</td>
-            <th>              
-              <center><button type='button' id='view_Receipt' class='btn btn-link' data-bs-toggle='modal' data-bs-target='#viewReceipt' name='$path' $disabled><i class='bi bi-eye-fill'> </i></button></center>
-              </th>
-            <th>              
-              <center><button type='button' id='modify_booking' class='btn btn-link' data-bs-toggle='modal' data-bs-target='#modifyBooking' name='$rc[bookingId]' $disabled><i class='bi bi-pencil-square'> </i></button></center>
-            </th>
-            <input type='hidden' name='bookingId' value='$rc[bookingId]' />
-        </tr>
-          ";
-                  }
-                  //<button type='button' id='view_receipt' class='btn btn-secondary' name='$path' $disabled>View Receipt</button>
-                  $tableStr = $tableStr . "
-        </tbody></table></div>";
-                  echo $tableStr;
-                  echo '<center><tr><td colspan="5"><a href="bookingRecord.php?page=1" class="btn btn-primary"><i class="bi bi-chevron-bar-left"></i></a>  <a href="bookingRecord.php?page=' . ($page - 1) . '" class="btn btn-primary"><i class="bi bi-chevron-left"></i></a>   <a href="bookingRecord.php?page=' . ($page + 1) . '" class="btn btn-primary"><i class="bi bi-chevron-right"></i></a>  <a href="bookingRecord.php?page=' . $total . '" class="btn btn-primary"><i class="bi bi-chevron-bar-right"></i></a></td></tr></center>';
-                  echo "<center>Current Page: $page   Total Pages: $total<center>";*/
-                  ?>
-
+                  </ul>
+                </nav>
+                <!-- Default Table -->
+                
               </div>
             </div>
 
@@ -282,7 +179,7 @@
   <script>
     $(document).ready(function () {
       /************************************************* table seperate page ************************************************/
-      var row_each_page = 10;
+      var row_each_page = 8;
       var page = 1;
       var search_bar = document.getElementById("myInput");
       var keyword = search_bar.value;
@@ -319,7 +216,7 @@
 
       //display table
       function display_booking_data(booking_data) {
-        console.log(booking_data)
+        //console.log(booking_data)
         var tbody = document.getElementById("myTable");
         tbody.innerHTML = "";
         var index = page * row_each_page + 1
@@ -329,6 +226,7 @@
           const start_time = start && start.split(' ')[1];
           const end_time = end && end.split(' ')[1];
           var row = document.createElement("tr");
+          row.classList.add("align-middle")
           function createElementToRow(type, textContent) {
             var td = document.createElement(type);
             td.textContent = textContent;
@@ -470,13 +368,14 @@
 
           page_item.textContent = index;
 
-          page_item.classList = "page-item", "page-link", "text-center"
+          page_item.classList = "page-item page-link text-center"
 
           if (index === page) {
             page_item.classList.add("active")
           }
           page_item.addEventListener("click", function (event) {
-            page = parseInt(event.target.textContent);
+            if (!isNaN(parseInt(event.target.textContent)))
+              page = parseInt(event.target.textContent);
             get_bookings();
           })
           page_item.style = "width:50px";
@@ -490,8 +389,8 @@
         pages_num = pages_num - (pages_num | 0) > 0 ? (pages_num + 1) | 0 : pages_num | 0;
 
         var previous = document.createElement("li");
-        previous.classList.add("page-item")
-        previous.classList.add("page-link")
+        previous.classList = "page-item page-link text-center"
+        previous.style = "width:50px";
         previous.innerHTML = "&laquo;"
         previous.addEventListener("click", function () {
           if (page !== 1) {
@@ -501,7 +400,6 @@
 
         })
         pages.append(previous);
-
 
 
         if (pages_num >= 10) {
@@ -522,9 +420,9 @@
           }
         }
         var next = document.createElement("li");
-        next.classList.add("page-item")
-        next.classList.add("page-link")
+        next.classList = "page-item page-link text-center";
         next.innerHTML = "&raquo;"
+        next.style = "width:50px";
         next.addEventListener("click", function () {
           if (page !== pages_num) {
             page++;
@@ -533,6 +431,8 @@
         })
         pages.append(next);
       }
+
+
       search_bar.addEventListener("change", function (event) {
         page = 1;
         keyword = event.target.value;

@@ -88,7 +88,7 @@
       <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
         <div class="carousel-indicators">
           <?php
-          $countSql = "SELECT COUNT(`sequence`) AS count FROM homepage;";
+          $countSql = "SELECT COUNT(`sequence`) AS count FROM homepage_img;";
           $homepagePhotoCountResult = mysqli_query($conn, $countSql);
 
           $countRow = mysqli_fetch_assoc($homepagePhotoCountResult);
@@ -109,7 +109,7 @@
         </div>
         <div class="carousel-inner">
           <?php
-          $homepagePhotoSql = "SELECT * FROM homepage ORDER BY `sequence`;";
+          $homepagePhotoSql = "SELECT * FROM homepage_img ORDER BY `sequence`;";
           $homepageResult = mysqli_query($conn, $homepagePhotoSql);
           $index = 0;
           while ($rc = mysqli_fetch_assoc($homepageResult)) {
@@ -185,7 +185,7 @@ EOD;
           <!-- Comment -->
           <?php
           require_once("function/conn.php");
-          $sql = "SELECT booking.email,user.type,booking.freeback FROM booking JOIN user ON booking.email=user.email WHERE booking.freeback IS NOT NULL AND booking.freeback != '' AND booking.isShowFeedback = 'T' GROUP BY booking.email ORDER BY booking.lastModificationTime  DESC ";
+          $sql = "SELECT booking.email,user.type,booking.freeback FROM booking JOIN user ON booking.email=user.email WHERE booking.freeback IS NOT NULL AND booking.freeback != '' AND booking.isShowFeedback = 'T' ";//GROUP BY booking.email ORDER BY booking.lastModificationTime  DESC 
           $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
           while ($rc = mysqli_fetch_assoc($rs)) {
             $comment[] = $rc['freeback'];
@@ -203,26 +203,29 @@ EOD;
               $iconPath[] = $rc2['iconPath'];
             }
           }
-          echo `<div class="row">`;
 
-          if (count($comment) == 0) {
-            echo `<div class="col-lg-4" style="text-align: center;">`;
-            echo '<img src="assets/img/icon.png" width="140" style="border-radius: 50%;"><br><br>';
-            echo '<h2>No latest comment</h2>';
-            echo '<p>No latest comment</p>';
+          if (!isset($comment)) {
+
+            echo '<div class="col-lg-4 " style="text-align: center;">';
+            echo '<p class="h2">No latest comment<p>';
+            echo "</div>";
           }
 
           if (isset($name)) {
+            echo '<div class="row justify-content-center">'; // Removed the `d-inline-block` class from the outer div
+          
             for ($x = 0; $x < count($name); $x++) {
               $iconPath[$x] = $iconPath[$x] === null ? "assets/img/icon.png" : $iconPath[$x];
-              echo '<div class="col-lg-4" style="display: inline-block; text-align: center;">';
-              echo '<img src="' . $iconPath[$x] . '" width="140" style="border-radius: 50%;"><br><br>';
-              echo '<h2>' . $name[$x] . '</h2>';
-              echo '<p>' . $comment[$x] . '</p>';
+              echo '<div class="col-3 border border-dark rounded m-3 p-3 d-inline-block">'; // Replaced the `span` element with a `div` element
+              echo '<div class="d-flex align-items-center">';
+              echo '<img class="mr-3" src="' . $iconPath[$x] . '" width="30" style="border-radius: 50%;">';
+              echo '<p class="h2 m-2">' . $name[$x] . '</p>';
+              echo '</div>';
+              echo '<p class="">' . $comment[$x] . '</p>';
               echo '</div>';
             }
+            echo "</div>";
           }
-          echo "</div>";
 
 
 
@@ -313,7 +316,8 @@ EOD;
 
           <!-- Yotuube Video -->
           <h4 class="card-title" style="text-align:center;">Youtube Video</h4>
-          <iframe id="youtube_video" class="mb-4" height="700" src="https://www.youtube.com/embed/ccFW4bOIRhs"></iframe>
+          <iframe id="youtube_video" class="mb-4" height="700" width="100%"
+            src="https://www.youtube.com/embed/ccFW4bOIRhs"></iframe>
           <!-- End Yotuube Video -->
         </div>
 

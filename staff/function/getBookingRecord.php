@@ -77,54 +77,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $conn->close();
 
-    //   echo $results;
-    /*
-        $countSQL = "SELECT COUNT(`bookingId`) AS total_count FROM `booking`
-        JOIN 
-        AND (`booking`.`bookingId` LIKE ?
-        OR `booking`.`number` LIKE ?
-        OR `status` LIKE ?);";
-        //OR `delivery_personnel` LIKE ?);";
 
-        $countStmt = $conn->prepare($countSQL);
-        /*if ($countStmt === false) {
-            die("Prepare statement failed: " . $conn->error);
-        }
-        $countStmt->bind_param("ssss", $delivery_personnel, $keyword, $keyword, $keyword);
-        $countStmt->execute();
-        $countResult = $countStmt->get_result();
-        $totalCount = $countResult->fetch_assoc()['total_count'];
-        $countStmt->close();
-
-
-        $sql = "SELECT `id`, `datetime`, `order`.`username`, `order`.`address`, `order`.`status`, `contact`,`order`.`delivery_personnel`
-        FROM `order`
-        INNER JOIN `users` ON `users`.`username` = `order`.`username`
-        WHERE `order`.`delivery_personnel` = ?
-        AND (`id` LIKE ? OR `order`.`username` LIKE ? OR `order`.`status` LIKE ? OR `delivery_personnel` LIKE ? OR `order`.`address` LIKE ?)
-        ORDER BY  $order_by $order_sequence
-        LIMIT ? offset ?;";
-
-        $stmt = $conn->prepare($sql);
-
-        $stmt->bind_param("ssssssii", $delivery_personnel, $keyword, $keyword, $keyword, $keyword, $keyword, $row_each_page, $offset);
-        $stmt->execute();
-
-
-        $result = $stmt->get_result();
-        $data = [];
-        if ($conn->error) {
-            echo "Failed to prepare the statement: " . $conn->error;
-        }
-        while ($rc = mysqli_fetch_assoc($result)) {
-            $data[] = $rc;
-        }
-        $data[] = ["total" => $totalCount];
-        echo json_encode($data);
-
-        $stmt->close();
-        mysqli_close($conn);
-        exit();
-    */
 }
 ?>
