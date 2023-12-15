@@ -154,12 +154,12 @@ echo '<li class="nav-item">
               <li>';
 
               if($_SERVER['SCRIPT_NAME']=='/FYP-WePark/staff/organizationManagement.php'){
-                echo '<a href="organizationManagement.php" class="active">';
+                echo '<a href="#" class="active">';
                }else{
-                echo '<a href="organizationManagement.php" >';
+                echo '<a href="#" >';
                }
 
-              echo '<i class="bi bi-circle"></i><span>Organization Management</span>
+              echo '<i class="bi bi-circle"></i><span>Gamezone</span>
               </a>
             </li>';
 

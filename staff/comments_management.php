@@ -60,16 +60,16 @@
                                             </th>
                                             <th class="sortable" data-attribute='bookingId' scope='col'>ID</th>
                                             <th class="sortable" scope='col' data-attribute='events.start'>Date</th>
-                                            <th class="sortable" scope='col' data-attribute='p.email'>Email</th>
+                                            <th class="sortable" scope='col' data-attribute='booking.email'>Email</th>
                                             <th class="" scope='col' data-attribute='p.email'>User</th>
 
                                             <th class="text-wrap" scope='col'>Time Slot</th>
-                                            <th class="sortable" scope='col' data-attribute='p.number'>Children</th>
+                                            <th class="" scope='col' data-attribute=''>Children</th>
                                             <th class="sortable" scope='col' data-attribute="rating">
                                                 Rating(5)
                                             </th>
 
-                                            <th scope='col' style="width:20%">Feedback</th>
+                                            <th scope='col' class="sortable" data-attribute="freeback" style="width:20%">Feedback</th>
                                         </tr>
                                     </thead>
                                     <tbody id='myTable'>
@@ -103,7 +103,7 @@
             var search_bar = document.getElementById("myInput");
             var keyword = search_bar.value;
             var order_by = "bookingId";
-            var order_sequences = { "bookingId": "DESC", "events.start": "DESC", "p.email": "DESC", 'p.bookingStatus': "DESC", "rating": "DESC" }
+            var order_sequences = { "bookingId": "DESC", "events.start": "DESC", "booking.email": "DESC", 'p.bookingStatus': "DESC", "rating": "DESC" ,"freeback":"DESC"}
             var order_sequence = order_sequences[order_by];
 
 

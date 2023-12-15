@@ -11,9 +11,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $order_sequence = $_POST["order_sequence"];
     $offset = ($page_no - 1) * $row_each_page;
 
+
+
     $sql = "SELECT p.number, p.bookingId, p.email, p.bookingStatus, p.freeback, p.rating, p.receiptPath, events.start, 
     events.end, c1.phone AS phone1, c2.phone AS phone2 FROM events JOIN booking AS p ON events.eventId = p.eventId 
-    LEFT JOIN organization AS c1 ON p.email = c1.email LEFT JOIN public_user AS c2 ON p.email = c2.email 
+    LEFT JOIN organization AS c1 ON p.email = c1.email 
+    LEFT JOIN public_user AS c2 ON p.email = c2.email
     WHERE events.isCancel = 'F' AND 
     (   
         p.bookingId LIKE ? OR

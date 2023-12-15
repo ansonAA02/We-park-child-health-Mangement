@@ -13,10 +13,12 @@
   <link href='https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css' rel='stylesheet'>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
   <script src="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
   <!-- Upload Excel CSS -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
   <script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
   <!-- Custom styles for this template -->
   <link href="../assets/css/dashboard.css" rel="stylesheet">
@@ -39,19 +41,19 @@
   .fc-event-dot:before {
     content: none;
   }
-  
-  @media only screen and (max-width: 1040px) {
-      .fc-event-title {
-        display:none;
-      }
-    }
 
-    /* For screens with a minimum width of 1600px */
-    @media only screen and (min-width: 1041px) {
-      .fc-event-title {
-        display:block;
-      }
+  @media only screen and (max-width: 1040px) {
+    .fc-event-title {
+      display: none;
     }
+  }
+
+  /* For screens with a minimum width of 1600px */
+  @media only screen and (min-width: 1041px) {
+    .fc-event-title {
+      display: block;
+    }
+  }
 </style>
 
 <body>
@@ -65,24 +67,24 @@
   <!-- calendar -->
 
   <main id="main" class="main">
-      <div class="card" style="max-width: 1500px;margin: 0 auto;">
-        <div class="card-body"></br>
-          <div id='calendar'></div>
-          </br>
-          <div class="text-right">
-            <div class="custom-control custom-switch">
-              <input type="checkbox" class="custom-control-input" id="enableSwitch">
-              <label class="custom-control-label" for="enableSwitch" id="txtSwitch">Disable to move time-slot</label>
-            </div>
+    <div class="card" style="max-width: 1500px;margin: 0 auto;">
+      <div class="card-body"></br>
+        <div id='calendar'></div>
+        </br>
+        <div class="text-right">
+          <div class="custom-control custom-switch">
+            <input type="checkbox" class="custom-control-input" id="enableSwitch">
+            <label class="custom-control-label" for="enableSwitch" id="txtSwitch">Disable to move time-slot</label>
           </div>
         </div>
       </div>
+    </div>
   </main>
 
 
 
   <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
       //x = getCookie("txtSwitch");
       console.log("txtSwitch:" + getCookie("txtSwitch"));
       if (getCookie("txtSwitch") == "true") {
@@ -95,7 +97,7 @@
 
     });
 
-    $('#enableSwitch').click(function() {
+    $('#enableSwitch').click(function () {
       if (document.getElementById('enableSwitch').checked) {
         document.cookie = "txtSwitch=true";
         $("#txtSwitch").empty().append("Enable to move time-slot");
@@ -109,7 +111,7 @@
     //read cookie
     function getCookie(cookieName) {
       let cookie = {};
-      document.cookie.split(';').forEach(function(el) {
+      document.cookie.split(';').forEach(function (el) {
         let [key, value] = el.split('=');
         cookie[key.trim()] = value;
       })
@@ -135,6 +137,15 @@
             <input type="hidden" id="date" name="date" /><br />
             <div class="row">
               <div class="col">
+                <button class="btn btn-primary" role="button" id="am">Default A.M. Session</button>
+              </div>
+              <div class="col">
+                <button class="btn btn-primary" role="button" id="pm">Default P.M. Session</button>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col">
                 <label for="startTime">Start time</label>
                 <input type="time" id="startTime" name="startTime" class="form-control" required /><br />
               </div>
@@ -147,12 +158,13 @@
             <div class="row">
               <div class="col">
                 <label for="participiants">Participiants</label>
-                <input type="number" id="participiants" name="participiants" class="form-control"  min="0"  required /><br />
+                <input type="number" id="participiants" name="participiants" class="form-control" min="0"
+                  required /><br />
               </div>
 
               <div class="col">
                 <label for="price">Price</label>
-                <input type="number" id="price" name="price" class="form-control"  min="0" required/><br />
+                <input type="number" id="price" name="price" class="form-control" min="0" required /><br />
               </div>
             </div>
 
@@ -204,7 +216,8 @@
             <div class="row">
               <div class="col">
                 <label for="edit_participiants">Participiants</label>
-                <input type="number" id="edit_participiants" name="edit_participiants"  min="0" class="form-control" /><br />
+                <input type="number" id="edit_participiants" name="edit_participiants" min="0"
+                  class="form-control" /><br />
               </div>
 
               <div class="col">
@@ -213,14 +226,14 @@
               </div>
               <div class="col">
                 <label for="edit_data">Reserved</label>
-                <input type="text" id="edit_data" name="edit_data" class="form-control" disabled/><br />
+                <input type="text" id="edit_data" name="edit_data" class="form-control" disabled /><br />
                 <p id="edit_data"></p>
               </div>
             </div>
             <div class="row">
               <button type="button" class="btn btn-danger" id="buttonCancel">Cancel This Time Slot</button><br />
               <script>
-                $("button#buttonCancel").click(function() {
+                $("button#buttonCancel").click(function () {
                   //alert($('input#eventId').val());
                   let text = "Are you sure to delete this Time Slot?";
                   if (confirm(text) == true) {
@@ -228,13 +241,13 @@
                       url: "./function/editTimeslot.php?eventId=" + $('input#eventId').val(),
                       method: "GET",
                       dataType: "json",
-                      success: function(res) {},
-                      error: function(err) {}
+                      success: function (res) { },
+                      error: function (err) { }
                     });
                     location.reload();
                   }
                 });
-                $(function() {
+                $(function () {
                   $('time').timepicker({
                     use24hours: true
                   });
@@ -253,10 +266,23 @@
 
   <!-- Calendar -->
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
       //var cookieValue = $.cookie('txtSwitch'); 
       //var cookieValue = '<%= Cookie["txtSwitch"] %>';
-
+      var btnAm = document.getElementById("am");
+      var btnPm = document.getElementById("pm");
+      var startTime = document.getElementById("startTime");
+      var endTime = document.getElementById("endTime");
+      btnAm.addEventListener("click", function (e) {
+        e.preventDefault();
+        startTime.value = "09:00"
+        endTime.value = "11:00"
+      })
+      btnPm.addEventListener("click", function (e) {
+        e.preventDefault();
+        startTime.value = "13:00"
+        endTime.value = "15:00"
+      })
       if (getCookie("txtSwitch") == "true") {
         cookieValue = true;
       } else {
@@ -279,12 +305,14 @@
         selectable: true,
         selectMirror: false,
         displayEventTime: false,
-        select: function(arg) {
+        select: function (arg) {
           $('#create_timeslog').modal('show');
           $('input').val("");
           $('input#date').val(moment(arg.start).format("YYYY-MM-DD"));
+          $('#participiants').val(120)
+          $("#price").val(250)
         },
-        eventClick: function(arg) {
+        eventClick: function (arg) {
           eventId = arg.event.extendedProps.eventId;
           console.log(arg.event.start);
           console.log(arg.event.end);
@@ -294,7 +322,7 @@
             url: "./function/getEventData.php?eventId=" + eventId,
             method: "GET",
             dataType: "json",
-            success: function(res) {
+            success: function (res) {
               $('input').val("");
               $('#edit_timeslog').modal('show');
               $('input#edit_date').val(moment(arg.event.start).format("YYYY-MM-DD"));
@@ -302,7 +330,7 @@
               $('input#edit_endTime').val(moment(arg.event.end).format("HH:mm"));
               $('input#edit_participiants').val(res[0].maxParticipiants);
               $('input#edit_price').val(res[0].price);
-              $('input#edit_data').val(res[0].sum>0?res[0].sum:0);
+              $('input#edit_data').val(res[0].sum > 0 ? res[0].sum : 0);
               $('input#eventId').val(eventId);
               $('input#pre_date').val(moment(arg.event.start).format("YYYY-MM-DD"));
               $('input#pre_startTime').val(moment(arg.event.start).format("HH:mm"));
@@ -310,20 +338,20 @@
               $('input#pre_participiants').val(res[0].maxParticipiants);
               $('input#pre_price').val(res[0].price);
             },
-            error: function(err) {
+            error: function (err) {
 
             },
           });
 
 
         },
-        eventDrop: function(arg) {
+        eventDrop: function (arg) {
           eventId = arg.event.extendedProps.eventId;
           eventData = $.ajax({
             url: "./function/getEventData.php?eventId=" + eventId,
             method: "GET",
             dataType: "json",
-            success: function(res) {
+            success: function (res) {
               $('input#edit_date').val(moment(arg.event.start).format("YYYY-MM-DD"));
               $('input#edit_startTime').val(moment(arg.event.start).format("HH:mm"));
               $('input#edit_endTime').val(moment(arg.event.end).format("HH:mm"));
@@ -359,11 +387,11 @@
                   'edit_participiants': participiants,
                   'edit_price': price
                 },
-                success: function(res) {
+                success: function (res) {
                   //fc-event-time time class
                   console.log(res + "\nsuccess");
                 },
-                error: function(err) {
+                error: function (err) {
                   console.log(err);
                   //alert("update fail!") ; 
                 },
@@ -387,13 +415,13 @@
 
               //$('#editSubmit').click();
             },
-            error: function(err) {
+            error: function (err) {
 
             },
           });
 
         },
-        onEventUpdate: function(args) {
+        onEventUpdate: function (args) {
           var oldEvent = args.oldEvent;
           var start = oldEvent && oldEvent.start ? oldEvent.start : null;
           var oldEventOccurrence = args.oldEventOccurrence;
@@ -419,12 +447,18 @@
 
 
   <!-- JavaScript 文件是可选的。从以下两种建议中选择一个即可！ -->
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
+    crossorigin="anonymous"></script>
   <!-- 选项 1：jQuery 和 Bootstrap 集成包（集成了 Popper） -->
 
   <script src='../assets/dist/index.global.js'></script>
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+    crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/feather-icons@4.28.0/dist/feather.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
   <script src="../assets/js/dashboard.js"></script>
@@ -438,7 +472,7 @@
 
   <?php
   include "non-function/library_js.php"
-  ?>
+    ?>
 
 </body>
 
