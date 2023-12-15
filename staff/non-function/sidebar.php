@@ -1,3 +1,14 @@
+<style>
+  .pen-logo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 100px;
+  border-top: 10px solid transparent; /* 筆尖的上部分 */
+  border-bottom: 10px solid transparent; /* 筆尖的下部分 */
+  border-right: 20px solid #333; /* 筆尖的顏色和寬度 */
+}
+</style>
 <?php
     echo '
     <!--Sidebar-->
@@ -160,8 +171,8 @@ echo "</ul></li>";
                }else{
                 echo '<a class="nav-link collapsed" href="viewAlltheForm.php">';
                }
-                    echo'<i class="bi-graph-up-arrow"></i>
-                    <span>Report</span>
+                    echo'<i class="bi bi-table"></i>
+                    <span>Application Form</span>
                 </a>
             </li>
           </li><!-- End Icons Nav -->

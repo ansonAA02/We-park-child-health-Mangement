@@ -40,6 +40,9 @@ if (isset($_POST['form'])) {
     }else if($status == "rejected"){
         $chineseStatuFormMailBody ="已被拒絕";
         $pdfStatusChinese = "失敗";
+    }else if($status == "cancelled"){
+        $chineseStatuFormMailBody ="已被取消";
+        $pdfStatusChinese = "取消";
     }
 
     $pdfStatus="null";
@@ -401,7 +404,7 @@ if (isset($_POST['form'])) {
                                                                     alt='Children playing img' style='display:block;
                                                                     font-family:Arial, sans-serif; font-size:30px;
                                                                     line-height:34px; color:#000000; max-width:700px;'
-                                                                    src='https://" . $_SERVER['HTTP_HOST'] . "/FYP-WePark/assets/img/play2.jpg' width='700' border='0'
+                                                                    src='play2.jpg' width='700' border='0'
                                                                     height='345'></td>
                                                                     
                                                         </tr>
@@ -530,7 +533,7 @@ if (isset($_POST['form'])) {
 
         $mail = mail_setting();
         $subject = "We Park通知: $typeInChinese 已遞交申請-申請編號: $applicationId ";
-        $mail->addAddress("220070732@stu.vtc.edu.hk", "applicant");
+        $mail->addAddress($school_mail, "applicant");
         $mail->Body = $body;
         $mail->Subject = "=?UTF-8?B?" . base64_encode($subject) . "?=";
         $mail->Body = $body;

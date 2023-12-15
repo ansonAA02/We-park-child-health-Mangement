@@ -159,6 +159,8 @@
             pointer-events: auto;
         }
 
+
+
         .popup {
             display: none;
             position: fixed;
@@ -182,8 +184,35 @@
 
         }
 
-
-
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            display: none;
+        }
+        
+        .loading-spinner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 2s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
         .no-scroll {
             overflow: hidden;
         }
@@ -206,6 +235,21 @@
                 });
             });
 
+<<<<<<< HEAD
+            $(".updateForm").click(function () {
+                $("body").addClass("no-scroll");
+                $("#" + formType).css('display', 'none');
+                $(".overlay").css('display', 'none');
+                var overlay = $("#loading-overlay");
+                overlay.css("display", "block");
+
+                overlay.click(function (event) {
+                    event.stopPropagation();
+                });
+            });
+
+=======
+>>>>>>> c86612ada59fc6d472344f3381efbbc4606e0d4f
             $(".overlay").click(function () {
                 $("#" + formType).css('display', 'none');
                 $(this).css('display', 'none');
@@ -236,6 +280,9 @@
     <!-- 使用包装整个表格的 div -->
     <div class="pagetitle" style=" margin-left: 300px;">
         <h1 style="max-width: 1500px;margin: 0 auto;">Application Form</h1>
+    </div>
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
     </div>
     <div id="overlay" class="overlay"></div>
     <div class="table-container">
@@ -329,7 +376,7 @@
     if ($result->num_rows > 0) {
         while ($row = $result->fetch_assoc()) {
 
-            if ($row['training_type'] == "T") {
+            if ($row['training_type'] == "t") {
                 echo '<div id="' . $row['training_application_id'] . '" class="popup justify-content-center">';
                 echo '    <span class="close-addFoodbtn" data-param1="' . $row['training_application_id'] . '">&times;</span>';
 
@@ -438,12 +485,15 @@
                     <select name="status" class="form-control" style="width:560px;">
                         <option value="submitted" <?php if ($row['application_status'] === 'submitted')
                             echo ' selected'; ?>>
-                            Submitted</option>
+                            Submit</option>
                         <option value="approved" <?php if ($row['application_status'] === 'approved')
                             echo ' selected'; ?>>Approve
                         </option>
                         <option value="rejected" <?php if ($row['application_status'] === 'rejected')
                             echo ' selected'; ?>>Reject
+                        </option>
+                        <option value="cancelled" <?php if ($row['application_status'] === 'cancelled')
+                            echo ' selected'; ?>>Cancel
                         </option>
                     </select>
                     <input type="hidden" name="form" value="teacher_application" />
@@ -452,7 +502,7 @@
                     <input type="hidden" name="trainType" value="<?php echo $row['training_type']; ?>" />
                     <input type="hidden" name="application_datetime" value="<?php echo $row['application_datetime']; ?>" />
 
-                    <button class="btn btn-primary col-12 mt-3" type="submit">更新</button>
+                    <button class="updateForm btn btn-primary col-12 mt-3" type="submit">更新</button>
 
                     </div>
                 </form>
@@ -462,7 +512,7 @@
                 <?php
             }
 
-            if ($row['training_type'] == "P") {
+            if ($row['training_type'] == "p") {
                 echo '<div id="' . $row['training_application_id'] . '" class="popup justify-content-center">';
                 echo '    <span class="close-addFoodbtn" data-param1="' . $row['training_application_id'] . '">&times;</span>';
 
@@ -587,12 +637,15 @@
                     <select name="status" class="form-control" style="width:560px;">
                         <option value="submitted" <?php if ($row['application_status'] === 'submitted')
                             echo ' selected'; ?>>
-                            Submitted</option>
+                            Submit</option>
                         <option value="approved" <?php if ($row['application_status'] === 'approved')
                             echo ' selected'; ?>>Approve
                         </option>
                         <option value="rejected" <?php if ($row['application_status'] === 'rejected')
                             echo ' selected'; ?>>Reject
+                        </option>
+                        <option value="cancelled" <?php if ($row['application_status'] === 'cancelled')
+                            echo ' selected'; ?>>Cancel
                         </option>
                     </select>
 
@@ -602,7 +655,7 @@
                     <input type="hidden" name="trainType" value="<?php echo $row['training_type']; ?>" />
                     <input type="hidden" name="application_datetime" value="<?php echo $row['application_datetime']; ?>" />
 
-                    <button class="btn btn-primary col-12 mt-3" type="submit">更新</button>
+                    <button class="updateForm btn btn-primary col-12 mt-3" type="submit">更新</button>
 
                     </div>
                 </form>
@@ -612,7 +665,7 @@
                 <?php
             }
 
-            if ($row['training_type'] == "C") {
+            if ($row['training_type'] == "c") {
                 echo '<div id="' . $row['training_application_id'] . '" class="popup justify-content-center">';
                 echo '    <span class="close-addFoodbtn" data-param1="' . $row['training_application_id'] . '">&times;</span>';
 
@@ -721,12 +774,15 @@
                     <select name="status" class="form-control" style="width:560px;">
                         <option value="submitted" <?php if ($row['application_status'] === 'submitted')
                             echo ' selected'; ?>>
-                            Submitted</option>
+                            Submit</option>
                         <option value="approved" <?php if ($row['application_status'] === 'approved')
                             echo ' selected'; ?>>Approve
                         </option>
                         <option value="rejected" <?php if ($row['application_status'] === 'rejected')
                             echo ' selected'; ?>>Reject
+                        </option>
+                        <option value="cancelled" <?php if ($row['application_status'] === 'cancelled')
+                            echo ' selected'; ?>>Cancel
                         </option>
                     </select>
                     <input type="hidden" name="form" value="teacher_application" />
@@ -735,7 +791,11 @@
                     <input type="hidden" name="trainType" value="<?php echo $row['training_type']; ?>" />
                     <input type="hidden" name="application_datetime" value="<?php echo $row['application_datetime']; ?>" />
 
+<<<<<<< HEAD
+                    <button class="updateForm btn btn-primary col-12 mt-3" type="submit">更新</button>
+=======
                     <button class="btn btn-primary col-12 mt-3" type="submit">更新</button>
+>>>>>>> c86612ada59fc6d472344f3381efbbc4606e0d4f
 
                     </div>
                 </form>
