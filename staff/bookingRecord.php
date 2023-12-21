@@ -11,10 +11,10 @@
   include "non-function/library_css.php"
     ?>
   <style>
-    .sortable, .page-item{
+    .sortable,
+    .page-item {
       cursor: pointer;
     }
-    
   </style>
 </head>
 
@@ -82,7 +82,7 @@
                   </ul>
                 </nav>
                 <!-- Default Table -->
-                
+
               </div>
             </div>
 
@@ -448,6 +448,14 @@
           get_bookings();
         })
       })
+
+      /*document.querySelector("tbody").addEventListener("click", function (event) {
+        console.log(event.target)
+        if (event.target.closest(".btn")) {
+          alert('test');
+        }
+      });*/
+
     });
   </script>
 

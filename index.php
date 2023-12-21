@@ -185,7 +185,7 @@ EOD;
           <!-- Comment -->
           <?php
           require_once("function/conn.php");
-          $sql = "SELECT booking.email,user.type,booking.freeback FROM booking JOIN user ON booking.email=user.email WHERE booking.freeback IS NOT NULL AND booking.freeback != '' AND booking.isShowFeedback = 'T' ";//GROUP BY booking.email ORDER BY booking.lastModificationTime  DESC 
+          $sql = "SELECT booking.email,user.type,booking.freeback FROM booking JOIN user ON booking.email=user.email WHERE booking.freeback IS NOT NULL AND booking.freeback != '' AND booking.isShowFeedback = 'T' "; //GROUP BY booking.email ORDER BY booking.lastModificationTime  DESC 
           $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
           while ($rc = mysqli_fetch_assoc($rs)) {
             $comment[] = $rc['freeback'];
@@ -206,20 +206,20 @@ EOD;
 
           if (!isset($comment)) {
 
-            echo '<div class="col-lg-4 " style="text-align: center;">';
+            echo '<div class="col-auto " style="text-align: center;">';
             echo '<p class="h2">No latest comment<p>';
             echo "</div>";
           }
 
           if (isset($name)) {
-            echo '<div class="row justify-content-center">'; // Removed the `d-inline-block` class from the outer div
+            echo '<div class="row justify-content-center ">'; // Removed the `d-inline-block` class from the outer div
           
             for ($x = 0; $x < count($name); $x++) {
               $iconPath[$x] = $iconPath[$x] === null ? "assets/img/icon.png" : $iconPath[$x];
-              echo '<div class="col-3 border border-dark rounded m-3 p-3 d-inline-block">'; // Replaced the `span` element with a `div` element
+              echo '<div class="col-lg-5 border rounded p-3 mx-2 my-2 d-inline-block shadow">'; // Replaced the `span` element with a `div` element
               echo '<div class="d-flex align-items-center">';
               echo '<img class="mr-3" src="' . $iconPath[$x] . '" width="30" style="border-radius: 50%;">';
-              echo '<p class="h2 m-2">' . $name[$x] . '</p>';
+              echo '<p class="h4 m-2">' . $name[$x] . '</p>';
               echo '</div>';
               echo '<p class="">' . $comment[$x] . '</p>';
               echo '</div>';
@@ -326,9 +326,9 @@ EOD;
         <h4 class="card-title" style="text-align:center;">Game Zones</h4>
 
         <div class="card-body">
-          <div class="row">
+          <div class="row" id="gamezone_row">
 
-            <div class="col" style="min-width:300px">
+            <!--<div class="col" style="min-width:300px">
               <div class="card">
                 <img src="assets/img/play2.jpg" class="card-img-top" alt="..." id="pt_child">
                 <div class="card-body" style="background-color: white;min-height: 200px;">
@@ -361,7 +361,7 @@ EOD;
                     creativity.</p>
                 </div>
               </div>
-            </div>
+            </div>-->
 
           </div>
         </div>
@@ -423,6 +423,57 @@ EOD;
 
       </div>
     </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        fetch("./function/game_zone.json")
+          .then((res) => res.json())
+          .then((data) => {
+            sortedData = data.sort((a, b) => a.position - b.position)
+            const container = document.getElementById("gamezone_row")
+            for (var gamezone of sortedData) {
+              var colDiv = document.createElement('div');
+              colDiv.classList.add('col');
+              colDiv.style.minWidth = '300px';
+
+              var cardDiv = document.createElement('div');
+              cardDiv.classList.add('card');
+
+              var img = document.createElement('img');
+              img.src = gamezone.img_path;
+              img.classList.add('card-img-top');
+              img.alt = '...';
+              img.id = 'pt_child';
+
+              var cardBodyDiv = document.createElement('div');
+              cardBodyDiv.classList.add('card-body');
+              cardBodyDiv.style.backgroundColor = 'white';
+              cardBodyDiv.style.minHeight = '200px';
+
+              var cardTitle = document.createElement('h5');
+              cardTitle.classList.add('card-title');
+              cardTitle.textContent = gamezone.title;
+
+              var cardText = document.createElement('p');
+              cardText.classList.add('card-text');
+              cardText.textContent = gamezone.description;
+              // Build the DOM structure
+              cardBodyDiv.appendChild(cardTitle);
+              cardBodyDiv.appendChild(cardText);
+
+              cardDiv.appendChild(img);
+              cardDiv.appendChild(cardBodyDiv);
+
+              colDiv.appendChild(cardDiv);
+              //container
+              container.appendChild(colDiv)
+            }
+
+          })
+          .catch((error) => {
+            console.log("An error occurred:", error);
+          });
+      })
+    </script>
   </main>
 
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i

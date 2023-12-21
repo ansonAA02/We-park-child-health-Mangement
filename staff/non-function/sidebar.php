@@ -132,9 +132,9 @@ echo '<li class="nav-item">
               <li>';
 
               if($_SERVER['SCRIPT_NAME']=='/FYP-WePark/staff/homepage_img_management.php'){
-                echo '<a href="#" class="active">';    //homepage_img_management.php
+                echo '<a href="homepage_img_management.php" class="active">';    //homepage_img_management.php
                }else{
-                echo '<a href="#">';
+                echo '<a href="homepage_img_management.php">';
                }
 
                echo' <i class="bi bi-circle"></i><span>Cover Images</span>
@@ -154,9 +154,9 @@ echo '<li class="nav-item">
               <li>';
 
               if($_SERVER['SCRIPT_NAME']=='/FYP-WePark/staff/organizationManagement.php'){
-                echo '<a href="#" class="active">';
+                echo '<a href="homepage_gamezone_management.php" class="active">';
                }else{
-                echo '<a href="#" >';
+                echo '<a href="homepage_gamezone_management.php" >';
                }
 
               echo '<i class="bi bi-circle"></i><span>Gamezone</span>
@@ -183,10 +183,10 @@ echo "</ul></li>";
     <script>
       var path = window.location.pathname;
       var page = path.split("/").pop();
-      if(page == "staffManagement.php" || page == "userManagement.php" || page == "organizationManagement.php" ){
+      if(page === "staffManagement.php" || page === "userManagement.php" || page === "organizationManagement.php" ){
         $("#icons-nav").addClass("show");
       }    
-      if(page === "homepage_img_management.php"||page==="comments_management.php"){
+      if(page === "homepage_img_management.php"||page==="comments_management.php"||page==="homepage_gamezone_management.php"){
         $("#homepage_setting_subnav").addClass("show");
       }
     </script>

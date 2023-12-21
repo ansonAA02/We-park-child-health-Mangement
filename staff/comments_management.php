@@ -60,7 +60,7 @@
                                             </th>
                                             <th class="sortable" data-attribute='bookingId' scope='col'>ID</th>
                                             <th class="sortable" scope='col' data-attribute='events.start'>Date</th>
-                                            <th class="sortable" scope='col' data-attribute='booking.email'>Email</th>
+                                           <!-- <th class="sortable" scope='col' data-attribute='booking.email'>Email</th>-->
                                             <th class="" scope='col' data-attribute='p.email'>User</th>
 
                                             <th class="text-wrap" scope='col'>Time Slot</th>
@@ -163,13 +163,13 @@
                         rowCheckbox.setAttribute("checked", "checked")
                     }
                     rowCheckbox.addEventListener("change", function () {
-                        if (isShowFeedback === "T") {
+                        if (isShowFeedback === "F") {
                             if (confirm(`Feeback:${freeback} will be shown. Are you sure?`)) {
                                 unShowComment(rowCheckbox);
                             } else {
                                 rowCheckbox.checked = true;
                             }
-                        } else if (isShowFeedback === "F") {
+                        } else if (isShowFeedback === "T") {
                             if (confirm(`Feeback:${freeback} will be unshown. Are you sure?`)) {
                                 showComment(rowCheckbox);
                             } else {
@@ -181,7 +181,7 @@
                     row.appendChild(tdSelect)
                     var tdIndex = createElementToRow("th", bookingId);
                     var td_booking_date = createElementToRow("td", date);
-                    var tdEmail = createElementToRow("td", email);
+                    //var tdEmail = createElementToRow("td", email);
                     var tdUser = createElementToRow("td", username);
                     var tdTimeSlot = createElementToRow("td", start_time + "-" + end_time);
                     var tdChildrenNumber = createElementToRow("td", number);
