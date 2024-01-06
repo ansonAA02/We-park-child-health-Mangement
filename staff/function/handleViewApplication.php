@@ -3,13 +3,14 @@ include 'conn.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $keyword = $_POST['keyword'];
-    $num = $_POST['num'];
-    $offect = $_POST['offset'];
-
- 
-   
-
-    $sql = "SELECT * FROM training_application  LIMIT $offset, $num WHERE 
+    $pageNum = $_POST['pageNum'];
+    if($pageNum==0){
+    $low = $pageNum*10;
+}else{
+    $low = $pageNum*10-1;
+}
+    $high = ($pageNum)+1*10-1;
+    $sql = "SELECT * FROM training_application WHERE 
         training_application_id LIKE '%" . $keyword . "%' OR
         training_type LIKE '%" . $keyword . "%' OR
         school_name LIKE '%" . $keyword . "%' OR
@@ -24,20 +25,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         training_end_time LIKE '%" . $keyword . "%' OR
         training_programs LIKE '%" . $keyword . "%' OR
         application_datetime LIKE '%" . $keyword . "%' OR
-        application_status LIKE '%" . $keyword . "%'";
+        application_status LIKE '%" . $keyword . "%'
+        LIMIT $low, $high";
+    
     $result = $conn->query($sql);
 
     if ($result->num_rows > 0) {
-
+        $data = array();
 
         while ($row = $result->fetch_assoc()) {
-            $data[] = $row; // 将每一行添加到数组中
+            $data[] = $row; // 將每一行添加到陣列中
         }
+        // 在返回 JSON 之前確保編碼為 UTF-8
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($data, JSON_UNESCAPED_UNICODE);
     } else {
-        echo "0 results";
+        echo json_encode(array("message" => "0 results"), JSON_UNESCAPED_UNICODE);
     }
-
-    echo json_encode($data);
 }
-
 ?>

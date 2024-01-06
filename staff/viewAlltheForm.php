@@ -194,7 +194,7 @@
             z-index: 9999;
             display: none;
         }
-        
+
         .loading-spinner {
             position: absolute;
             top: 50%;
@@ -207,12 +207,17 @@
             height: 50px;
             animation: spin 2s linear infinite;
         }
-        
+
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
-        
+
         .no-scroll {
             overflow: hidden;
         }
@@ -235,7 +240,6 @@
                 });
             });
 
-<<<<<<< HEAD
             $(".updateForm").click(function () {
                 $("body").addClass("no-scroll");
                 $("#" + formType).css('display', 'none');
@@ -248,8 +252,6 @@
                 });
             });
 
-=======
->>>>>>> c86612ada59fc6d472344f3381efbbc4606e0d4f
             $(".overlay").click(function () {
                 $("#" + formType).css('display', 'none');
                 $(this).css('display', 'none');
@@ -274,7 +276,127 @@
                 var inputValue = $(this).val();
             });
 
+
+            $("#search").on("input", function () {
+                var inputValue = $(this).val();
+                handleSearchOrClick(inputValue, 0);
+                //update index
+                var dataToSend = {
+                    keyword: inputValue,
+                };
+                $.ajax({
+                    type: "POST",
+                    url: "function/handleViewApplicationPageNum.php",
+                    data: dataToSend,
+                    dataType: "json",
+                    success: function (data) {
+                        var totalRecords = data.length;; // 
+                        var recordsPerPage = 10; //
+                        var totalPages = totalRecords / 10; // 
+
+                        // 
+
+                        var pagesHTML = '<ul class="pagination justify-content-center" id="pages">' +
+                            '<li class="page-item page-link">«</li>';
+
+                        for (var i = 0; i < totalPages; i++) {
+                            pagesHTML += '<li class="pageNum page-item" style="width: 50px;" value="' + i + '">' + (i + 1) + '</li>';
+                        }
+
+                        pagesHTML += '<li class="page-item page-link">»</li>' +
+                            '</ul>';
+
+                        // 将生成的页码添加到页面中
+                        $('#page').html(pagesHTML);
+
+                        $(".pageNum").click(function () {
+                            var otherValue = $(this).val();
+                            handleSearchOrClick($("#search").val(), otherValue);
+                        });
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Error: " + error);
+                    }
+                });
+            });
+
+            $(".pageNum").click(function () {
+                var otherValue = $(this).val();
+                handleSearchOrClick($("#search").val(), otherValue);
+            });
         });
+        function handleSearchOrClick(value, pageNum) {
+
+            var inputValue = value;
+            var pageNum = pageNum;
+            var dataToSend = {
+                keyword: inputValue,
+                pageNum: pageNum
+            };
+
+            $.ajax({
+                type: "POST",
+                url: "function/handleViewApplication.php",
+                data: dataToSend,
+                dataType: "json",
+                success: function (data) {
+                    $("#formRecord").html(""); // 清空表格内容
+                    $("#formRecord").html("<tr><td colspan='8'>" + data.length + "</td></tr>");
+                    if (data.length === 0 || Object.keys(data[0]).length === 0) {
+                        $("#formRecord").html("<tr><td colspan='8'>No related record</td></tr>");
+                    } else {
+                        $("#formRecord").append("<tr><th>Training Application ID</th>" +
+                            "<th>Training Type</th>" +
+                            "<th>School Name</th>" +
+                            "<th>School Email</th>" +
+                            "<th>Contact Person</th>" +
+                            "<th>Contact Phone</th>" +
+                            "<th>Application Status</th>" +
+                            "<th>Detail</th></tr>");
+
+                        $.each(data, function (index, row) {
+
+                            var newRow = "<tr>";
+                            newRow += "<td>" + (row.training_application_id ? row.training_application_id : '') + "</td>";
+                            newRow += "<td>" + (row.training_type ? row.training_type : '') + "</td>";
+                            newRow += "<td>" + (row.school_name ? row.school_name : '') + "</td>";
+                            newRow += "<td>" + (row.school_mail ? row.school_mail : '') + "</td>";
+                            newRow += "<td>" + (row.contact_person ? row.contact_person : '') + "</td>";
+                            newRow += "<td>" + (row.contact_phone ? row.contact_phone : '') + "</td>";
+                            newRow += "<td>" + (row.application_status ? row.application_status : '') + "</td>";
+                            newRow += "<td><button class='viewDetail' value='" + (row.training_application_id ? row.training_application_id : '') + "'> Detail</button></td>";
+                            newRow += "</tr>";
+                            $("#formRecord").append(newRow);
+
+
+                        });
+                        var formType;
+                        // 添加click事件监听器
+                        $(".viewDetail").click(function () {
+                            var formid = $(this).val();
+                            formType = formid;
+                            $("body").addClass("no-scroll");
+                            $("#" + formid).css('display', 'block');
+                            var overlay = document.getElementById("overlay");
+                            overlay.style.display = "block";
+                            overlay.addEventListener("click", function (event) {
+                                event.stopPropagation();
+                            });
+                        });
+                        $(".overlay").click(function () {
+                            $("#" + formType).css('display', 'none');
+                            $(this).css('display', 'none');
+                            $("body").removeClass("no-scroll");
+                        });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error: " + error);
+                }
+            });
+
+
+        }
     </script>
     <br><br><br>
     <!-- 使用包装整个表格的 div -->
@@ -289,21 +411,34 @@
 
         <center>
             <form action="viewAlltheForm.php" method="post">
-                <table style="width:800px;">
-                    <tr>
-                        <td>
 
-                            <input type=text id="search" name="searchText" class="form-control" style="width:600px;"
-                                value="" placeholder="search..">
-                        </td>
-                        <td>
-                            <input type=submit value="search" class="searchButton" />
-                        </td>
-                    </tr>
-                </table>
+
+                <input class="form-control" id="search" type="text" placeholder="Search.."><br>
+
             </form>
+            <?php
+            $sql = "SELECT COUNT(*) as total FROM training_application"; // 获取总记录数
+            $result = $conn->query($sql);
+            $row = $result->fetch_assoc();
+            $totalRecords = $row['total'];
+
+            $recordsPerPage = 10; // 每页显示的记录数
+            $totalPages = ceil($totalRecords / $recordsPerPage); // 计算总页数
+            
+            // 输出动态生成的页码
+            echo '<nav id="page" aria-label="...">
+            <ul class="pagination justify-content-center" id="pages">
+            <li class="page-item page-link">«</li>';
+            for ($i = 0; $i < $totalPages; $i++) {
+                echo '<li class="pageNum" class="page-item" style="width: 50px;" value="' . $i . '">' . $i + 1 . '</li>';
+            }
+            echo '<li class="page-item page-link">»</li>
+            </ul>
+            </nav>';
+            ?>
+
             <div class="formList">
-                <table>
+                <table id="formRecord">
 
                     <tr>
                         <th>Training Application ID</th>
@@ -323,27 +458,9 @@
                         $searchKeyword = $_POST["searchText"];
                     }
 
-                    $sql = "SELECT * FROM training_application  
-                WHERE 
-                training_application_id LIKE '%" . $searchKeyword . "%' OR
-                training_type LIKE '%" . $searchKeyword . "%' OR
-                school_name LIKE '%" . $searchKeyword . "%' OR
-                school_mail LIKE '%" . $searchKeyword . "%' OR
-                contact_person LIKE '%" . $searchKeyword . "%' OR
-                contact_phone LIKE '%" . $searchKeyword . "%' OR
-                belong_grade LIKE '%" . $searchKeyword . "%' OR
-                venue LIKE '%" . $searchKeyword . "%' OR
-                number_of_people LIKE '%" . $searchKeyword . "%' OR
-                training_date LIKE '%" . $searchKeyword . "%' OR
-                training_start_time LIKE '%" . $searchKeyword . "%' OR
-                training_end_time LIKE '%" . $searchKeyword . "%' OR
-                training_programs LIKE '%" . $searchKeyword . "%' OR
-                application_datetime LIKE '%" . $searchKeyword . "%' OR
-                application_status LIKE '%" . $searchKeyword . "%' 
-                ORDER BY application_datetime DESC"; // ASC 是升序排列，DESC 是降序排列
-                    
+                    $sql = "SELECT * FROM training_application";
                     $result = $conn->query($sql);
-
+                    $counter = 0;
                     if ($result->num_rows > 0) {
                         while ($row = $result->fetch_assoc()) {
                             echo "<tr>";
@@ -356,6 +473,10 @@
                             echo "<td>" . $row['application_status'] . "</td>";
                             echo "<td><button class='viewDetail' value=" . $row['training_application_id'] . ">Detail</button></td>";
                             echo "</tr>";
+                            $counter = $counter + 1;
+                            if ($counter == 10) {
+                                break;
+                            }
                         }
                     } else {
                         echo "0 results";
@@ -791,13 +912,12 @@
                     <input type="hidden" name="trainType" value="<?php echo $row['training_type']; ?>" />
                     <input type="hidden" name="application_datetime" value="<?php echo $row['application_datetime']; ?>" />
 
-<<<<<<< HEAD
-                    <button class="updateForm btn btn-primary col-12 mt-3" type="submit">更新</button>
-=======
-                    <button class="btn btn-primary col-12 mt-3" type="submit">更新</button>
->>>>>>> c86612ada59fc6d472344f3381efbbc4606e0d4f
+                    <<<<<<< HEAD <button class="updateForm btn btn-primary col-12 mt-3" type="submit">更新</button>
+                        =======
+                        <button class="btn btn-primary col-12 mt-3" type="submit">更新</button>
+                        >>>>>>> c86612ada59fc6d472344f3381efbbc4606e0d4f
 
-                    </div>
+                        </div>
                 </form>
                 </div>
                 <?php
