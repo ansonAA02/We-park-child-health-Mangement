@@ -9,34 +9,52 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $added_img_sequences = json_decode($_POST["added_img_sequence"]);
 
     print_r($homepage_img_infos);
-    print_r($_FILES);
+    //print_r($_FILES);
 
     if ($added_img_sequences !== null) {
-       // print_r();
 
-        /*
+
         foreach ($added_img_sequences as $added_img_sequence) {
             $key = array_search($added_img_sequence, array_column($homepage_img_infos, 'sequence'));
-            print_r($homepage_img_infos[$key]);
-            $base64data = $homepage_img_infos[$key]['img_path'];
-            $imageData = str_replace('data:image/png;base64,', '', $base64Data);
-            $decodedData = base64_decode($imageData);
-            $filename = "homepageImg" . time() . '.JPG';
-            $homepage_img_infos[$key]["img_path"] = $filename;
-            if (file_put_contents($target_dir . $filename, $decodedData)) {
+            //echo $key;
+            //print_r($_FILES[$added_img_sequence]);
+            //print_r($homepage_img_infos[$key]);
+            //print_r($_FILES);
+            $imageFileType = "." . explode(".", $_FILES[$added_img_sequence]["name"])[1];
+
+            //$imageData = str_replace('data:image/png;base64,', '', $base64Data);
+            //$decodedData = base64_decode($imageData);
+            $newFileName = "homepageImg" . time() . $added_img_sequence;
+            print($newFileName);
+            $destinationFile = $target_dir . $newFileName . $imageFileType;
+
+            $homepage_img_infos[$key]["img_path"] = "assets/img/" . $newFileName . $imageFileType;
+            /* if (file_put_contents($target_dir . $filename, $decodedData)) {
+                 echo "success";
+             } else {
+                 echo "Failed to move the file.";
+             }*/
+            chmod($target_dir, 0755);
+            if (is_writable($target_dir)) {
+                echo "Target directory is  writable.";
+            } else {
+                echo "Target directory is not writable.";
+            }
+            if (move_uploaded_file($_FILES[$added_img_sequence]['tmp_name'], $destinationFile)) {
                 echo "success";
             } else {
                 echo "Failed to move the file.";
-            }*/
-    }
+            }
 
-    if (file_put_contents("../function/homepage_img.json", json_encode($homepage_img_infos))) {
-        echo "success";
-    } else {
-        echo "Failed to move the file.";
+        }
+
+        if (file_put_contents("../../function/homepage_img.json", json_encode($homepage_img_infos))) {
+            echo "success";
+        } else {
+            echo "Failed to move the file.";
+        }
     }
 }
-
 /*
     $imageFileType = "." . explode(".", $_FILES['fileToAdd']['name'])[1];
     $sql = "SELECT MAX(`id`) as maxId FROM `homepage_img`;";

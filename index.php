@@ -216,7 +216,7 @@ EOD;
           
             for ($x = 0; $x < count($name); $x++) {
               $iconPath[$x] = $iconPath[$x] === null ? "assets/img/icon.png" : $iconPath[$x];
-              echo '<div class="col-lg-5 border rounded p-3 mx-2 my-2 d-inline-block shadow">'; // Replaced the `span` element with a `div` element
+              echo '<div  class="col-lg-5  border rounded p-3 mx-2 my-2 d-inline-block shadow">'; // Replaced the `span` element with a `div` element
               echo '<div class="d-flex align-items-center">';
               echo '<img class="mr-3" src="' . $iconPath[$x] . '" width="30" style="border-radius: 50%;">';
               echo '<p class="h4 m-2">' . $name[$x] . '</p>';
@@ -430,23 +430,31 @@ EOD;
           .then((data) => {
             sortedData = data.sort((a, b) => a.position - b.position)
             const container = document.getElementById("gamezone_row")
+            container.classList.add("justify-content-center")
             for (var gamezone of sortedData) {
               var colDiv = document.createElement('div');
               colDiv.classList.add('col');
-              colDiv.style.minWidth = '300px';
+              colDiv.classList.add('d-flex');
+              colDiv.classList.add('justify-content-center');
+              colDiv.style.minWidth="320px"
+              colDiv.style.maxWidth="500px"
+
+              colDiv.style.width="320px"
 
               var cardDiv = document.createElement('div');
               cardDiv.classList.add('card');
-
               var img = document.createElement('img');
               img.src = gamezone.img_path;
               img.classList.add('card-img-top');
               img.alt = '...';
               img.id = 'pt_child';
-
+              img.minWidth="320px"
               var cardBodyDiv = document.createElement('div');
               cardBodyDiv.classList.add('card-body');
               cardBodyDiv.style.backgroundColor = 'white';
+
+              //cardBodyDiv.style.width = '340px';
+
               cardBodyDiv.style.minHeight = '200px';
 
               var cardTitle = document.createElement('h5');

@@ -3,6 +3,9 @@
 
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="cache-control" content="no-cache">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="0">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>WePark</title>
 
@@ -54,10 +57,19 @@
               <button style="" type="button" class="btn btn-dark" data-bs-toggle="modal"
                 data-bs-target="#AddCoverImage"> +
                 Add</button>
-              <button style="" type="button" class="btn btn-dark" data-bs-toggle="" data-bs-target="#"> +
+              <button style="" type="button" class="btn btn-dark" data-bs-toggle="modal"
+                data-bs-target="#editCoverImageModal" id="btnEditCoverImage"> +
                 Edit</button>
+              <button id="btnDelete" style="" type="button" class="btn btn-dark" data-bs-toggle="" data-bs-target="#"> +
+                Delete</button>
               <button id="btnSave" style="" type="button" class="btn btn-dark" data-bs-toggle="" data-bs-target="#"> +
                 save</button>
+              <button id="btnMoveBackward" style="" type="button" class="btn btn-dark" data-bs-toggle=""
+                data-bs-target="#"> +
+                Move Backward</button>
+              <button id="btnMoveForward" style="" type="button" class="btn btn-dark" data-bs-toggle=""
+                data-bs-target="#"> +
+                Move Forward</button>
               <div class="card m-2 p-2">
 
                 <div class="card-header">
@@ -68,13 +80,9 @@
                         <button style="" type="button" class="btn btn-secondary m-2" id="next">
                           ></button>
                   </div>
-                  <div class="d-flex justify-content-center align-items-center m-2" id="thumbnailsContainer">
-                    <img style="width:185px;height:100px" class="opacity-25 mx-2"
-                      src="../assets/img/gamezoneImg1703000107.JPG" />
+                  <div class="d-flex justify-content-center align-items-center m-2 testimonial-group"
+                    id="thumbnailsContainer">
 
-                    <img style="width:185px;height:100px" class="opacity-25 mx-2"
-                      src="../assets/img/gamezoneImg1703000107.JPG" /> <img style="width:185px;height:100px"
-                      class=" mx-2" src="../assets/img/gamezoneImg1703000107.JPG" name="1" id="1" />
                   </div>
                 </div>
 
@@ -168,15 +176,15 @@
                   <div class="form-group">
                     Select a image cover:
                     <input class="btn btn-default" type="file" name="fileToAdd" id="fileToAdd"
-                      accept=".JPG, .JPEG, .PNG , .GIF">
+                      accept=".JPG, .JPEG, .PNG , .GIF" required>
                     <input type="hidden" id="add" name="add" value="">
                     <br />
-                    <img id="blah2" src="" width="200" style="max-height: 300px;" />
+                    <img id="blah" src="" width="200" style="max-height: 300px;" />
                     <script>
                       fileToAdd.onchange = evt => {
                         const [file] = fileToAdd.files
                         if (file) {
-                          blah2.src = URL.createObjectURL(file)
+                          blah.src = URL.createObjectURL(file)
                         }
                       }
                     </script>
@@ -219,23 +227,22 @@
           <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title">Add Cover Images</h5>
+                <h5 class="modal-title">Edit Cover Images</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
               </div>
               <form id="editCoverImage">
                 <div class="modal-body">
                   <div class="form-group">
                     Select a image cover:
-                    <input class="btn btn-default" type="file" name="fileToAdd" id="fileToAdd"
+                    <input class="btn btn-default" type="file" name="editFileToAdd" id="editFileToAdd"
                       accept=".JPG, .JPEG, .PNG , .GIF">
-                    <input type="hidden" id="add" name="add" value="">
                     <br />
-                    <img id="blah3" src="" width="200" style="max-height: 300px;" />
+                    <img id="editBlah" src="" width="200" style="max-height: 300px;" />
                     <script>
-                      fileToAdd.onchange = evt => {
-                        const [file] = fileToAdd.files
+                      editFileToAdd.onchange = evt => {
+                        const [file] = editFileToAdd.files
                         if (file) {
-                          blah2.src = URL.createObjectURL(file)
+                          editBlah.src = URL.createObjectURL(file)
                         }
                       }
                     </script>
@@ -264,7 +271,7 @@
                   </div>
                 </div>
                 <div class="modal-footer">
-                  <button type="submit" class="btn btn-primary">Add</button>
+                  <button type="submit" class="btn btn-primary">Update</button>
 
                   <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 </div>
@@ -286,11 +293,85 @@
         var thumbnailsContainer = document.getElementById("thumbnailsContainer");
         var btnPrevious = document.getElementById("previous");
         var btnNext = document.getElementById("next")
+        var btnDelete = document.getElementById("btnDelete");
         var btnSave = document.getElementById("btnSave")
+        var btnEditCurrentCoverImage = document.getElementById("btnEditCoverImage");
+        var btnMoveBackward = document.getElementById("btnMoveBackward")
+        var btnMoveForward = document.getElementById("btnMoveForward")
         var currentPos = 0;
         var currentIndex = document.getElementById("currentIndex")
+
         var formAddCoverImage = document.getElementById("addNewCoverImage");
+
+        //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~edit form~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~->
+        var editBlah = document.getElementById("editBlah");
+        var editTitle = document.getElementById("editTitle");
+        var editDescription = document.getElementById("editDescription")
+        var editButtonText = document.getElementById("editButtonText")
+        var editButtonLink = document.getElementById("editButtonLink")
         var formEditCoverImage = document.getElementById("editCoverImage");
+
+        btnMoveBackward.addEventListener("click", function () {
+          if (currentPos - 1 >= 0) {
+            swapJson(currentPos - 1)
+          }
+        })
+        btnMoveForward.addEventListener("click", function () {
+          if (currentPos + 1 !== homepage_img_infos.length) {
+            swapJson(currentPos + 1)
+          }
+        })
+        btnDelete.addEventListener("click", function () {
+          var sequenceToBeDeleted = homepage_img_infos[currentPos].sequence;
+          var indexOfSequenceToBeDeleted = added_img_sequence.indexOf(sequenceToBeDeleted)
+          if (indexOfSequenceToBeDeleted !== -1) {
+            alert('test')
+            added_img_sequence.splice(indexOfSequenceToBeDeleted, 1)
+          }
+          homepage_img_infos.splice(currentPos, 1);
+          if (currentPos > homepage_img_infos.length - 1) {
+            currentPos = homepage_img_infos.length - 1;
+          }
+          setup();
+        })
+
+        btnEditCurrentCoverImage.addEventListener("click", function () {
+
+          const { sequence, title, description, buttonLink, buttonText, img_path } = homepage_img_infos[currentPos];
+          if (typeof homepage_img_info.img_path === "object") {
+            editBlah.src = URL.createObjectURL(img_path);
+          } else {
+            editBlah.src = "../" + img_path;
+          }
+          editTitle.value = title;
+          editDescription.value = description;
+          editButtonLink.value = buttonLink
+          editButtonText.value = buttonText
+        })
+
+        formEditCoverImage.addEventListener("submit", function (e) {
+          e.preventDefault()
+
+          if (this.checkValidity()) {
+            $("#editCoverImageModal").modal("hide")
+            $(".modal").modal("hide");
+            var editFileToAdd = document.getElementById("editFileToAdd")
+            const [file] = editFileToAdd.files;
+            console.log(editFileToAdd.files)
+            homepage_img_infos[currentPos].img_path = file;
+            homepage_img_infos[currentPos].title = editTitle.value;
+            homepage_img_infos[currentPos].description = editDescription.value;
+            homepage_img_infos[currentPos].buttonLink = editButtonLink.value;
+            homepage_img_infos[currentPos].buttonText = editButtonText.value;
+            if (!added_img_sequence.includes(currentPos)) {
+              added_img_sequence.push(homepage_img_infos[currentPos].sequence)
+            }
+            setup()
+            this.reset();
+
+          }
+        })
+
         btnSave.addEventListener("click", function () {
           var data = new FormData();
           data.append("homepage_img_infos", JSON.stringify(homepage_img_infos));
@@ -301,7 +382,6 @@
               var img = data.append(homepage_img_info.sequence, homepage_img_info.img_path)
             }
           }
-
 
           fetch("./function/update_homepage_img.php", {
             method: "POST",
@@ -319,8 +399,28 @@
           if (formAddCoverImage.checkValidity()) {
             create_homepage_img_info();
             formAddCoverImage.reset();
-
+            blah.src = ""
           }
+        })
+        btnPrevious.addEventListener("click", function () {
+          var dataNo = homepage_img_infos.length;
+          var currentThumbnailsContainer = thumbnailsContainer.getElementsByTagName("img")[currentPos];
+          currentThumbnailsContainer.classList.add("opacity-25")
+          currentPos--;
+          currentPos = ((currentPos % dataNo) + dataNo) % dataNo;
+          var nextCurrentThumbnailsContainer = thumbnailsContainer.getElementsByTagName("img")[currentPos];
+          nextCurrentThumbnailsContainer.classList.remove("opacity-25")
+          setup()
+        })
+        btnNext.addEventListener("click", function () {
+          var dataNo = homepage_img_infos.length;
+          var currentThumbnailsContainer = thumbnailsContainer.getElementsByTagName("img")[currentPos];
+          currentThumbnailsContainer.classList.add("opacity-25")
+          currentPos++;
+          currentPos = currentPos % dataNo;
+          var nextCurrentThumbnailsContainer = thumbnailsContainer.getElementsByTagName("img")[currentPos];
+          nextCurrentThumbnailsContainer.classList.remove("opacity-25")
+          setup()
         })
 
 
@@ -343,33 +443,12 @@
           added_img_sequence.push(newSequence);
           setup();
           //console.log(newSequence)
-
         }
-
-        btnPrevious.addEventListener("click", function () {
-          var dataNo = homepage_img_infos.length;
-          var currentThumbnailsContainer = thumbnailsContainer.getElementsByTagName("img")[currentPos];
-          currentThumbnailsContainer.classList.add("opacity-25")
-          currentPos--;
-          currentPos = ((currentPos % dataNo) + dataNo) % dataNo;
-          var nextCurrentThumbnailsContainer = thumbnailsContainer.getElementsByTagName("img")[currentPos];
-          nextCurrentThumbnailsContainer.classList.remove("opacity-25")
-          setup()
-        })
-        btnNext.addEventListener("click", function () {
-          var dataNo = homepage_img_infos.length;
-          var currentThumbnailsContainer = thumbnailsContainer.getElementsByTagName("img")[currentPos];
-          currentThumbnailsContainer.classList.add("opacity-25")
-          currentPos++;
-          currentPos = currentPos % dataNo;
-          var nextCurrentThumbnailsContainer = thumbnailsContainer.getElementsByTagName("img")[currentPos];
-          nextCurrentThumbnailsContainer.classList.remove("opacity-25")
-          setup()
-        })
-
         get_json_data();
         function get_json_data() {
-          fetch("../function/homepage_img.json")
+          fetch("../function/homepage_img.json", {
+            cache: 'no-cache'
+          })
             .then((res) => res.json())
             .then((data) => {
               homepage_img_infos = data;
@@ -379,14 +458,15 @@
         }
 
         function setup() {
+          homepage_img_infos.sort((a, b) => a.sequence - b.sequence)
           imagesContainer.innerHTML = "";
           thumbnailsContainer.innerHTML = "";
           currentIndex.textContent = currentPos + 1
-          setThumbnail(homepage_img_infos)
-          setMainCover(homepage_img_infos[currentPos])
+          setThumbnail()
+          setMainCover()
         }
 
-        function setThumbnail(homepage_img_infos) {
+        function setThumbnail() {
           // Create the img element
           for (homepage_img_info of homepage_img_infos) {
             var img = document.createElement("img")
@@ -401,17 +481,23 @@
 
             img.style.width = '185px';
             img.style.height = '100px';
-            img.className = 'mx-2 opacity-25';
+            img.className = 'thumbnail mx-2 opacity-25';
             // Append the img element to a parent element
-
             thumbnailsContainer.appendChild(img);
+
+
           }
           var currentThumbnailsContainer = thumbnailsContainer.getElementsByTagName("img")[currentPos];
           currentThumbnailsContainer.classList.remove("opacity-25")
+
+
         }
 
 
-        function setMainCover(homepage_img_info) {
+
+
+        function setMainCover() {
+          const homepage_img_info = homepage_img_infos[currentPos];
           const { sequence, title, description, buttonLink, buttonText, img_path } = homepage_img_info;
           // Create the <img> element                     
           const divElement = document.createElement('div');
@@ -433,12 +519,13 @@
 
           // Create the <h5> element
           const titleElement = document.createElement('h5');
-          titleElement.setAttribute('style', 'color: #ffffff;font-size: 55px;font-weight: 700;text-shadow: 2px 2px #000001;');
+          titleElement.setAttribute('style', 'color: #ffffff;font-size: 40px;font-weight: 700;text-shadow: 2px 2px #000001;');
           titleElement.setAttribute('class', 'caption-title');
           titleElement.textContent = title;
 
           // Create the <p> element
           const pDescription = document.createElement('p');
+          pDescription.classList.add('text-white')
           pDescription.setAttribute('style', 'font-size: 25px;text-shadow: 1px 1px #000001;');
           pDescription.textContent = description;
 
@@ -447,9 +534,8 @@
           aButtonLink.setAttribute('class', 'btn btn-lg btn-primary');
           aButtonLink.setAttribute('href', buttonLink);
           aButtonLink.setAttribute('target', '_blank');
-          aButtonLink.textContent = "Learn More";
+          aButtonLink.textContent = buttonText;
 
-          // Append the elements to build the structure
           centerElement.appendChild(titleElement);
           centerElement.appendChild(pDescription);
           centerElement.appendChild(aButtonLink);
@@ -461,30 +547,21 @@
           imagesContainer.append(divElement)
         }
 
-
-        //Add image
-
-        /*   var formAddCoverImage = document.getElementById("addNewCoverImage");
-           formAddCoverImage.addEventListener("submit", function () {
-             event.preventDefault(); // Prevents the form from being submitted normally
- 
-             const formData = new FormData(formAddCoverImage); // Create FormData object with form data
- 
-             fetch('./function/add_homepage_img.php', {
-               method: 'POST',
-               body: formData
-             })
-               .then(response => {
-                 // Handle the response from the server
-                 return response.text();
-               }).then(data => {
-                 $(".modal").modal("hide");
-               })
-               .catch(error => {
-                 // Handle any errors that occur during the request
-                 console.error(error);
-               });
-           });*/
+        function swapJson(indexToBeSwaped) {
+          if (typeof homepage_img_infos[currentPos].img_path === "object") {
+            var indexOfAddedImg = added_img_sequence.indexOf(homepage_img_infos[currentPos].sequence)
+            added_img_sequence[indexOfAddedImg] = homepage_img_infos[indexToBeSwaped].sequence
+          }
+          if (typeof homepage_img_infos[indexToBeSwaped].img_path === "object") {
+            var indexOfAddedImg = added_img_sequence.indexOf(homepage_img_infos[indexToBeSwaped].sequence)
+            added_img_sequence[indexOfAddedImg] = homepage_img_infos[currentPos].sequence
+          }
+          var tmpSequence = homepage_img_infos[currentPos].sequence;
+          homepage_img_infos[currentPos].sequence = homepage_img_infos[indexToBeSwaped].sequence;
+          homepage_img_infos[indexToBeSwaped].sequence = tmpSequence;
+          currentPos = indexToBeSwaped;
+          setup();
+        }
       })
     </script>
   </main>
