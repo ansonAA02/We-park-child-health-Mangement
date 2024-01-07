@@ -286,7 +286,7 @@
 
     </section>
     <script>
-      $(function () {
+      document.addEventListener("DOMContentLoaded",function () {
         var homepage_img_infos;
         var added_img_sequence = [];
         var imagesContainer = document.getElementById("imagesContainer")
@@ -366,6 +366,7 @@
             if (!added_img_sequence.includes(currentPos)) {
               added_img_sequence.push(homepage_img_infos[currentPos].sequence)
             }
+
             setup()
             this.reset();
 
@@ -402,6 +403,7 @@
             blah.src = ""
           }
         })
+
         btnPrevious.addEventListener("click", function () {
           var dataNo = homepage_img_infos.length;
           var currentThumbnailsContainer = thumbnailsContainer.getElementsByTagName("img")[currentPos];
@@ -412,6 +414,7 @@
           nextCurrentThumbnailsContainer.classList.remove("opacity-25")
           setup()
         })
+        
         btnNext.addEventListener("click", function () {
           var dataNo = homepage_img_infos.length;
           var currentThumbnailsContainer = thumbnailsContainer.getElementsByTagName("img")[currentPos];
@@ -422,7 +425,7 @@
           nextCurrentThumbnailsContainer.classList.remove("opacity-25")
           setup()
         })
-
+        
 
 
         function create_homepage_img_info() {
@@ -492,7 +495,6 @@
 
 
         }
-
 
 
 
