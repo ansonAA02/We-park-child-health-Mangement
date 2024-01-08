@@ -818,7 +818,7 @@
                     <input type="hidden" name="application_datetime" value="<?php echo $row['application_datetime']; ?>" />
 
                     <button style="<?php echo $buttonStyle; ?>" class="updateForm btn btn-primary col-12 mt-3" type="submit" <?php echo ($row['application_status'] === 'approved') ? 'disabled' : ''; ?>>更新</button>
-                    <div></div>
+                    
 
                     </div>
                 </form>
