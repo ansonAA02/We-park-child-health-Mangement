@@ -24,6 +24,12 @@
   .caption {
     transform: translate(0, -270px);
   }
+
+  #thumbnailsContainer {
+    overflow-x: scroll;
+    overflow-y: hidden;
+    white-space: nowrap;
+  }
 </style>
 
 <body>
@@ -286,7 +292,7 @@
 
     </section>
     <script>
-      document.addEventListener("DOMContentLoaded",function () {
+      document.addEventListener("DOMContentLoaded", function () {
         var homepage_img_infos;
         var added_img_sequence = [];
         var imagesContainer = document.getElementById("imagesContainer")
@@ -357,7 +363,7 @@
             $(".modal").modal("hide");
             var editFileToAdd = document.getElementById("editFileToAdd")
             const [file] = editFileToAdd.files;
-            console.log(editFileToAdd.files)
+            //console.log(editFileToAdd.files)
             homepage_img_infos[currentPos].img_path = file;
             homepage_img_infos[currentPos].title = editTitle.value;
             homepage_img_infos[currentPos].description = editDescription.value;
@@ -388,7 +394,7 @@
             method: "POST",
             body: data
           }).then((res) => res.text()).then((data) => {
-            console.log(data)
+            //  console.log(data)
             $(".modal").modal("hide");
 
           })
@@ -414,7 +420,7 @@
           nextCurrentThumbnailsContainer.classList.remove("opacity-25")
           setup()
         })
-        
+
         btnNext.addEventListener("click", function () {
           var dataNo = homepage_img_infos.length;
           var currentThumbnailsContainer = thumbnailsContainer.getElementsByTagName("img")[currentPos];
@@ -425,7 +431,7 @@
           nextCurrentThumbnailsContainer.classList.remove("opacity-25")
           setup()
         })
-        
+
 
 
         function create_homepage_img_info() {
@@ -455,7 +461,7 @@
             .then((res) => res.json())
             .then((data) => {
               homepage_img_infos = data;
-              console.log(data)
+              //console.log(data)
               setup();
             });
         }

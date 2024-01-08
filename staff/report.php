@@ -38,7 +38,7 @@
     <section class="section dashboard" style="max-width: 1500px;margin: 0 auto;">
       <div class="card" style="background-color:white">
         <div class="card-body d-block">
-        <h5 class="card-title">Dates</h5>
+          <h5 class="card-title">Dates</h5>
 
           <label for="fromDate">From</label><span><input type="month" class="form-control" id="fromDate" name="date"
               min=""></span>
@@ -204,9 +204,13 @@
           var fromFormattedDate = currentDate.clone().subtract(5, 'months').format("YYYY-MM");
           var toFormattedDate = currentDate.format("YYYY-MM");
           var minDate = moment(data.minDate);
+          var maxDate = moment(currentDate)
           var formattedMinDate = minDate.format("YYYY-MM");
+          var formattedMaxDate = maxDate.format("YYYY-MM");
           toDateInput.min = formattedMinDate;
           fromDateInput.min = formattedMinDate;
+          toDateInput.max = formattedMaxDate;
+          fromDateInput.max = formattedMaxDate;
           toDateInput.value = toFormattedDate;
 
           if (minDate.isAfter(fromDate)) {

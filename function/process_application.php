@@ -72,13 +72,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($verified) {
         include './conn.php';
         if ($_POST['form'] === "parent_application") {
-            $type = "Parent";
+            $type = "p";
             $typeInChinese = "家長遊戲培訓";
         } else if ($_POST['form'] === "teacher_application") {
-            $type = "Teacher";
+            $type = "t";
             $typeInChinese = "教師遊戲培訓";
         } else {
-            $type = "Communication";
+            $type = "c";
             $typeInChinese = "本地社區及海外遊戲交流";
         }
         $maxIdQuery = "SELECT MAX(training_application_id) AS max_id FROM training_application";
@@ -88,11 +88,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         if ($rc["max_id"] !== null) {
             $maxId = substr($rc['max_id'], 1);
-            $newID = "T" . str_pad($maxId + 1, 10, '0', STR_PAD_LEFT);
+            $newID = str_pad($maxId + 1, 10, '0', STR_PAD_LEFT);
             // Retrieve the form data
-            $newID = "T" . str_pad($maxId + 1, 10, '0', STR_PAD_LEFT);
+            $newID = str_pad($maxId + 1, 10, '0', STR_PAD_LEFT);
         } else {
-            $newID = "T0000000001";
+            $newID = "0000000001";
         }
         $school_name = trim($_POST['school_name']);
         $school_mail = trim($_POST['school_mail']);
@@ -155,7 +155,7 @@ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
         // Close the prepared statement
         $stmt->close();
 
-        
+
         $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
         $logo = './logo.svg';
 
