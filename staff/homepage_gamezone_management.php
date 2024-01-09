@@ -46,28 +46,103 @@
           <div class="card">
             <div class="card-body" style="background-color: white;">
               <h5 class="card-title">Homepage Gamezone</h5>
-              <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#addGamezone"> +
+
+
+              <button style="" type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#addGamezone">
+                +
                 Add</button>
+              <button style="" type="button" class="btn btn-dark" data-bs-toggle="modal"
+                data-bs-target="#editGameZoneModal" id="btnEditGamezone"> + Edit</button>
+              <button id="btnDelete" style="" type="button" class="btn btn-dark" data-bs-toggle="" data-bs-target="#"> +
+                Delete</button>
+              <button id="btnSave" style="" type="button" class="btn btn-dark" data-bs-toggle="" data-bs-target="#"> +
+                save</button>
+              <button id="btnMoveBackward" style="" type="button" class="btn btn-dark" data-bs-toggle=""
+                data-bs-target="#"> +
+                Move Backward</button>
+              <button id="btnMoveForward" style="" type="button" class="btn btn-dark" data-bs-toggle=""
+                data-bs-target="#"> +
+                Move Forward</button>
+              <div class="modal fade" id="AddCoverImage" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title">Add Cover Images</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form id="addNewCoverImage">
+                      <div class="modal-body">
+                        <div class="form-group">
+                          Select a image cover:
+                          <input class="btn btn-default" type="file" name="fileToAdd" id="fileToAdd"
+                            accept=".JPG, .JPEG, .PNG , .GIF" required>
+                          <input type="hidden" id="add" name="add" value="">
+                          <br />
+                          <img id="blah" src="" width="200" style="max-height: 300px;" />
+                          <script>
+                            fileToAdd.onchange = evt => {
+                              const [file] = fileToAdd.files
+                              if (file) {
+                                blah.src = URL.createObjectURL(file)
+                              }
+                            }
+                          </script>
+                        </div><br />
+                        <div class="form-group">
+                          <label for="addTitle">Title</label>
+                          <textarea id="addTitle" class="form-control" name="addTitle" cols="40" rows="3" required
+                            style="min-height: 100px;"></textarea>
+                        </div><br>
+
+
+                        <div class="form-group">
+                          <label for="addDescription">Description</label>
+                          <textarea id="addDescription" class="form-control" name="addDescription" cols="40" rows="3"
+                            required style="min-height: 100px;"></textarea>
+                        </div><br />
+                        <div class="form-group">
+                          <label for="addButtonText">Button Text</label>
+                          <input type="text" id="addButtonText" class="form-control" name="addButtonText" cols="10"
+                            rows="5" required style="" />
+                        </div><br />
+                        <div class="form-group">
+                          <label for="addButtonLink">Button Link</label>
+                          <textarea id="addButtonLink" class="form-control" name="addButtonLink" cols="10" rows="3"
+                            required style=""></textarea>
+                        </div>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Add</button>
+
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                      </div>
+                    </form>
+
+                  </div>
+                </div>
+              </div><!-- End Vertically centered Modal-->
+
               <br><br>
-              <div class="list-group list-group-numbered row">
+              <div class="list-group list-group-numbered row p-2">
 
                 <div class="card">
-                  <div class="card-body"></div>
-                  <legend>position: 1</legend>
-                  <img width="500" src="../assets/img/gamezoneImg1703000107.JPG" />
+                  <center>
+                    <p class="h3 m-2">Preview</p>
+                  </center>
 
+                  <div class="card-body">
+                    <div class="row" id="gamezone_row">
+                    </div>
+                  </div>
                 </div>
-
+                <!-- End Default Table Example -->
               </div>
-
-              <!-- End Default Table Example -->
             </div>
           </div>
         </div>
-      </div>
 
 
-      <!-- <div class="modal fade" id="modifyNews" tabindex="-1">
+        <!-- <div class="modal fade" id="modifyNews" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
           <div class="modal-content">
             <div class="modal-header">
@@ -118,84 +193,154 @@
         </div>
       </div>--><!-- End Vertically centered Modal-->
 
-      <div class="modal fade" id="addGamezone" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title">Add Cover Images</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <form id="frmAddGameZone">
-              <div class="modal-body">
-                <div class="form-group">
-                  Select a image cover:
-                  <input class="btn btn-default" type="file" name="fileToAdd" id="fileToAdd"
-                    accept=".JPG, .JPEG, .PNG , .GIF">
-                  <input type="hidden" id="add" name="add" value="">
-                  <br />
-                  <img id="blah2" src="" width="200" style="max-height: 300px;" />
-                  <script>
-                    fileToAdd.onchange = evt => {
-                      const [file] = fileToAdd.files
-                      if (file) {
-                        blah2.src = URL.createObjectURL(file)
+        <div class="modal fade" id="addGamezone" tabindex="-1">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Add Cover Images</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <form id="frmAddGameZone">
+                <div class="modal-body">
+                  <div class="form-group">
+                    Select a image cover:
+                    <input class="btn btn-default" type="file" name="fileToAdd" id="fileToAdd"
+                      accept=".JPG, .JPEG, .PNG , .GIF">
+                    <input type="hidden" id="add" name="add" value="">
+                    <br />
+                    <img id="blah2" src="" width="200" style="max-height: 300px;" />
+                    <script>
+                      fileToAdd.onchange = evt => {
+                        const [file] = fileToAdd.files
+                        if (file) {
+                          blah2.src = URL.createObjectURL(file)
+                        }
                       }
+                    </script>
+                  </div><br />
+                  <div class="form-group">
+                    <label for="title">Title</label>
+                    <textarea id="title" class="form-control" name="title" cols="40" rows="3" required
+                      style="min-height: 100px;"></textarea>
+                  </div><br>
+
+
+                  <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" class="form-control" name="description" cols="40" rows="3" required
+                      style="min-height: 100px;"></textarea>
+                  </div><br />
+
+
+                </div>
+
+                <div class="modal-footer">
+                  <button type="submit" class="btn btn-primary">Add</button>
+
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+              </form>
+              <script>
+                $(function () {
+                  var gamezones = [];
+                  get_data();
+                  function get_data() {
+                    fetch("../function/game_zone.json")
+                      .then((res) => res.json())
+                      .then((data) => {
+                        sortedData = data.sort((a, b) => a.position - b.position)
+                        gamezones = sortedData;
+                        setupPreview();
+                      })
+                      .catch((error) => {
+                        console.log("An error occurred:", error);
+                      });
+
+                  }
+                  setTimeout(function(){
+                    console.log(gamezones)
+                  },1000)
+
+                  function setupPreview() {
+                    var container = document.getElementById("gamezone_row")
+                    container.innerHTML = "";
+                    container.classList.add("justify-content-center")
+
+                    for (var gamezone of gamezones) {
+                      var colDiv = document.createElement('div');
+                      colDiv.classList.add('col');
+                      colDiv.classList.add('d-flex');
+                      colDiv.classList.add('justify-content-center');
+                      colDiv.style.minWidth = "320px"
+                      colDiv.style.maxWidth = "500px"
+
+                      colDiv.style.width = "320px"
+
+                      var cardDiv = document.createElement('div');
+                      cardDiv.classList.add('card');
+                      var img = document.createElement('img');
+                      img.src = "../" + gamezone.img_path;
+                      img.classList.add('card-img-top');
+                      img.alt = '...';
+                      img.id = 'pt_child';
+                      img.minWidth = "320px"
+                      var cardBodyDiv = document.createElement('div');
+                      cardBodyDiv.classList.add('card-body');
+                      cardBodyDiv.style.backgroundColor = 'white';
+
+                      //cardBodyDiv.style.width = '340px';
+
+                      cardBodyDiv.style.minHeight = '200px';
+
+                      var cardTitle = document.createElement('h5');
+                      cardTitle.classList.add('card-title');
+                      cardTitle.textContent = gamezone.title;
+
+                      var cardText = document.createElement('p');
+                      cardText.classList.add('card-text');
+                      cardText.textContent = gamezone.description;
+                      // Build the DOM structure
+                      cardBodyDiv.appendChild(cardTitle);
+                      cardBodyDiv.appendChild(cardText);
+
+                      cardDiv.appendChild(img);
+                      cardDiv.appendChild(cardBodyDiv);
+
+                      colDiv.appendChild(cardDiv);
+                      //container
+                      container.appendChild(colDiv)
                     }
-                  </script>
-                </div><br />
-                <div class="form-group">
-                  <label for="title">Title</label>
-                  <textarea id="title" class="form-control" name="title" cols="40" rows="3" required
-                    style="min-height: 100px;"></textarea>
-                </div><br>
+                  }
 
+                  var formAddGameZone = document.getElementById("frmAddGameZone");
+                  formAddGameZone.addEventListener("submit", function () {
+                    alert('tes')
+                    event.preventDefault(); // Prevents the form from being submitted normally
 
-                <div class="form-group">
-                  <label for="description">Description</label>
-                  <textarea id="description" class="form-control" name="description" cols="40" rows="3" required
-                    style="min-height: 100px;"></textarea>
-                </div><br />
+                    const formData = new FormData(formAddGameZone); // Create FormData object with form data
 
-
-              </div>
-
-              <div class="modal-footer">
-                <button type="submit" class="btn btn-primary">Add</button>
-
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-              </div>
-            </form>
-            <script>
-              $(function () {
-
-                var formAddGameZone = document.getElementById("frmAddGameZone");
-                formAddGameZone.addEventListener("submit", function () {
-                  alert('tes')
-                  event.preventDefault(); // Prevents the form from being submitted normally
-
-                  const formData = new FormData(formAddGameZone); // Create FormData object with form data
-
-                  fetch('./function/add_gamezone.php', {
-                    method: 'POST',
-                    body: formData
-                  })
-                    .then(response => {
-                      // Handle the response from the server
-                      return response.text();
-                    }).then(data => {
-                      console.log(data)
-                      $(".modal").modal("hide");
+                    fetch('./function/add_gamezone.php', {
+                      method: 'POST',
+                      body: formData
                     })
-                    .catch(error => {
-                      // Handle any errors that occur during the request
-                      console.error(error);
-                    });
-                });
-              })
-            </script>
+                      .then(response => {
+                        // Handle the response from the server
+                        return response.text();
+                      }).then(data => {
+                        console.log(data)
+                        $(".modal").modal("hide");
+                      })
+                      .catch(error => {
+                        // Handle any errors that occur during the request
+                        console.error(error);
+                      });
+                  });
+
+                })
+              </script>
+            </div>
           </div>
-        </div>
-      </div><!-- End Vertically centered Modal-->
+        </div><!-- End Vertically centered Modal-->
 
 
 
