@@ -276,13 +276,7 @@
     <script>
         $(document).ready(function() {
             var formType;
-<<<<<<< HEAD
             $(".viewDetail").click(function () {
-=======
-
-
-            $(".viewDetail").click(function() {
->>>>>>> 125c099359f9a95fb59eece80b5ecb042d1fb54a
 
                 var formid = $(this).val();
                 formType = formid;
@@ -295,11 +289,7 @@
                 });
             });
 
-<<<<<<< HEAD
             $(".updateForm").on('click', function () {
-=======
-            $(".updateForm").click(function() {
->>>>>>> 125c099359f9a95fb59eece80b5ecb042d1fb54a
                 $("body").addClass("no-scroll");
                 $(".popup").css('display', 'none');
                 $(".overlay").css('display', 'none');
@@ -331,13 +321,9 @@
                 $("body").removeClass("no-scroll");
             })
 
-<<<<<<< HEAD
             var currentPage = 0;
             $("#search").on("input", function () {
 
-=======
-            $("#search").on("input", function() {
->>>>>>> 125c099359f9a95fb59eece80b5ecb042d1fb54a
                 var inputValue = $(this).val();
                 handleSearchOrClick(inputValue, 0);
                 //update index
@@ -483,7 +469,6 @@
                 overlay.css("display", "block");
             }
         }
-<<<<<<< HEAD
 
 
         function handleSearchOrClick(value, pageNum) {
@@ -603,8 +588,6 @@
 
         }
 
-=======
->>>>>>> 125c099359f9a95fb59eece80b5ecb042d1fb54a
     </script>
     <br><br><br>
     <!-- 使用包装整个表格的 div -->
@@ -622,19 +605,9 @@
         <center>
             <form action="viewAlltheForm.php" method="post">
 
-<<<<<<< HEAD
 
                 <input class="form-control" id="search" type="text" placeholder="Search.."><br>
 
-=======
-                            <input type=text id="search" name="searchText" class="form-control" style="width:600px;" value="" placeholder="search..">
-                        </td>
-                        <td>
-                            <input type=submit value="search" class="searchButton" />
-                        </td>
-                    </tr>
-                </table>
->>>>>>> 125c099359f9a95fb59eece80b5ecb042d1fb54a
             </form>
 
             <div class="formList">
@@ -1088,12 +1061,9 @@
                                     <input class="form-check-input" type="checkbox" name="programs[]" value="' . $game . '" id="' . $game . '" ' . $isChecked . '>
                                     <label class="form-check-label" for="' . $game . '">' . $game . '</label>
                                 </div>';
-<<<<<<< HEAD
 
 
 
-=======
->>>>>>> 125c099359f9a95fb59eece80b5ecb042d1fb54a
                         }
                         if ($row['application_status'] === 'approved') {
                             $buttonStyle = "background-color: #ccc; color: #555; cursor: not-allowed;";

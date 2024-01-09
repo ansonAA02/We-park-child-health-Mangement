@@ -6,12 +6,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pageNum = $_POST['pageNum'];
     $orderByColumn = isset($_SESSION['ApllicationFormSorting'][0]) ? $_SESSION['ApllicationFormSorting'][0] : ''; // 檢查並獲取排序的欄位名稱
     $orderByDirection = isset($_SESSION['ApllicationFormSorting'][1]) ? $_SESSION['ApllicationFormSorting'][1] : ''; // 檢查並獲取排序的方向
-    if ($pageNum == 0) {
-        $low = $pageNum * 10;
-    } else {
-        $low = $pageNum * 10 - 1;
-    }
-    $high = ($pageNum) + 1 * 10 - 1;
+    
+    $low = $pageNum * 10;
+    
+    $high = 10;
     $sql = "SELECT * FROM training_application  
     WHERE
     school_mail LIKE '%" . $_SESSION['email'] . "%' AND
