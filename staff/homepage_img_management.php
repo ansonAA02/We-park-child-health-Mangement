@@ -317,13 +317,14 @@
         var editButtonLink = document.getElementById("editButtonLink")
         var formEditCoverImage = document.getElementById("editCoverImage");
 
+
         btnMoveBackward.addEventListener("click", function () {
           if (currentPos - 1 >= 0) {
             swapJson(currentPos - 1)
           }
         })
         btnMoveForward.addEventListener("click", function () {
-          if (currentPos + 1 !== homepage_img_infos.length) {
+          if (currentPos + 1 < homepage_img_infos.length) {
             swapJson(currentPos + 1)
           }
         })
@@ -331,7 +332,6 @@
           var sequenceToBeDeleted = homepage_img_infos[currentPos].sequence;
           var indexOfSequenceToBeDeleted = added_img_sequence.indexOf(sequenceToBeDeleted)
           if (indexOfSequenceToBeDeleted !== -1) {
-            alert('test')
             added_img_sequence.splice(indexOfSequenceToBeDeleted, 1)
           }
           homepage_img_infos.splice(currentPos, 1);
@@ -364,14 +364,17 @@
             var editFileToAdd = document.getElementById("editFileToAdd")
             const [file] = editFileToAdd.files;
             //console.log(editFileToAdd.files)
-            homepage_img_infos[currentPos].img_path = file;
+            if (file) {
+              homepage_img_infos[currentPos].img_path = file;
+              if (!added_img_sequence.includes(currentPos)) {
+                added_img_sequence.push(homepage_img_infos[currentPos].sequence)
+              }
+            }
             homepage_img_infos[currentPos].title = editTitle.value;
             homepage_img_infos[currentPos].description = editDescription.value;
             homepage_img_infos[currentPos].buttonLink = editButtonLink.value;
             homepage_img_infos[currentPos].buttonText = editButtonText.value;
-            if (!added_img_sequence.includes(currentPos)) {
-              added_img_sequence.push(homepage_img_infos[currentPos].sequence)
-            }
+
 
             setup()
             this.reset();

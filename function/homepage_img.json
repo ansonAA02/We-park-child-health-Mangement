@@ -1,1 +1,34 @@
-[{"sequence":1,"title":"Contains 15 playing zones","description":"Enjoy inventive games in \"We Park\"","buttonLink":"https:\/\/www.ivececs.net\/wepark\/","buttonText":"Learn More","img_path":"assets\/img\/play2.jpg"},{"sequence":2,"title":"Introducing \"We Park\"","description":"Watch the Introduction video of \"We Park\" here","buttonLink":"https:\/\/www.youtube.com\/watch?v=ccFW4bOIRhs","buttonText":"Watch Video","img_path":"assets\/img\/play3.jpg"},{"sequence":3,"title":"\"We Park\",A 15,000 square foot outdoor game education facility","description":"Encourage kids' curiosity and inventiveness","buttonLink":"https:\/\/www.ivececs.net\/wepark\/","buttonText":"Learn More","img_path":"assets\/img\/play1.jpg"},{"sequence":4,"title":"dasd","description":"asdas","buttonLink":"dsadsa","buttonText":"dasdsa","img_path":"assets\/img\/homepageImg17046513844.JPG"}]
+[
+    {
+        "sequence": 1,
+        "title": "Contains 15 playing zones",
+        "description": "Enjoy inventive games in \"We Park\"",
+        "buttonLink": "https:\/\/www.ivececs.net\/wepark\/",
+        "buttonText": "Learn More",
+        "img_path": "assets\/img\/play2.jpg"
+    },
+    {
+        "sequence": 2,
+        "title": "Introducing \"We Park\"",
+        "description": "Watch the Introduction video of \"We Park\" here",
+        "buttonLink": "https:\/\/www.youtube.com\/watch?v=ccFW4bOIRhs",
+        "buttonText": "Watch Video",
+        "img_path": "assets\/img\/play3.jpg"
+    },
+    {
+        "sequence": 3,
+        "title": "\"We Park\",A 15,000 square foot outdoor game education facility",
+        "description": "Encourage kids' curiosity and inventiveness",
+        "buttonLink": "https:\/\/www.ivececs.net\/wepark\/",
+        "buttonText": "Learn More",
+        "img_path": "assets\/img\/play1.jpg"
+    },
+    {
+        "sequence": 4,
+        "title": "dasd",
+        "description": "asdas",
+        "buttonLink": "dsadsa",
+        "buttonText": "dasdsa",
+        "img_path": "assets\/img\/homepageImg17046513844.JPG"
+    }
+]

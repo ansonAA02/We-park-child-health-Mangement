@@ -48,7 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         }
 
-        if (file_put_contents("../../function/homepage_img.json", json_encode($homepage_img_infos))) {
+        if (file_put_contents("../../function/game_zone.json", json_encode($homepage_img_infos))) {
             echo "success";
         } else {
             echo "Failed to move the file.";
