@@ -1,1 +1,44 @@
-[{"position":1,"title":"Kids Graffiti","description":"Simple in design, yet artistic. Kids can paint and paint with their bare hands. Unlike drawing and writing, kids can use the large canvas to create anything they want.","img_path":"assets\/img\/play2.jpg"},{"position":2,"title":"Sand playing","description":"Helps children acquire the fine-motor skills needed to wield a small shovel and construct a castle or lake.","img_path":"assets\/img\/play6.jpg"},{"position":3,"title":"Mud playing","description":"Mud play is a wonderful activity for kids to engage in that not only helps them create priceless childhood memories but also helps them learn, unwind, and express their creativity","img_path":"assets\/img\/play11.jpg"},{"position":4,"title":"tes","description":"tes","img_path":"assets\/img\/gamezoneImg1703000219.JPG"}]
+[
+    {
+        "position": 1,
+        "title": "Kids Graffiti",
+        "description": "Simple in design, yet artistic. Kids can paint and paint with their bare hands. Unlike drawing and writing, kids can use the large canvas to create anything they want.",
+        "img_path": "assets\/img\/play2.jpg"
+    },
+    {
+        "position": 2,
+        "title": "Sand playing",
+        "description": "Helps children acquire the fine-motor skills needed to wield a small shovel and construct a castle or lake.",
+        "img_path": "assets\/img\/play6.jpg"
+    },
+    {
+        "position": 3,
+        "title": "Mud playing",
+        "description": "Mud play is a wonderful activity for kids to engage in that not only helps them create priceless childhood memories but also helps them learn, unwind, and express their creativity",
+        "img_path": "assets\/img\/play11.jpg"
+    },
+    {
+        "position": 4,
+        "title": "Mud playing",
+        "description": "Mud play is a wonderful activity for kids to engage in that not only helps them create priceless childhood memories but also helps them learn, unwind, and express their creativity",
+        "img_path": "assets\/img\/play11.jpg"
+    },
+    {
+        "position": 5,
+        "title": "Mud playing",
+        "description": "Mud play is a wonderful activity for kids to engage in that not only helps them create priceless childhood memories but also helps them learn, unwind, and express their creativity",
+        "img_path": "assets\/img\/play11.jpg"
+    },
+    {
+        "position": 6,
+        "title": "Mud playing",
+        "description": "Mud play is a wonderful activity for kids to engage in that not only helps them create priceless childhood memories but also helps them learn, unwind, and express their creativity",
+        "img_path": "assets\/img\/play11.jpg"
+    },
+    {
+        "position": 7,
+        "title": "Mud playing",
+        "description": "Mud play is a wonderful activity for kids to engage in that not only helps them create priceless childhood memories but also helps them learn, unwind, and express their creativity",
+        "img_path": "assets\/img\/play11.jpg"
+    }
+]

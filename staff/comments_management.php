@@ -165,13 +165,13 @@
                     rowCheckbox.addEventListener("change", function () {
                         if (isShowFeedback === "F") {
                             if (confirm(`Feeback:${freeback} will be shown. Are you sure?`)) {
-                                unShowComment(rowCheckbox);
+                                showComment(rowCheckbox);
                             } else {
                                 rowCheckbox.checked = true;
                             }
                         } else if (isShowFeedback === "T") {
                             if (confirm(`Feeback:${freeback} will be unshown. Are you sure?`)) {
-                                showComment(rowCheckbox);
+                                unShowComment(rowCheckbox);
                             } else {
                                 rowCheckbox.checked = false;
                             }
