@@ -34,7 +34,7 @@ echo '
 		</div><!-- End Logo -->
 		<!-- NEW -->
           <ul style="display:flex; list-style:none; margin: 10px;">
-            <li id="bar" class="barStyle" style="background-color: #00BBFF;"><a href="#" style="color: white;">兒童體驗</a></li>
+            <li id="bar" class="barStyle" style="background-color: #00BBFF;"><a href="childrens_experience_form.html" style="color: white;">兒童體驗</a></li>
             <li id="bar" class="barStyle"><a href="teacher_training_form.html" style="color: white;">老師培訓</a> </li>
             <li id="bar" class="barStyle"><a href="parent_training_form.html" style="color: white;">家長培訓</a></li>
             <li id="bar" class="barStyle"><a href="communication_application_form.html" style="color:white;">本地社區及海外交流</a></li>
