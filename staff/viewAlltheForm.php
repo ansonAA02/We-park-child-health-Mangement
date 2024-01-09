@@ -237,8 +237,8 @@
     <script>
         $(document).ready(function () {
             var formType;
-
-
+            var pageIndexforSorting = setCurrentPages($("#page").html());
+            //var currentPage = setCurrentPageIndex(0);
             $(".viewDetail").click(function () {
 
                 var formid = $(this).val();
@@ -290,8 +290,8 @@
 
             var currentPage = 0;
             var totalPages = 0;
+            var pageIndexforSorting = "";
             $("#search").on("input", function () {
-
                 var inputValue = $(this).val();
                 handleSearchOrClick(inputValue, 0);
                 //update index
@@ -308,34 +308,40 @@
                         var recordsPerPage = 10;
                         var totalPages = Math.ceil(totalRecords / recordsPerPage);
 
-                       /* console.log(totalPages);
-                        console.log(77777777777777);*/
+                        /* console.log(totalPages);
+                         console.log(77777777777777);*/
                         // 
                         if (isNaN(totalPages)) {
+                            pageIndexforSorting = $("#page").html();
                             $('#page').html("No related record");
+
                         } else {
                             var pagesHTML = '<ul class="pagination justify-content-center" id="pages">' +
                                 '<li class="page-item page-link" id="last">«</li>';
 
-                            for (var i = 0; i < totalPages; i++) {
+                            for (var i = 0; i < 3; i++) {
+                                if (i == totalPages) {
+                                    break;
+                                }
                                 if (i == 0) {
                                     pagesHTML += '<li class="pageNum page-item page-link text-center active" style="width: 50px;" value="' + i + '">' + (i + 1) + '</li>';
                                 } else {
                                     pagesHTML += '<li class="pageNum page-item page-link text-center" style="width: 50px;" value="' + i + '">' + (i + 1) + '</li>';
                                 }
 
-                                if(i==3){
-                                    break;
-                                }
+
                             }
 
                             if (totalPages > 3) {
                                 pagesHTML += '<li class="page-item page-link">...</li>';
-                                pagesHTML += '<li class="pageNum page-item page-link text-center" style="width: 50px;" value="' + totalPages + '">' + totalPages + '</li>';
+                                pagesHTML += '<li class="pageNum page-item page-link text-center" style="width: 50px;" value="' + (totalPages - 1) + '">' + (totalPages) + '</li>';
                             }
                             pagesHTML += '<li class="page-item page-link" id="next" value="' + totalPages + '">»</li>' +
                                 '</ul>';
-
+                            pageIndexforSorting = pagesHTML;
+                            setCurrentPages(pagesHTML);
+                            setCurrentPageIndex(0);
+                            //console.log(pageIndexforSorting);
                             // 将生成的页码添加到页面中
                             $('#page').html(pagesHTML);
 
@@ -362,6 +368,11 @@
                     generatePagination(lastIndex, max);
                 }
 
+                if (lastIndex > 1) {
+                    $('#pages li').removeClass('active');
+                    $('#pages li.pageNum').eq(2).addClass('active');
+                }
+
             });
             $('#page').on('click', '#next', function () {
                 var nextIndex = parseInt(currentPage) + 1;
@@ -371,7 +382,6 @@
                     $('#pages li').removeClass('active');
                     $('#pages li.pageNum').eq(currentPage).addClass('active');
                     if (nextIndex > 2 && nextIndex <= $(this).val()) {
-
                         generatePagination(nextIndex, $(this).val());
                     }
                 }
@@ -425,7 +435,9 @@
 
             $("#formRecord th").on('click', function () {
                 var column = $(this).data("column");
-
+                setCurrentPageIndex(0);
+                currentPage = 0;
+                console.log(getCurrentPageIndex());
                 // 使用 AJAX 發送資料到 PHP 檔案
                 $.ajax({
                     url: 'function/handleApplicationSorting.php',
@@ -435,6 +447,7 @@
                         console.log('Data sent successfully.');
                         // 此處可以處理從 PHP 回傳的任何回應
                         console.log('Response from PHP:', response);
+                        //console.log(pageIndexforSorting);
                     },
                     error: function (xhr, status, error) {
                         console.error('Error sending data:', error);
@@ -442,12 +455,32 @@
                 });
 
                 handleSearchOrClick($("#search").val(), 0);
-                currentPage = 0;
+                $('#page').html(getCurrentPages());
+                //console.log(getCurrentPages());
+                //currentPage = 0;
+                setCurrentPageIndex(0);
                 $('#pages li').removeClass('active');
                 $('#pages li.pageNum').eq(currentPage).addClass('active');
             });
 
+
         });
+
+        function setCurrentPages(html) {
+            pageIndexforSorting = html;
+        }
+
+        function getCurrentPages() {
+            return pageIndexforSorting;
+        }
+
+        function setCurrentPageIndex(current) {
+            currentPage = current;
+        }
+        function getCurrentPageIndex() {
+            //currentPage = currentPage;
+            return currentPage;
+        }
         function handleSearchOrClick(value, pageNum) {
 
             var inputValue = value;
@@ -514,7 +547,9 @@
 
                         $("#formRecord th").on('click', function () {
                             var column = $(this).data("column");
-
+                            setCurrentPageIndex(0);
+                            currentPage = 0;
+                            console.log(getCurrentPageIndex());
                             // 使用 AJAX 發送資料到 PHP 檔案
                             $.ajax({
                                 url: 'function/handleApplicationSorting.php',
@@ -523,7 +558,8 @@
                                 success: function (response) {
                                     console.log('Data sent successfully.');
                                     // 此處可以處理從 PHP 回傳的任何回應
-                                    console.log('Response from PHP:', response);
+                                    //console.log('Response from PHP:', response);
+                                    //console.log(pageIndexforSorting);
                                 },
                                 error: function (xhr, status, error) {
                                     console.error('Error sending data:', error);
@@ -531,11 +567,15 @@
                             });
 
                             handleSearchOrClick($("#search").val(), 0);
+                            $('#page').html(pageIndexforSorting);
+
                             currentPage = 0;
                             $('#pages li').removeClass('active');
                             $('#pages li.pageNum').eq(currentPage).addClass('active');
                         });
                     }
+
+
                 },
                 error: function (xhr, status, error) {
                     console.error("Error: " + error);
