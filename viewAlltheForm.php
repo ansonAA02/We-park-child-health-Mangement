@@ -13,12 +13,10 @@
     <link href='https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
     <script src="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
-        integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <!-- Upload Excel CSS -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
-        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
     <script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
     <!-- Custom styles for this template -->
     <link href="assets/css/dashboard.css" rel="stylesheet">
@@ -39,6 +37,10 @@
     include "function/check_login.php";
     include 'non-function/header.php';
     include 'non-function/sidebar.php';
+
+    $_SESSION['ApllicationFormSorting'] = ["training_application_id", "DESC"];
+    $orderByColumn = isset($_SESSION['ApllicationFormSorting'][0]) ? $_SESSION['ApllicationFormSorting'][0] : ''; // 檢查並獲取排序的欄位名稱
+    $orderByDirection = isset($_SESSION['ApllicationFormSorting'][1]) ? $_SESSION['ApllicationFormSorting'][1] : ''; // 檢查並獲取排序的方向
     ?>
     <style>
         /* 创建包装整个表格的 div */
@@ -94,7 +96,7 @@
             padding: 8px;
             text-align: left;
             border-bottom: 1px solid #ddd;
-            font-weight: bold;
+
         }
 
         .viewDetail {
@@ -226,7 +228,7 @@
             z-index: 9999;
             display: none;
         }
-        
+
         .loading-spinner {
             position: absolute;
             top: 50%;
@@ -239,10 +241,15 @@
             height: 50px;
             animation: spin 2s linear infinite;
         }
-        
+
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
 
@@ -267,68 +274,337 @@
         }
     </style>
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
             var formType;
-
-
+<<<<<<< HEAD
             $(".viewDetail").click(function () {
+=======
+
+
+            $(".viewDetail").click(function() {
+>>>>>>> 125c099359f9a95fb59eece80b5ecb042d1fb54a
 
                 var formid = $(this).val();
                 formType = formid;
                 $("body").addClass("no-scroll");
-                $("#" + formid).css('display', 'block');
+                $("#" + formType).css('display', 'block');
                 var overlay = document.getElementById("overlay");
                 overlay.style.display = "block";
-                overlay.addEventListener("click", function (event) {
+                overlay.addEventListener("click", function(event) {
                     event.stopPropagation();
                 });
             });
 
-            $(".updateForm").click(function () {
+<<<<<<< HEAD
+            $(".updateForm").on('click', function () {
+=======
+            $(".updateForm").click(function() {
+>>>>>>> 125c099359f9a95fb59eece80b5ecb042d1fb54a
                 $("body").addClass("no-scroll");
-                $("#" + formType).css('display', 'none');
+                $(".popup").css('display', 'none');
                 $(".overlay").css('display', 'none');
                 var overlay = $("#loading-overlay");
                 overlay.css("display", "block");
 
-                overlay.click(function (event) {
+                overlay.click(function(event) {
                     event.stopPropagation();
                 });
             });
 
-            $(".overlay").click(function () {
+            $(".overlay").click(function() {
                 $("#" + formType).css('display', 'none');
                 $(this).css('display', 'none');
                 $("body").removeClass("no-scroll");
             });
 
-            $(".close-btn").click(function () {
+            $(".close-btn").click(function() {
                 var param1 = $(this).data('param1');
                 $("#" + param1).css('display', 'none');
                 $(".overlay").css('display', 'none');
                 $("body").removeClass("no-scroll");
             })
 
-            $(".close-addFoodbtn").click(function () {
+            $(".close-addFoodbtn").click(function() {
                 var param1 = $(this).data('param1');
                 $("#" + param1).css('display', 'none');
                 $(".overlay").css('display', 'none');
                 $("body").removeClass("no-scroll");
             })
 
+<<<<<<< HEAD
+            var currentPage = 0;
             $("#search").on("input", function () {
+
+=======
+            $("#search").on("input", function() {
+>>>>>>> 125c099359f9a95fb59eece80b5ecb042d1fb54a
                 var inputValue = $(this).val();
+                handleSearchOrClick(inputValue, 0);
+                //update index
+                var dataToSend = {
+                    keyword: inputValue,
+                };
+                $.ajax({
+                    type: "POST",
+                    url: "function/handleViewApplicationPageNum.php",
+                    data: dataToSend,
+                    dataType: "json",
+                    success: function (data) {
+                        var totalRecords = data.length;; // 
+                        var recordsPerPage = 10; //
+                        var totalPages = totalRecords / 10; // 
+
+                        // 
+
+                        var pagesHTML = '<ul class="pagination justify-content-center" id="pages">' +
+                            '<li class="page-item page-link" id="last">«</li>';
+
+                        for (var i = 0; i < totalPages; i++) {
+                            if (i == 0) {
+                                pagesHTML += '<li class="pageNum page-item page-link text-center active" style="width: 50px;" value="' + i + '">' + (i + 1) + '</li>';
+                            } else {
+                                pagesHTML += '<li class="pageNum page-item page-link text-center" style="width: 50px;" value="' + i + '">' + (i + 1) + '</li>';
+                            }
+                        }
+
+                        pagesHTML += '<li class="page-item page-link" id="next">»</li>' +
+                            '</ul>';
+
+                        // 将生成的页码添加到页面中
+                        $('#page').html(pagesHTML);
+                        currentPage = 0;
+                        $(".pageNum").click(function () {
+                            var otherValue = $(this).val();
+                            currentPage = otherValue;
+                            handleSearchOrClick($("#search").val(), otherValue);
+                        });
+
+                        $("#last").click(function () {
+                            var lastIndex = parseInt(currentPage) - 1;
+                            if (lastIndex >= 0) {
+                                handleSearchOrClick($("#search").val(), lastIndex);
+                                currentPage = lastIndex;
+                                $('#pages li').removeClass('active');
+                                $('#pages li.pageNum').eq(lastIndex).addClass('active');
+                            }
+
+                        });
+
+                        $("#next").click(function () {
+                            var nextIndex = parseInt(currentPage) + 1;
+                            if (nextIndex < totalPages) {
+                                handleSearchOrClick($("#search").val(), nextIndex);
+                                currentPage = nextIndex;
+                            }
+                            $('#pages li').removeClass('active');
+                            $('#pages li.pageNum').eq(nextIndex).addClass('active');
+
+                        });
+
+                        $(".pageNum").click(function () {
+                            var otherValue = $(this).val();
+                            currentPage = otherValue;
+                            handleSearchOrClick($("#search").val(), otherValue);
+
+                            $('.pageNum').removeClass('active');
+                            $(this).addClass('active');
+                        });
+
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Error: " + error);
+                    }
+                });
             });
+
+            $("#page").on('click', '.pageNum', function () {
+                var otherValue = $(this).val();
+                currentPage = otherValue;
+                handleSearchOrClick($("#search").val(), otherValue);
+
+                $('.pageNum').removeClass('active');
+                $(this).addClass('active');
+            });
+
+            $('#page').on('click', '#last', function () {
+                var lastIndex = parseInt(currentPage) - 1;
+                if (lastIndex >= 0) {
+                    handleSearchOrClick($("#search").val(), lastIndex);
+                    currentPage = lastIndex;
+                    $('#pages li').removeClass('active');
+                    $('#pages li.pageNum').eq(lastIndex).addClass('active');
+                }
+
+            });
+            $('#page').on('click', '#next', function () {
+                var nextIndex = parseInt(currentPage) + 1;
+                if (nextIndex < $(this).val()) {
+                    handleSearchOrClick($("#search").val(), nextIndex);
+                    currentPage = nextIndex;
+                    $('#pages li').removeClass('active');
+                    $('#pages li.pageNum').eq(nextIndex).addClass('active');
+                }
+
+            });
+
+            $("#formRecord th").on('click', function () {
+                var column = $(this).data("column");
+
+                // 使用 AJAX 發送資料到 PHP 檔案
+                $.ajax({
+                    url: 'function/handleClientApplicationSorting.php',
+                    method: 'POST',
+                    data: { columnData: column }, // 將資料作為物件傳遞
+                    success: function (response) {
+                        console.log('Data sent successfully.');
+                        // 此處可以處理從 PHP 回傳的任何回應
+                        console.log('Response from PHP:', response);
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error sending data:', error);
+                    }
+                });
+
+                handleSearchOrClick($("#search").val(), 0);
+                currentPage = 0;
+                $('#pages li').removeClass('active');
+                $('#pages li.pageNum').eq(currentPage).addClass('active');
+            });
+
 
         });
 
-        function submitForm(id) {
-            let formattedId = String(id).padStart(10, '0');
-            if (confirm("Do you want to cancel the booking " + formattedId + " ?")) {
-                document.getElementById('cancel' + formattedId).submit();
+        function submitForm(cancelid) {
+            let formattedId = cancelid;
+            console.log(cancelid);
+            if (confirm("Do you want to cancel the booking " + cancelid + " ?")) {
+                document.getElementById('cancel' + cancelid).submit();
+                var overlay = $("#loading-overlay");
+                overlay.css("display", "block");
             }
         }
+<<<<<<< HEAD
 
+
+        function handleSearchOrClick(value, pageNum) {
+
+            var inputValue = value;
+            var pageNum = pageNum;
+            var dataToSend = {
+                keyword: inputValue,
+                pageNum: pageNum
+            };
+
+            $.ajax({
+                type: "POST",
+                url: "function/handleViewApplication.php",
+                data: dataToSend,
+                dataType: "json",
+                success: function (data) {
+                    $("#formRecord").html(""); // 清空表格内容
+                    //$("#formRecord").html("<tr><td colspan='8'>" + data.length + "</td></tr>");
+                    if (data.length === 0 || Object.keys(data[0]).length === 0) {
+
+                    } else {
+                        $("#formRecord").append("<tr>" +
+                            "<th data-column=training_application_id>Training Application ID</th>" +
+                            "<th data-column=training_type >Training Type</th>" +
+                            "<th data-column=school_name >School Name</th>" +
+
+                            "<th data-column=contact_person >Contact Person</th>" +
+                            "<th data-column=contact_phone >Contact Phone</th>" +
+                            "<th data-column=application_status>Application Status</th>" +
+                            "<th >Detail</th><th>Cancel</th></tr>");
+
+                        $.each(data, function (index, row) {
+                            var newRow = "<tr>";
+                            newRow += "<td><b>" + row.training_application_id + "</b></td>";
+                            newRow += "<td>" + (row.training_type ? row.training_type : '') + "</td>";
+                            newRow += "<td>" + (row.school_name ? row.school_name : '') + "</td>";
+
+                            newRow += "<td>" + (row.contact_person ? row.contact_person : '') + "</td>";
+                            newRow += "<td>" + (row.contact_phone ? row.contact_phone : '') + "</td>";
+                            newRow += "<td>" + (row.application_status ? row.application_status : '') + "</td>";
+                            newRow += "<td><button class='viewDetail' value='" + (row.training_application_id ? row.training_application_id : '') + "'> Detail</button></td>";
+
+                            if (row.application_status == "submitted") {
+                                var buttonClass = 'cancel';
+                            } else {
+                                var buttonClass = 'grey-button';
+                            }
+
+                            var idWithoutEncoding = row.training_application_id; // 不使用 encodeURIComponent
+
+                            newRow += "<td>";
+                            newRow += "<form id='cancel" + row.training_application_id + "' action='function/cancelApplicationForm.php' method='post'>";
+                            newRow += "<input type='hidden' name='cancel' value='\"" + idWithoutEncoding + "\"'>";
+                            newRow += "</form>";
+                            newRow += "<input type='button' onClick='submitForm(\"" + idWithoutEncoding + "\")' value='Cancel' class='" + buttonClass + "' " + (row.application_status !== 'submitted' ? 'disabled' : '') + ">";
+                            newRow += "</td>";
+
+
+
+                            newRow += "</tr>";
+                            $("#formRecord").append(newRow);
+
+
+                        });
+                        //var formType;
+                        // 添加click事件监听器
+                        $(".viewDetail").click(function () {
+                            var formid = $(this).val();
+                            formType = formid;
+                            $("body").addClass("no-scroll");
+                            $("#" + formid).css('display', 'block');
+                            var overlay = document.getElementById("overlay");
+                            overlay.style.display = "block";
+                            overlay.addEventListener("click", function (event) {
+                                event.stopPropagation();
+                            });
+                        });
+
+                        $(".overlay").click(function () {
+                            $("#" + formType).css('display', 'none');
+                            $(this).css('display', 'none');
+                            $("body").removeClass("no-scroll");
+                        });
+
+                        $("#formRecord th").on('click', function () {
+                            var column = $(this).data("column");
+
+                            // 使用 AJAX 發送資料到 PHP 檔案
+                            $.ajax({
+                                url: 'function/handleClientApplicationSorting.php',
+                                method: 'POST',
+                                data: { columnData: column }, // 將資料作為物件傳遞
+                                success: function (response) {
+                                    console.log('Data sent successfully.');
+                                    // 此處可以處理從 PHP 回傳的任何回應
+                                    console.log('Response from PHP:', response);
+                                },
+                                error: function (xhr, status, error) {
+                                    console.error('Error sending data:', error);
+                                }
+                            });
+
+                            handleSearchOrClick($("#search").val(), 0);
+                            currentPage = 0;
+                            $('#pages li').removeClass('active');
+                            $('#pages li.pageNum').eq(currentPage).addClass('active');
+                        });
+
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error: " + error);
+                }
+            });
+
+
+        }
+
+=======
+>>>>>>> 125c099359f9a95fb59eece80b5ecb042d1fb54a
     </script>
     <br><br><br>
     <!-- 使用包装整个表格的 div -->
@@ -345,32 +621,33 @@
 
         <center>
             <form action="viewAlltheForm.php" method="post">
-                <table style="width:800px;">
-                    <tr>
-                        <td>
 
-                            <input type=text id="search" name="searchText" class="form-control" style="width:600px;"
-                                value="" placeholder="search..">
+<<<<<<< HEAD
+
+                <input class="form-control" id="search" type="text" placeholder="Search.."><br>
+
+=======
+                            <input type=text id="search" name="searchText" class="form-control" style="width:600px;" value="" placeholder="search..">
                         </td>
                         <td>
                             <input type=submit value="search" class="searchButton" />
                         </td>
                     </tr>
                 </table>
+>>>>>>> 125c099359f9a95fb59eece80b5ecb042d1fb54a
             </form>
-            <div class="formList">
-                <table>
 
+            <div class="formList">
+                <table id="formRecord">
                     <tr>
-                        <th>Training Application ID</th>
-                        <th>Training Type</th>
-                        <th>School Name</th>
-                        <th>Contact Person</th>
-                        <th>Contact Phone</th>
-                        <th>Application Status</th>
+                        <th data-column="training_application_id">Training Application ID</th>
+                        <th data-column="training_type">Training Type</th>
+                        <th data-column="school_name">School Name</th>
+                        <th data-column="contact_person">Contact Person</th>
+                        <th data-column="contact_phone">Contact Phone</th>
+                        <th data-column="application_status">Application Status</th>
                         <th>Detail</th>
                         <th>Cancel</th>
-
                     </tr>
 
                     <?php
@@ -381,38 +658,25 @@
 
                     $sql = "SELECT * FROM training_application  
                     WHERE
-                    school_mail LIKE '%" . $_SESSION['email'] . "%' AND
-                    (
-                        training_application_id LIKE '%" . $searchKeyword . "%' OR
-                        training_type LIKE '%" . $searchKeyword . "%' OR
-                        school_name LIKE '%" . $searchKeyword . "%' OR
-                        contact_person LIKE '%" . $searchKeyword . "%' OR
-                        contact_phone LIKE '%" . $searchKeyword . "%' OR
-                        belong_grade LIKE '%" . $searchKeyword . "%' OR
-                        venue LIKE '%" . $searchKeyword . "%' OR
-                        number_of_people LIKE '%" . $searchKeyword . "%' OR
-                        training_date LIKE '%" . $searchKeyword . "%' OR
-                        training_start_time LIKE '%" . $searchKeyword . "%' OR
-                        training_end_time LIKE '%" . $searchKeyword . "%' OR
-                        training_programs LIKE '%" . $searchKeyword . "%' OR
-                        application_datetime LIKE '%" . $searchKeyword . "%' OR
-                        application_status LIKE '%" . $searchKeyword . "%'
-                    )
-                    ORDER BY application_datetime DESC";
+                    school_mail LIKE '%" . $_SESSION['email'] . "%'
+                    ORDER BY $orderByColumn $orderByDirection";
 
 
                     $result = $conn->query($sql);
-
+                    $counter = 0;
                     if ($result->num_rows > 0) {
                         while ($row = $result->fetch_assoc()) {
+
+                            $id = htmlspecialchars($row['training_application_id'], ENT_QUOTES);
+                            $encoded_id = json_encode($id);
                             echo "<tr>";
-                            echo "<td>" . $row['training_application_id'] . "</td>";
+                            echo "<td><b>" . $id . "</b></td>";
                             echo "<td>" . $row['training_type'] . "</td>";
                             echo "<td>" . $row['school_name'] . "</td>";
                             echo "<td>" . $row['contact_person'] . "</td>";
                             echo "<td>" . $row['contact_phone'] . "</td>";
                             echo "<td>" . $row['application_status'] . "</td>";
-                            echo "<td><button class='viewDetail' value=" . $row['training_application_id'] . ">Detail</button></td>";
+                            echo "<td><button class='viewDetail' value=" . $encoded_id . ">Detail</button></td>";
 
 
                             if ($row['application_status'] === 'submitted') {
@@ -420,19 +684,18 @@
                             } else {
                                 $buttonClass = 'grey-button';
                             }
-
-
-
-
-
                             echo "<td>
-                                    <form id='cancel" . $row['training_application_id'] . "' action='function/cancelApplicationForm.php' method='post'>
-                                        <input type='hidden' name='cancel' value='" . $row['training_application_id'] . "'>
+                                    <form id='cancel" . $id . "' action='function/cancelApplicationForm.php' method='post'>
+                                        <input type='hidden' name='cancel' value='" . $encoded_id . "'>
                                     </form>
-                                    <input type='button' onClick='submitForm(" . $row['training_application_id'] . ")' value='Cancel' class='" . $buttonClass . "' " . ($row['application_status'] !== 'submitted' ? 'disabled' : '') . ">
+                                    <input type='button' onClick='submitForm(" . $encoded_id . ")' value='Cancel' class='" . $buttonClass . "' " . ($row['application_status'] !== 'submitted' ? 'disabled' : '') . ">
                                 </td>";
 
                             echo "</tr>";
+                            $counter = $counter + 1;
+                            if ($counter == 10) {
+                                break;
+                            }
                         }
                     } else {
                         echo "0 results";
@@ -441,6 +704,31 @@
 
                 </table>
             </div>
+            <?php
+            $sqlNum = "SELECT COUNT(*) as total FROM training_application WHERE school_mail LIKE '%" . $_SESSION['email'] . "%'";
+            // 获取总记录数
+            $result = $conn->query($sqlNum);
+            $row = $result->fetch_assoc();
+            $totalRecords = $row['total'];
+
+            $recordsPerPage = 10; // 每页显示的记录数
+            $totalPages = ceil($totalRecords / $recordsPerPage); // 计算总页数
+            
+            // 输出动态生成的页码
+            echo '<nav id="page" aria-label="...">
+            <ul class="pagination justify-content-center" id="pages">
+            <li class="page-item page-link" id="last">«</li>';
+            for ($i = 0; $i < $totalPages; $i++) {
+                if ($i == 0) {
+                    echo '<li class="pageNum page-item page-link text-center active" style="width: 50px;" value="' . $i . '">' . $i + 1 . '</li>';
+                } else {
+                    echo '<li class="pageNum page-item page-link text-center" style="width: 50px;" value="' . $i . '">' . $i + 1 . '</li>';
+                }
+            }
+            echo '<li class="page-item page-link" id="next" value="' . $totalPages . ' ">»</li>
+            </ul>
+            </nav>';
+            ?>
     </div>
 
     </center>
@@ -456,16 +744,14 @@
                 echo '<div id="' . $row['training_application_id'] . '" class="popup justify-content-center">';
                 echo '    <span class="close-addFoodbtn" data-param1="' . $row['training_application_id'] . '">&times;</span>';
 
-                ?>
-                <form name="teacher_application" action="function/updateApplicationForm.php" method="POST"
-                    class="g-3 needs-validation row" novalidate>
+    ?>
+                <form name="teacher_application" action="function/updateApplicationForm.php" method="POST" class="g-3 needs-validation row" novalidate>
                     <h5 class="card-title text-center fs-4">教師遊戲培訓申請</h5>
                     <h5 class="card-title text-center fs-4">
                         <?php echo $row['training_application_id']; ?>
                     </h5>
                     <div class="col-12"> <label for="school_name">學校名稱</label>
-                        <input type="text" class="form-control" name="school_name" id="school_name" placeholder=""
-                            value="<?php echo $row['school_name']; ?>" required>
+                        <input type="text" class="form-control" name="school_name" id="school_name" placeholder="" value="<?php echo $row['school_name']; ?>" required>
                         <div class="invalid-feedback">
                             請輸入學校名稱
                         </div>
@@ -473,56 +759,49 @@
 
                     <div class="col-12 form-group">
                         <label for="school_mail" class="form-label">學校電郵</label>
-                        <input type="email" class="form-control" name="school_mail" id="school_mail"
-                            value="<?php echo $row['school_mail']; ?>" placeholder="example@gmail.com" required>
+                        <input type="email" class="form-control" name="school_mail" id="school_mail" value="<?php echo $row['school_mail']; ?>" placeholder="example@gmail.com" required>
                         <div class="invalid-feedback">
                             電郵格式不正確
                         </div>
                     </div>
                     <div class="col-6 form-group">
                         <label for="contact_person">聯絡人 </label>
-                        <input type="text" class="form-control" name="contact_person" id="contact_person" placeholder="陳先生, 陳小姐"
-                            value="<?php echo $row['contact_person']; ?>" required>
+                        <input type="text" class="form-control" name="contact_person" id="contact_person" placeholder="陳先生, 陳小姐" value="<?php echo $row['contact_person']; ?>" required>
                         <div class="invalid-feedback">
                             請輸入聯絡人
                         </div>
                     </div>
                     <div class="col-6 form-group">
                         <label for="contact_phone">聯絡電話 </label>
-                        <input type="text" class="form-control " name="contact_phone" id="contact_phone" placeholder="12345678"
-                            value="<?php echo $row['contact_phone']; ?>" pattern="\d{8}" required>
+                        <input type="text" class="form-control " name="contact_phone" id="contact_phone" placeholder="12345678" value="<?php echo $row['contact_phone']; ?>" pattern="\d{8}" required>
                         <div class="invalid-feedback">
                             請輸入香港的電話號碼
                         </div>
                     </div>
                     <div class="col-12 form-group">
                         <label for="venue">地點 </label>
-                        <input type="text" class="form-control" name="venue" id="venue" placeholder="香港專業教育學院 沙田分校 幼兒教育中心"
-                            value="<?php echo $row['venue']; ?>" required>
+                        <input type="text" class="form-control" name="venue" id="venue" placeholder="香港專業教育學院 沙田分校 幼兒教育中心" value="<?php echo $row['venue']; ?>" required>
                         <div class="invalid-feedback">
                             請輸入地點
                         </div>
                     </div>
                     <div class="col-4 form-group">
                         <label for="training_date">日期 </label>
-                        <input type="date" class="form-control" name="training_date" id="training_date" min=""
-                            value="<?php echo $row['training_date']; ?>" placeholder="香港專業教育學院 沙田分校" required>
+                        <input type="date" class="form-control" name="training_date" id="training_date" min="" value="<?php echo $row['training_date']; ?>" placeholder="香港專業教育學院 沙田分校" required>
                         <div class="invalid-feedback">
                             請輸入日期
                         </div>
                     </div>
                     <div class="col-4 form-group">
                         <label for="start_time">開始時間 </label>
-                        <input type="time" class="form-control" name="start_time" id="start_time"
-                            value="<?php echo $row['training_start_time']; ?>" required>
+                        <input type="time" class="form-control" name="start_time" id="start_time" value="<?php echo $row['training_start_time']; ?>" required>
                         <div class="invalid-feedback">
                             請輸入早於結束時間的開始時間
                         </div>
                     </div>
                     <div class="col-4 form-group">
                         <label for="end_time">結束時間 </label>
-                        <input type="time" class="form-control" name="end_time" id="end_time"
-                            value="<?php echo $row['training_end_time']; ?>" required>
+                        <input type="time" class="form-control" name="end_time" id="end_time" value="<?php echo $row['training_end_time']; ?>" required>
                         <div class="invalid-feedback">
                             請輸入晚於開始時間的結束時間
                         </div>
@@ -531,8 +810,7 @@
 
                     <div class="col-6 form-group">
                         <label for="no_of_people">教師人數 </label>
-                        <input class="form-control" type="number" name="no_of_people" id="no_of_people" min="1"
-                            value="<?php echo $row['number_of_people']; ?>" required />
+                        <input class="form-control" type="number" name="no_of_people" id="no_of_people" min="1" value="<?php echo $row['number_of_people']; ?>" required />
                         <div class="invalid-feedback">
                             請輸入有效人數
                         </div>
@@ -578,23 +856,21 @@
                 </div>
 
 
-                <?php
+            <?php
             }
 
             if ($row['training_type'] == "p") {
                 echo '<div id="' . $row['training_application_id'] . '" class="popup justify-content-center">';
                 echo '    <span class="close-addFoodbtn" data-param1="' . $row['training_application_id'] . '">&times;</span>';
 
-                ?>
-                <form name="parent_application" action="function/updateApplicationForm.php" method="POST"
-                    class="g-3 needs-validation row" novalidate>
+            ?>
+                <form name="parent_application" action="function/updateApplicationForm.php" method="POST" class="g-3 needs-validation row" novalidate>
                     <h5 class="card-title text-center fs-4">家長培訓申請</h5>
                     <h5 class="card-title text-center fs-4">
                         <?php echo $row['training_application_id']; ?>
                     </h5>
                     <div class="col-12"> <label for="school_name">學校名稱</label>
-                        <input type="text" class="form-control" name="school_name" id="school_name" placeholder=""
-                            value="<?php echo $row['school_name']; ?>" required>
+                        <input type="text" class="form-control" name="school_name" id="school_name" placeholder="" value="<?php echo $row['school_name']; ?>" required>
                         <div class="invalid-feedback">
                             請輸入學校名稱
                         </div>
@@ -602,56 +878,49 @@
 
                     <div class="col-12 form-group">
                         <label for="school_mail" class="form-label">學校電郵</label>
-                        <input type="email" class="form-control" name="school_mail" id="school_mail"
-                            value="<?php echo $row['school_mail']; ?>" placeholder="example@gmail.com" required>
+                        <input type="email" class="form-control" name="school_mail" id="school_mail" value="<?php echo $row['school_mail']; ?>" placeholder="example@gmail.com" required>
                         <div class="invalid-feedback">
                             電郵格式不正確
                         </div>
                     </div>
                     <div class="col-6 form-group">
                         <label for="contact_person">聯絡人 </label>
-                        <input type="text" class="form-control" name="contact_person" id="contact_person" placeholder="陳先生, 陳小姐"
-                            value="<?php echo $row['contact_person']; ?>" required>
+                        <input type="text" class="form-control" name="contact_person" id="contact_person" placeholder="陳先生, 陳小姐" value="<?php echo $row['contact_person']; ?>" required>
                         <div class="invalid-feedback">
                             請輸入聯絡人
                         </div>
                     </div>
                     <div class="col-6 form-group">
                         <label for="contact_phone">聯絡電話 </label>
-                        <input type="text" class="form-control " name="contact_phone" id="contact_phone" placeholder="12345678"
-                            value="<?php echo $row['contact_phone']; ?>" pattern="\d{8}" required>
+                        <input type="text" class="form-control " name="contact_phone" id="contact_phone" placeholder="12345678" value="<?php echo $row['contact_phone']; ?>" pattern="\d{8}" required>
                         <div class="invalid-feedback">
                             請輸入香港的電話號碼
                         </div>
                     </div>
                     <div class="col-12 form-group">
                         <label for="venue">地點 </label>
-                        <input type="text" class="form-control" name="venue" id="venue" placeholder="香港專業教育學院 沙田分校 幼兒教育中心"
-                            value="<?php echo $row['venue']; ?>" required>
+                        <input type="text" class="form-control" name="venue" id="venue" placeholder="香港專業教育學院 沙田分校 幼兒教育中心" value="<?php echo $row['venue']; ?>" required>
                         <div class="invalid-feedback">
                             請輸入地點
                         </div>
                     </div>
                     <div class="col-4 form-group">
                         <label for="training_date">日期 </label>
-                        <input type="date" class="form-control" name="training_date" id="training_date" min=""
-                            value="<?php echo $row['training_date']; ?>" placeholder="香港專業教育學院 沙田分校" required>
+                        <input type="date" class="form-control" name="training_date" id="training_date" min="" value="<?php echo $row['training_date']; ?>" placeholder="香港專業教育學院 沙田分校" required>
                         <div class="invalid-feedback">
                             請輸入日期
                         </div>
                     </div>
                     <div class="col-4 form-group">
                         <label for="start_time">開始時間 </label>
-                        <input type="time" class="form-control" name="start_time" id="start_time"
-                            value="<?php echo $row['training_start_time']; ?>" required>
+                        <input type="time" class="form-control" name="start_time" id="start_time" value="<?php echo $row['training_start_time']; ?>" required>
                         <div class="invalid-feedback">
                             請輸入早於結束時間的開始時間
                         </div>
                     </div>
                     <div class="col-4 form-group">
                         <label for="end_time">結束時間 </label>
-                        <input type="time" class="form-control" name="end_time" id="end_time"
-                            value="<?php echo $row['training_end_time']; ?>" required>
+                        <input type="time" class="form-control" name="end_time" id="end_time" value="<?php echo $row['training_end_time']; ?>" required>
                         <div class="invalid-feedback">
                             請輸入晚於開始時間的結束時間
                         </div>
@@ -671,8 +940,7 @@
                     </div>
                     <div class="col-6 form-group">
                         <label for="no_of_people">家長人數 </label>
-                        <input class="form-control" type="number" name="no_of_people" id="no_of_people" min="1"
-                            value="<?php echo $row['number_of_people']; ?>" required />
+                        <input class="form-control" type="number" name="no_of_people" id="no_of_people" min="1" value="<?php echo $row['number_of_people']; ?>" required />
                         <div class="invalid-feedback">
                             請輸入有效人數
                         </div>
@@ -692,7 +960,7 @@
                         ];
 
                         // 动态生成复选框
-            
+
                         foreach ($availablePrograms as $program) {
                             $isChecked = in_array($program, $selectedPrograms) ? 'checked' : '';
 
@@ -725,23 +993,21 @@
                 </div>
 
 
-                <?php
+            <?php
             }
 
             if ($row['training_type'] == "c") {
                 echo '<div id="' . $row['training_application_id'] . '" class="popup justify-content-center">';
                 echo '    <span class="close-addFoodbtn" data-param1="' . $row['training_application_id'] . '">&times;</span>';
 
-                ?>
-                <form name="teacher_application" action="function/updateApplicationForm.php" method="POST"
-                    class="g-3 needs-validation row" novalidate>
+            ?>
+                <form name="teacher_application" action="function/updateApplicationForm.php" method="POST" class="g-3 needs-validation row" novalidate>
                     <h5 class="card-title text-center fs-4">本地社區及海外遊戲交流申請</h5>
                     <h5 class="card-title text-center fs-4">
                         <?php echo $row['training_application_id']; ?>
                     </h5>
                     <div class="col-12"> <label for="school_name">學校名稱</label>
-                        <input type="text" class="form-control" name="school_name" id="school_name" placeholder=""
-                            value="<?php echo $row['school_name']; ?>" required>
+                        <input type="text" class="form-control" name="school_name" id="school_name" placeholder="" value="<?php echo $row['school_name']; ?>" required>
                         <div class="invalid-feedback">
                             請輸入學校/團體名稱
                         </div>
@@ -749,56 +1015,49 @@
 
                     <div class="col-12 form-group">
                         <label for="school_mail" class="form-label">學校電郵</label>
-                        <input type="email" class="form-control" name="school_mail" id="school_mail"
-                            value="<?php echo $row['school_mail']; ?>" placeholder="example@gmail.com" required>
+                        <input type="email" class="form-control" name="school_mail" id="school_mail" value="<?php echo $row['school_mail']; ?>" placeholder="example@gmail.com" required>
                         <div class="invalid-feedback">
                             電郵格式不正確
                         </div>
                     </div>
                     <div class="col-6 form-group">
                         <label for="contact_person">聯絡人 </label>
-                        <input type="text" class="form-control" name="contact_person" id="contact_person" placeholder="陳先生, 陳小姐"
-                            value="<?php echo $row['contact_person']; ?>" required>
+                        <input type="text" class="form-control" name="contact_person" id="contact_person" placeholder="陳先生, 陳小姐" value="<?php echo $row['contact_person']; ?>" required>
                         <div class="invalid-feedback">
                             請輸入聯絡人
                         </div>
                     </div>
                     <div class="col-6 form-group">
                         <label for="contact_phone">聯絡電話 </label>
-                        <input type="text" class="form-control " name="contact_phone" id="contact_phone" placeholder="12345678"
-                            value="<?php echo $row['contact_phone']; ?>" pattern="\d{8}" required>
+                        <input type="text" class="form-control " name="contact_phone" id="contact_phone" placeholder="12345678" value="<?php echo $row['contact_phone']; ?>" pattern="\d{8}" required>
                         <div class="invalid-feedback">
                             請輸入香港的電話號碼
                         </div>
                     </div>
                     <div class="col-12 form-group">
                         <label for="venue">地點 </label>
-                        <input type="text" class="form-control" name="venue" id="venue" placeholder="香港專業教育學院 沙田分校 幼兒教育中心"
-                            value="<?php echo $row['venue']; ?>" required>
+                        <input type="text" class="form-control" name="venue" id="venue" placeholder="香港專業教育學院 沙田分校 幼兒教育中心" value="<?php echo $row['venue']; ?>" required>
                         <div class="invalid-feedback">
                             請輸入地點
                         </div>
                     </div>
                     <div class="col-4 form-group">
                         <label for="training_date">日期 </label>
-                        <input type="date" class="form-control" name="training_date" id="training_date" min=""
-                            value="<?php echo $row['training_date']; ?>" placeholder="香港專業教育學院 沙田分校" required>
+                        <input type="date" class="form-control" name="training_date" id="training_date" min="" value="<?php echo $row['training_date']; ?>" placeholder="香港專業教育學院 沙田分校" required>
                         <div class="invalid-feedback">
                             請輸入日期
                         </div>
                     </div>
                     <div class="col-4 form-group">
                         <label for="start_time">開始時間 </label>
-                        <input type="time" class="form-control" name="start_time" id="start_time"
-                            value="<?php echo $row['training_start_time']; ?>" required>
+                        <input type="time" class="form-control" name="start_time" id="start_time" value="<?php echo $row['training_start_time']; ?>" required>
                         <div class="invalid-feedback">
                             請輸入早於結束時間的開始時間
                         </div>
                     </div>
                     <div class="col-4 form-group">
                         <label for="end_time">結束時間 </label>
-                        <input type="time" class="form-control" name="end_time" id="end_time"
-                            value="<?php echo $row['training_end_time']; ?>" required>
+                        <input type="time" class="form-control" name="end_time" id="end_time" value="<?php echo $row['training_end_time']; ?>" required>
                         <div class="invalid-feedback">
                             請輸入晚於開始時間的結束時間
                         </div>
@@ -807,8 +1066,7 @@
 
                     <div class="col-6 form-group">
                         <label for="no_of_people">人數 </label>
-                        <input class="form-control" type="number" name="no_of_people" id="no_of_people" min="1"
-                            value="<?php echo $row['number_of_people']; ?>" required />
+                        <input class="form-control" type="number" name="no_of_people" id="no_of_people" min="1" value="<?php echo $row['number_of_people']; ?>" required />
                         <div class="invalid-feedback">
                             請輸入有效人數
                         </div>
@@ -830,9 +1088,12 @@
                                     <input class="form-check-input" type="checkbox" name="programs[]" value="' . $game . '" id="' . $game . '" ' . $isChecked . '>
                                     <label class="form-check-label" for="' . $game . '">' . $game . '</label>
                                 </div>';
+<<<<<<< HEAD
 
-                           
 
+
+=======
+>>>>>>> 125c099359f9a95fb59eece80b5ecb042d1fb54a
                         }
                         if ($row['application_status'] === 'approved') {
                             $buttonStyle = "background-color: #ccc; color: #555; cursor: not-allowed;";
@@ -850,14 +1111,13 @@
                     <input type="hidden" name="application_datetime" value="<?php echo $row['application_datetime']; ?>" />
 
                     <button style="<?php echo $buttonStyle; ?>" class="updateForm btn btn-primary col-12 mt-3" type="submit" <?php echo ($row['application_status'] === 'approved') ? 'disabled' : ''; ?>>更新</button>
-
+                    
 
                     </div>
                 </form>
                 </div>
-                <?php
+    <?php
             }
-
         }
     }
 

@@ -39,6 +39,14 @@
     include "function/check_login.php";
     include 'non-function/header.php';
     include 'non-function/sidebar.php';
+    include "non-function/library_css.php";
+    ?>
+
+    <?php
+    $_SESSION['ApllicationFormSorting'] = ["training_application_id", "DESC"];
+    $orderByColumn = isset($_SESSION['ApllicationFormSorting'][0]) ? $_SESSION['ApllicationFormSorting'][0] : ''; // 檢查並獲取排序的欄位名稱
+    $orderByDirection = isset($_SESSION['ApllicationFormSorting'][1]) ? $_SESSION['ApllicationFormSorting'][1] : ''; // 檢查並獲取排序的方向
+    
     ?>
     <style>
         /* 创建包装整个表格的 div */
@@ -94,7 +102,7 @@
             padding: 8px;
             text-align: left;
             border-bottom: 1px solid #ddd;
-            font-weight: bold;
+
         }
 
         .viewDetail {
@@ -208,6 +216,10 @@
             animation: spin 2s linear infinite;
         }
 
+        .sortingPointer {
+            cursor: pointer;
+        }
+
         @keyframes spin {
             0% {
                 transform: rotate(0deg);
@@ -276,8 +288,10 @@
                 var inputValue = $(this).val();
             });
 
-
+            var currentPage = 0;
+            var totalPages = 0;
             $("#search").on("input", function () {
+
                 var inputValue = $(this).val();
                 handleSearchOrClick(inputValue, 0);
                 //update index
@@ -291,28 +305,42 @@
                     dataType: "json",
                     success: function (data) {
                         var totalRecords = data.length;; // 
-                        var recordsPerPage = 10; //
-                        var totalPages = totalRecords / 10; // 
+                        var recordsPerPage = 10;
+                        var totalPages = Math.ceil(totalRecords / recordsPerPage);
 
+                       /* console.log(totalPages);
+                        console.log(77777777777777);*/
                         // 
+                        if (isNaN(totalPages)) {
+                            $('#page').html("No related record");
+                        } else {
+                            var pagesHTML = '<ul class="pagination justify-content-center" id="pages">' +
+                                '<li class="page-item page-link" id="last">«</li>';
 
-                        var pagesHTML = '<ul class="pagination justify-content-center" id="pages">' +
-                            '<li class="page-item page-link">«</li>';
+                            for (var i = 0; i < totalPages; i++) {
+                                if (i == 0) {
+                                    pagesHTML += '<li class="pageNum page-item page-link text-center active" style="width: 50px;" value="' + i + '">' + (i + 1) + '</li>';
+                                } else {
+                                    pagesHTML += '<li class="pageNum page-item page-link text-center" style="width: 50px;" value="' + i + '">' + (i + 1) + '</li>';
+                                }
 
-                        for (var i = 0; i < totalPages; i++) {
-                            pagesHTML += '<li class="pageNum page-item" style="width: 50px;" value="' + i + '">' + (i + 1) + '</li>';
+                                if(i==3){
+                                    break;
+                                }
+                            }
+
+                            if (totalPages > 3) {
+                                pagesHTML += '<li class="page-item page-link">...</li>';
+                                pagesHTML += '<li class="pageNum page-item page-link text-center" style="width: 50px;" value="' + totalPages + '">' + totalPages + '</li>';
+                            }
+                            pagesHTML += '<li class="page-item page-link" id="next" value="' + totalPages + '">»</li>' +
+                                '</ul>';
+
+                            // 将生成的页码添加到页面中
+                            $('#page').html(pagesHTML);
+
                         }
 
-                        pagesHTML += '<li class="page-item page-link">»</li>' +
-                            '</ul>';
-
-                        // 将生成的页码添加到页面中
-                        $('#page').html(pagesHTML);
-
-                        $(".pageNum").click(function () {
-                            var otherValue = $(this).val();
-                            handleSearchOrClick($("#search").val(), otherValue);
-                        });
                     },
                     error: function (xhr, status, error) {
                         console.error("Error: " + error);
@@ -320,10 +348,105 @@
                 });
             });
 
-            $(".pageNum").click(function () {
-                var otherValue = $(this).val();
-                handleSearchOrClick($("#search").val(), otherValue);
+
+            $('#page').on('click', '#last', function () {
+                var max = $("#next").val();
+                var lastIndex = parseInt(currentPage) - 1;
+                if (lastIndex >= 0) {
+                    handleSearchOrClick($("#search").val(), lastIndex);
+                    currentPage = lastIndex;
+                    $('#pages li').removeClass('active');
+                    $('#pages li.pageNum').eq(lastIndex).addClass('active');
+                }
+                if (lastIndex > 1) {
+                    generatePagination(lastIndex, max);
+                }
+
             });
+            $('#page').on('click', '#next', function () {
+                var nextIndex = parseInt(currentPage) + 1;
+                if (nextIndex < $(this).val()) {
+                    handleSearchOrClick($("#search").val(), nextIndex);
+                    currentPage = nextIndex;
+                    $('#pages li').removeClass('active');
+                    $('#pages li.pageNum').eq(currentPage).addClass('active');
+                    if (nextIndex > 2 && nextIndex <= $(this).val()) {
+
+                        generatePagination(nextIndex, $(this).val());
+                    }
+                }
+
+                // 假設你有一組需要檢查的元素
+                var elements = $('#pages li.pageNum');
+
+                for (var i = 0; i < elements.length; i++) {
+                    var value = $(elements[i]).attr('value'); // 獲取每個元素的值
+                    if (value == nextIndex) {
+                        // 找到值等於 nextIndex 的元素，設置為 active
+                        $(elements[i]).addClass('active');
+                    } else {
+                        // 如果不是 nextIndex，確保移除 active 類別
+                        $(elements[i]).removeClass('active');
+                    }
+                }
+
+
+
+
+
+            });
+
+            $("#page").on('click', '.pageNum', function () {
+                var max = $("#next").val();
+                var otherValue = $(this).val();
+                currentPage = otherValue;
+                handleSearchOrClick($("#search").val(), otherValue);
+
+
+                if (currentPage <= max && currentPage >= 1) {
+                    if (currentPage == max) {
+                        generatePagination(currentPage, max);
+                    } else {
+                        generatePagination(currentPage + 1, max);
+                    }
+                    $('.pageNum').removeClass('active');
+                    $('#pages li.pageNum').eq(1).addClass('active');
+                }
+                if (currentPage == max - 1) {
+                    $('.pageNum').removeClass('active');
+                    $('#pages li.pageNum').eq(2).addClass('active');
+                }
+
+                if (currentPage == 0) {
+                    $('.pageNum').removeClass('active');
+                    $('#pages li.pageNum').eq(0).addClass('active');
+                }
+            });
+
+            $("#formRecord th").on('click', function () {
+                var column = $(this).data("column");
+
+                // 使用 AJAX 發送資料到 PHP 檔案
+                $.ajax({
+                    url: 'function/handleApplicationSorting.php',
+                    method: 'POST',
+                    data: { columnData: column }, // 將資料作為物件傳遞
+                    success: function (response) {
+                        console.log('Data sent successfully.');
+                        // 此處可以處理從 PHP 回傳的任何回應
+                        console.log('Response from PHP:', response);
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error sending data:', error);
+                    }
+                });
+
+                handleSearchOrClick($("#search").val(), 0);
+                currentPage = 0;
+                $('#pages li').removeClass('active');
+                $('#pages li.pageNum').eq(currentPage).addClass('active');
+            });
+
         });
         function handleSearchOrClick(value, pageNum) {
 
@@ -341,23 +464,23 @@
                 dataType: "json",
                 success: function (data) {
                     $("#formRecord").html(""); // 清空表格内容
-                    $("#formRecord").html("<tr><td colspan='8'>" + data.length + "</td></tr>");
+                    //$("#formRecord").html("<tr><td colspan='8'>" + data.length + "</td></tr>");
                     if (data.length === 0 || Object.keys(data[0]).length === 0) {
-                        $("#formRecord").html("<tr><td colspan='8'>No related record</td></tr>");
+
                     } else {
-                        $("#formRecord").append("<tr><th>Training Application ID</th>" +
-                            "<th>Training Type</th>" +
-                            "<th>School Name</th>" +
-                            "<th>School Email</th>" +
-                            "<th>Contact Person</th>" +
-                            "<th>Contact Phone</th>" +
-                            "<th>Application Status</th>" +
-                            "<th>Detail</th></tr>");
+                        $("#formRecord").append("<tr><th class=sortingPointer data-column=training_application_id>Training Application ID</th>" +
+                            "<th class=sortingPointer data-column=training_type >Training Type</th>" +
+                            "<th class=sortingPointer data-column=school_name >School Name</th>" +
+                            "<th class=sortingPointer data-column=school_mail >School Email</th>" +
+                            "<th class=sortingPointer data-column=contact_person >Contact Person</th>" +
+                            "<th class=sortingPointer data-column=contact_phone >Contact Phone</th>" +
+                            "<th class=sortingPointer  data-column=application_status>Application Status</th>" +
+                            "<th >Detail</th></tr>");
 
                         $.each(data, function (index, row) {
 
                             var newRow = "<tr>";
-                            newRow += "<td>" + (row.training_application_id ? row.training_application_id : '') + "</td>";
+                            newRow += "<td><b>" + (row.training_application_id ? row.training_application_id : '') + "</td>";
                             newRow += "<td>" + (row.training_type ? row.training_type : '') + "</td>";
                             newRow += "<td>" + (row.school_name ? row.school_name : '') + "</td>";
                             newRow += "<td>" + (row.school_mail ? row.school_mail : '') + "</td>";
@@ -370,7 +493,7 @@
 
 
                         });
-                        var formType;
+                        //var formType;
                         // 添加click事件监听器
                         $(".viewDetail").click(function () {
                             var formid = $(this).val();
@@ -388,6 +511,30 @@
                             $(this).css('display', 'none');
                             $("body").removeClass("no-scroll");
                         });
+
+                        $("#formRecord th").on('click', function () {
+                            var column = $(this).data("column");
+
+                            // 使用 AJAX 發送資料到 PHP 檔案
+                            $.ajax({
+                                url: 'function/handleApplicationSorting.php',
+                                method: 'POST',
+                                data: { columnData: column }, // 將資料作為物件傳遞
+                                success: function (response) {
+                                    console.log('Data sent successfully.');
+                                    // 此處可以處理從 PHP 回傳的任何回應
+                                    console.log('Response from PHP:', response);
+                                },
+                                error: function (xhr, status, error) {
+                                    console.error('Error sending data:', error);
+                                }
+                            });
+
+                            handleSearchOrClick($("#search").val(), 0);
+                            currentPage = 0;
+                            $('#pages li').removeClass('active');
+                            $('#pages li.pageNum').eq(currentPage).addClass('active');
+                        });
                     }
                 },
                 error: function (xhr, status, error) {
@@ -395,6 +542,46 @@
                 }
             });
 
+
+        }
+
+        function generatePagination(nextIndex, totalPages) {
+
+            var pagesHTML = '<ul class="pagination justify-content-center" id="pages">' +
+                '<li class="page-item page-link" id="last">«</li>';
+
+            if (nextIndex < totalPages) {
+                for (var i = nextIndex - 2; i < nextIndex + 1; i++) {
+
+                    pagesHTML += '<li class="pageNum page-item page-link text-center" style="width: 50px;" value="' + i + '">' + (i + 1) + '</li>';
+
+                }
+                $('#pages li').removeClass('active');
+                $('#pages li.pageNum').eq(2).addClass('active');
+            } else {
+                for (var i = nextIndex - 3; i < nextIndex; i++) {
+                    pagesHTML += '<li class="pageNum page-item page-link text-center" style="width: 50px;" value="' + i + '">' + (i + 1) + '</li>';
+
+                }
+                $('#pages li').removeClass('active');
+                $('#pages li.pageNum').eq(3).addClass('active');
+            }
+
+
+
+            if (nextIndex < totalPages - 1 && totalPages > 3) {
+                pagesHTML += '<li class="page-item page-link">...</li>';
+                pagesHTML += '<li class="pageNum page-item page-link text-center" style="width: 50px;" value="' + (totalPages - 1) + '">' + totalPages + '</li>';
+            }
+
+
+            pagesHTML += '<li class="page-item page-link" id="next" value="' + totalPages + '">»</li>' +
+                '</ul>';
+
+            // 將生成的分頁添加到頁面上
+            $('#page').html(pagesHTML);
+
+            // 更新選定頁面的樣式
 
         }
     </script>
@@ -416,38 +603,18 @@
                 <input class="form-control" id="search" type="text" placeholder="Search.."><br>
 
             </form>
-            <?php
-            $sql = "SELECT COUNT(*) as total FROM training_application"; // 获取总记录数
-            $result = $conn->query($sql);
-            $row = $result->fetch_assoc();
-            $totalRecords = $row['total'];
-
-            $recordsPerPage = 10; // 每页显示的记录数
-            $totalPages = ceil($totalRecords / $recordsPerPage); // 计算总页数
-            
-            // 输出动态生成的页码
-            echo '<nav id="page" aria-label="...">
-            <ul class="pagination justify-content-center" id="pages">
-            <li class="page-item page-link">«</li>';
-            for ($i = 0; $i < $totalPages; $i++) {
-                echo '<li class="pageNum" class="page-item" style="width: 50px;" value="' . $i . '">' . $i + 1 . '</li>';
-            }
-            echo '<li class="page-item page-link">»</li>
-            </ul>
-            </nav>';
-            ?>
 
             <div class="formList">
                 <table id="formRecord">
 
                     <tr>
-                        <th>Training Application ID</th>
-                        <th>Training Type</th>
-                        <th>School Name</th>
-                        <th>School Email</th>
-                        <th>Contact Person</th>
-                        <th>Contact Phone</th>
-                        <th>Application Status</th>
+                        <th class="sortingPointer" data-column="training_application_id">Training Application ID</th>
+                        <th class="sortingPointer" data-column="training_type">Training Type</th>
+                        <th class="sortingPointer" data-column="school_name">School Name</th>
+                        <th class="sortingPointer" data-column="school_mail">School Email</th>
+                        <th class="sortingPointer" data-column="contact_person">Contact Person</th>
+                        <th class="sortingPointer" data-column="contact_phone">Contact Phone</th>
+                        <th class="sortingPointer" data-column="application_status">Application Status</th>
                         <th>Detail</th>
 
                     </tr>
@@ -458,13 +625,14 @@
                         $searchKeyword = $_POST["searchText"];
                     }
 
-                    $sql = "SELECT * FROM training_application";
+                    $sql = "SELECT * FROM training_application  ORDER BY $orderByColumn $orderByDirection";
                     $result = $conn->query($sql);
                     $counter = 0;
                     if ($result->num_rows > 0) {
                         while ($row = $result->fetch_assoc()) {
                             echo "<tr>";
-                            echo "<td>" . $row['training_application_id'] . "</td>";
+                            echo "<th>" . $row['training_application_id'] . "</th>";
+
                             echo "<td>" . $row['training_type'] . "</td>";
                             echo "<td>" . $row['school_name'] . "</td>";
                             echo "<td>" . $row['school_mail'] . "</td>";
@@ -484,8 +652,42 @@
                     ?>
 
                 </table>
+
+
             </div>
+            <?php
+            $sql = "SELECT COUNT(*) as total FROM training_application"; // 获取总记录数
+            $result = $conn->query($sql);
+            $row = $result->fetch_assoc();
+            $totalRecords = $row['total'];
+
+            $recordsPerPage = 10; // 每页显示的记录数
+            $totalPages = ceil($totalRecords / $recordsPerPage); // 计算总页数
+            
+            // 输出动态生成的页码
+            echo '<nav id="page" aria-label="...">
+            <ul class="pagination justify-content-center" id="pages">
+            <li class="page-item page-link" id="last">«</li>';
+            for ($i = 0; $i < 3; $i++) {
+                if ($i == 0) {
+                    echo '<li class="pageNum page-item page-link text-center active" style="width: 50px;" value="' . $i . '">' . $i + 1 . '</li>';
+                } else {
+                    echo '<li class="pageNum page-item page-link text-center" style="width: 50px;" value="' . $i . '">' . $i + 1 . '</li>';
+                }
+            }
+            if ($totalPages > 3) {
+                echo '<li class="page-item page-link" >...</li>';
+                echo '<li class="pageNum page-item page-link text-center" style="width: 50px;" value="' . ($totalPages - 1) . '">' . $totalPages . '</li>';
+            }
+            echo '<li class="page-item page-link" id="next" value="' . $totalPages . ' ">»</li>
+
+            </ul>
+            </nav>';
+            //echo $_SESSION['ApllicationFormSorting'][0];
+            ?>
+
     </div>
+
 
     </center>
 
@@ -912,12 +1114,11 @@
                     <input type="hidden" name="trainType" value="<?php echo $row['training_type']; ?>" />
                     <input type="hidden" name="application_datetime" value="<?php echo $row['application_datetime']; ?>" />
 
-                    <<<<<<< HEAD <button class="updateForm btn btn-primary col-12 mt-3" type="submit">更新</button>
-                        =======
-                        <button class="btn btn-primary col-12 mt-3" type="submit">更新</button>
-                        >>>>>>> c86612ada59fc6d472344f3381efbbc4606e0d4f
+                    <button class="updateForm btn btn-primary col-12 mt-3" type="submit">更新</button>
 
-                        </div>
+
+
+                    </div>
                 </form>
                 </div>
                 <?php
