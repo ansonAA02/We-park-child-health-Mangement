@@ -94,14 +94,14 @@
                         </div><br />
                         <div class="form-group">
                           <label for="editTitle">Title</label>
-                          <textarea id="editTitle" class="form-control" name="editTitle" cols="40" rows="3" required
+                          <textarea id="editTitle" class="form-control" name="editTitle" cols="40" rows="5" required
                             style="min-height: 100px;"></textarea>
                         </div><br>
 
 
                         <div class="form-group">
                           <label for="editDescription">Description</label>
-                          <textarea id="editDescription" class="form-control" name="editDescription" cols="40" rows="3"
+                          <textarea id="editDescription" class="form-control" name="editDescription" cols="40" rows="5"
                             required style="min-height: 100px;"></textarea>
                         </div><br />
                       </div>
@@ -119,7 +119,6 @@
               <div class="card">
                 <div class="">
                   <h3 class="m-2">
-                    <center>Current Image</center>
                   </h3>
                   <div class="d-flex justify-content-center align-items-center" id="btnControl">
                     <button style="" type="button" class="btn btn-secondary m-2" id="previous">
@@ -230,14 +229,14 @@
                   </div><br />
                   <div class="form-group">
                     <label for="addTitle">Title</label>
-                    <textarea class="form-control" name="title" id="addTitle" cols="40" rows="3" required
+                    <textarea class="form-control" name="title" id="addTitle" cols="40" rows="5" required
                       style="min-height: 100px;"></textarea>
                   </div><br>
 
 
                   <div class="form-group">
                     <label for="addDescription">Description</label>
-                    <textarea class="form-control" name="description" id="addDescription" cols="40" rows="3" required
+                    <textarea class="form-control" name="description" id="addDescription" cols="40" rows="5" required
                       style="min-height: 100px;"></textarea>
                   </div><br />
 
@@ -317,9 +316,9 @@
 
                       const [file] = editFileToAdd.files;
                       if (file) {
-                        homepage_img_infos[currentPos].img_path = file;
+                        gamezones[currentPos].img_path = file;
                         if (!added_img_sequence.includes(currentPos)) {
-                          added_img_sequence.push(homepage_img_infos[currentPos].sequence)
+                          added_img_sequence.push(gamezones[currentPos].sequence)
                         }
                       }
                       setup()

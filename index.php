@@ -134,7 +134,7 @@
                   buttonElement.className = (index === 0) ? 'active' : '';
 
                   carouselIndicators.appendChild(buttonElement);
-                  
+
                   var carouselItem = document.createElement('div');
                   carouselItem.className = 'carousel-item ' + activeClass;
 
@@ -498,10 +498,12 @@ EOD;
     </div>
     <script>
       document.addEventListener("DOMContentLoaded", function () {
-        fetch("./function/game_zone.json")
+        fetch("./function/game_zone.json", {
+          cache: "no-cache"
+        })
           .then((res) => res.json())
           .then((data) => {
-            sortedData = data.sort((a, b) => a.position - b.position)
+            sortedData = data.sort((a, b) => a.sequence - b.sequence)
             const container = document.getElementById("gamezone_row")
             container.classList.add("justify-content-center")
             for (var gamezone of sortedData) {
@@ -518,9 +520,8 @@ EOD;
               cardDiv.classList.add('card');
               var img = document.createElement('img');
               img.src = gamezone.img_path;
-              img.classList.add('card-img-top');
+              img.classList = 'card-img-top pt_child';
               img.alt = '...';
-              img.id = 'pt_child';
               img.minWidth = "320px"
               var cardBodyDiv = document.createElement('div');
               cardBodyDiv.classList.add('card-body');

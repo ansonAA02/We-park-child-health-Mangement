@@ -13,10 +13,12 @@
   <link href='https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css' rel='stylesheet'>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
   <script src="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
   <!-- Upload Excel CSS -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
   <script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
   <!-- Custom styles for this template -->
   <link href="assets/css/dashboard.css" rel="stylesheet">
@@ -164,15 +166,15 @@
             while ($rc = mysqli_fetch_assoc($rs)) {
               $status = "";
               if ($rc['bookingStatus'] == "Reject") {
-                $status = "<p class='badge rounded-pill bg-danger'>Rejected</p>";
+                $status = "<a class='badge rounded-pill bg-danger'>Rejected</a>";
               } else if ($rc['bookingStatus'] == "Waiting Payment") {
-                $status = "<p class='badge rounded-pill bg-warning text-dark'>Waiting Payment</p>";
+                $status = "<a class='badge rounded-pill bg-warning text-dark'>Waiting Payment</a>";
               } else if ($rc['bookingStatus'] == "Completed") {
-                $status = "<p class='badge rounded-pill bg-info text-dark'>Completed</p>";
+                $status = "<a class='badge rounded-pill bg-info text-dark'>Completed</a>";
               } else if ($rc['bookingStatus'] == "Approve") {
-                $status = "<p class='badge rounded-pill bg-success'>Approved</p>";
+                $status = "<a class='badge rounded-pill bg-success'>Approved</a>";
               } else if ($rc['bookingStatus'] == "Waiting Approve") {
-                $status = "<p class='badge rounded-pill bg-secondary'>Waiting Approved</p>";
+                $status = "<a class='badge rounded-pill bg-secondary text-white'>Waiting Approved</a>";
               }
 
 
@@ -243,7 +245,7 @@
           </tbody></table></div>";
           echo $tableStr;
           echo '<center><tr><td colspan="5"><a href="bookingRecord.php?page=1" class="btn btn-primary"><i class="bi bi-chevron-bar-left"></i></a>  <a href="bookingRecord.php?page=' . ($page - 1) . '" class="btn btn-primary"><i class="bi bi-chevron-left"></i></a>   <a href="bookingRecord.php?page=' . ($page + 1) . '" class="btn btn-primary"><i class="bi bi-chevron-right"></i></a>  <a href="bookingRecord.php?page=' . $total . '" class="btn btn-primary"><i class="bi bi-chevron-bar-right"></i></a></td></tr></center>';
-          echo  "<center>Current Page: $page   Total Pages: $total<center>";
+          echo "<center>Current Page: $page   Total Pages: $total<center>";
           ?>
 
         </section>
@@ -252,21 +254,21 @@
   </main>
 
   <script>
-    $(document).ready(function() {
-      $("#myInput").on("keyup", function() {
+    $(document).ready(function () {
+      $("#myInput").on("keyup", function () {
         var value = $(this).val().toLowerCase();
-        $("#myTable tr").filter(function() {
+        $("#myTable tr").filter(function () {
           $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
         });
       });
     });
-    $("button#uoload_receipt").click(function() {
+    $("button#uoload_receipt").click(function () {
       //alert("The paragraph was clicked.");
       var id = $(this).data('id');
       $('#uploadReceipt').data('id', id).modal('show');
       $('#bookingId').val($(this).attr("name"));
     });
-    $("button#view_receipt").click(function() {
+    $("button#view_receipt").click(function () {
       //alert("The paragraph was clicked.");
       //var path = $(this).attr("name");
       if ($(this).attr("name") != "") {
@@ -277,14 +279,14 @@
       //alert("uploads/"+email+"/"+path+".jpg"); 
     });
 
-    $("button#delete").click(function() {
+    $("button#delete").click(function () {
       bookingId = $(this).attr("name");
       //alert(bookingId);
       $.ajax({
         url: "staff/function/getBookingData.php?bookingId=" + bookingId,
         method: "GET",
         dataType: "json",
-        success: function(res) {
+        success: function (res) {
           console.log(res);
 
           /*var time = new Date(res[0].start),
@@ -322,17 +324,23 @@
           $('input#email').val(res[0].email);
           //console.log(res[0].bookingStatus);
         },
-        error: function(err) {},
+        error: function (err) { },
       });
     });
   </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+    crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/feather-icons@4.28.0/dist/feather.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
   <script src="javascript/dashboard.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
+    crossorigin="anonymous"></script>
 
 
   <!-- upload Receipt Form-->
@@ -354,8 +362,10 @@
                       <p class="card-text mb-auto">(1) Users can transfer the payment via HSBC </p><br>
                       <p class="card-text mb-auto">Account Number : 747152221838 </p>
                       <p class="card-text mb-auto">Account Name : IVE (Sha Tin) </p><br>
-                      <p class="card-text mb-auto">(2) Payment must be transferred within two days, otherwise thee booking might be canceled</p><br>
-                      <p class="card-text mb-auto">(3) Once you have completed your bank transfer, please upload the deposit receipt below </p>
+                      <p class="card-text mb-auto">(2) Payment must be transferred within two days, otherwise thee
+                        booking might be canceled</p><br>
+                      <p class="card-text mb-auto">(3) Once you have completed your bank transfer, please upload the
+                        deposit receipt below </p>
                     </div>
                   </div>
                 </div>
@@ -363,9 +373,11 @@
                   <div class="card">
                     <div class="card-body" style="background-color: white;">
                       <h5 class="card-title">FPS</h5>
-                      <p class="card-text mb-auto">(1) Log on to your bank's mobile app and select "FPS" as transfer method </p><br>
+                      <p class="card-text mb-auto">(1) Log on to your bank's mobile app and select "FPS" as transfer
+                        method </p><br>
                       <p class="card-text mb-auto">(2) Scan QR code </p><br>
-                      <p class="card-text mb-auto">(3) After you have completed the transfer, please upload the receipt below </p><br>
+                      <p class="card-text mb-auto">(3) After you have completed the transfer, please upload the receipt
+                        below </p><br>
                       <div class="text-center">
                         <img src="assets/img/fps.png" width="50%" height=auto alt="">
                       </div>
@@ -382,31 +394,39 @@
                 <div class="accordion" id="accordionExample">
                   <div class="accordion-item">
                     <h2 class="accordion-header" id="headingOne">
-                      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                      <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                         Bank Transfer
                       </button>
                     </h2>
-                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                      data-bs-parent="#accordionExample">
                       <div class="accordion-body">
                         <p class="card-text mb-auto">(1) Users can transfer the payment via HSBC </p><br>
                         <p class="card-text mb-auto">Account Number : 747152221838 </p>
                         <p class="card-text mb-auto">Account Name : IVE (Sha Tin) </p><br>
-                        <p class="card-text mb-auto">(2) Payment must be transferred within two days, otherwise thee booking might be canceled</p><br>
-                        <p class="card-text mb-auto">(3) Once you have completed your bank transfer, please upload the deposit receipt below </p>
+                        <p class="card-text mb-auto">(2) Payment must be transferred within two days, otherwise thee
+                          booking might be canceled</p><br>
+                        <p class="card-text mb-auto">(3) Once you have completed your bank transfer, please upload the
+                          deposit receipt below </p>
                       </div>
                     </div>
                   </div>
                   <div class="accordion-item">
                     <h2 class="accordion-header" id="headingTwo">
-                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                         FPS
                       </button>
                     </h2>
-                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                      data-bs-parent="#accordionExample">
                       <div class="accordion-body">
-                        <p class="card-text mb-auto">(1) Log on to your bank's mobile app and select "FPS" as transfer method </p><br>
+                        <p class="card-text mb-auto">(1) Log on to your bank's mobile app and select "FPS" as transfer
+                          method </p><br>
                         <p class="card-text mb-auto">(2) Scan QR code </p><br>
-                        <p class="card-text mb-auto">(3) After you have completed the transfer, please upload the receipt below </p><br>
+                        <p class="card-text mb-auto">(3) After you have completed the transfer, please upload the
+                          receipt below </p><br>
                         <div class="text-center">
                           <img src="assets/img/fps.png" width="100%" height=auto alt="">
                         </div>
@@ -419,7 +439,8 @@
               <!-- End Phone Size -->
             </div>
             <p>Select the receipt copy to upload:</p>
-            <input class="btn btn-default" type="file" name="fileToUpload" id="fileToUpload" accept=".JPG, .JPEG, .PNG , .GIF" required>
+            <input class="btn btn-default" type="file" name="fileToUpload" id="fileToUpload"
+              accept=".JPG, .JPEG, .PNG , .GIF" required>
             <input type="hidden" id="bookingId" name="bookingId" value="">
 
             <div class="modal-footer">
@@ -453,8 +474,8 @@
 
   <!-- End Vertically centered Modal-->
 
-   <!-- Delete Alert Message Box -->
-   <div class="modal fade" id="verticalycentered" tabindex="-1" aria-hidden="true" style="display: none;">
+  <!-- Delete Alert Message Box -->
+  <div class="modal fade" id="verticalycentered" tabindex="-1" aria-hidden="true" style="display: none;">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
@@ -497,12 +518,18 @@
 
 
   <!-- JavaScript 文件是可选的。从以下两种建议中选择一个即可！ -->
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
+    crossorigin="anonymous"></script>
   <!-- 选项 1：jQuery 和 Bootstrap 集成包（集成了 Popper） -->
 
   <script src='assets/dist/index.global.js'></script>
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+    crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/feather-icons@4.28.0/dist/feather.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
   <script src="assets/js/dashboard.js"></script>
