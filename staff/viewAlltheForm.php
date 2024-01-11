@@ -138,6 +138,13 @@
             /* 圆角按钮 */
             cursor: pointer;
             /* 鼠标悬停时显示手型光标 */
+            width: 200px;
+            /* 按钮寬度 */
+            height: 50px;
+            /* 按钮高度 */
+            margin: 0 auto;
+            text-align: center;
+            display: block;
 
         }
 
@@ -219,6 +226,34 @@
         .sortingPointer {
             cursor: pointer;
         }
+
+        .editButton {
+            float: right;
+            /* 靠右浮動 */
+            /* 或者使用 flexbox 屬性 */
+            /* display: flex; */
+            /* justify-content: flex-end; */
+            /* 你可以根據需求選擇使用 float 或 flexbox */
+
+            background-color: #D06EFD;
+            /* 十六进制颜色值 */
+            background-color: rgb(13, 110, 253);
+            /* RGB 颜色值 */
+            color: #fff;
+            /* 文本颜色，白色或其他适合的颜色 */
+
+            /* 按钮内边距，可根据需要调整 */
+            border: none;
+            /* 去掉按钮边框 */
+            border-radius: 5px;
+            /* 圆角按钮 */
+            cursor: pointer;
+            /* 鼠标悬停时显示手型光标 */
+            width: 200px;
+            height: 40px;
+            /*bottom: 200px;*/
+        }
+
 
         @keyframes spin {
             0% {
@@ -463,6 +498,24 @@
                 $('#pages li.pageNum').eq(currentPage).addClass('active');
             });
 
+            $("#editVerfyEmailButton").click(function () {
+                var formid = "editVerfyEmail";
+                formType = formid;
+                $("body").addClass("no-scroll");
+                $("#" + formid).css('display', 'block');
+                var overlay = document.getElementById("overlay");
+                overlay.style.display = "block";
+                overlay.addEventListener("click", function (event) {
+                    event.stopPropagation();
+                });
+            });
+
+            $(".close-btn-EditVerifyEmail").click(function () {
+                var param1 = "editVerfyEmail";
+                $("#" + param1).css('display', 'none');
+                $(".overlay").css('display', 'none');
+                $("body").removeClass("no-scroll");
+            })
 
         });
 
@@ -637,6 +690,7 @@
     <div class="table-container">
 
         <center>
+            <button class="editButton" id="editVerfyEmailButton">Edit Verify Email Content</button></br></br>
             <form action="viewAlltheForm.php" method="post">
 
 
@@ -671,7 +725,7 @@
                     if ($result->num_rows > 0) {
                         while ($row = $result->fetch_assoc()) {
                             echo "<tr>";
-                            echo "<th>" . $row['training_application_id'] . "</th>";
+                            echo "<td><b>" . $row['training_application_id'] . "</b></td>";
 
                             echo "<td>" . $row['training_type'] . "</td>";
                             echo "<td>" . $row['school_name'] . "</td>";
@@ -726,11 +780,29 @@
             //echo $_SESSION['ApllicationFormSorting'][0];
             ?>
 
+
     </div>
 
 
     </center>
+    <div id="editVerfyEmail" class="popup justify-content-center">
+        <?php
+        $emialCOntentsql = "SELECT * FROM email_content WHERE email_id=1";
+        $result = $conn->query($emialCOntentsql);
+        $row = $result->fetch_assoc();
+        ?>
+        <span class="close-btn-EditVerifyEmail close-addFoodbtn">&times</span>
+        <h3>Edit Verify Email Content</h3>
+        <form action="function/handleEditApplicationVerfyEmail.php" method="post">
+            <textarea rows="10" cols="100" name="emailContent">
+        <?php
+        echo $row['content'];
+        ?>
+        </textarea></br>
+            <button class="searchButton">Edit</button>
+        </form>
 
+    </div>
     <!--Form -->
     <?php
     $sql = "SELECT * FROM training_application";
