@@ -445,7 +445,7 @@ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
                                                                     alt='Children playing img' style='display:block;
                                                                     font-family:Arial, sans-serif; font-size:30px;
                                                                     line-height:34px; color:#000000; max-width:700px;'
-                                                                    src='https://" . $_SERVER['HTTP_HOST'] . "/FYP-WePark/assets/img/play2.jpg' width='700' border='0'
+                                                                    src='../assets/img/play2.jpg' width='700' border='0'
                                                                     height='345'></td>
                                                                     
                                                         </tr>

@@ -119,7 +119,7 @@
       <!-- Modal content-->
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="title">Manage Booking</h5>
+          <h5 class="modal-title" id="title">Manage Booking <span id="titleBookingId"></span></h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
@@ -288,7 +288,7 @@
                 </th>`
           tdManage.innerHTML = `       
               <th>              
-                <center><button type='button'  class='btn btn-link modify_booking' data-bs-toggle='modal' data-bs-target='#modifyBooking' name='${bookingId}' ><i class='bi bi-pencil-square'> </i></button></center>
+                <center><button type='button'  class='btn btn-link modify_booking' id="modify_booking" data-bs-toggle='modal' data-bs-target='#modifyBooking' value='${bookingId}' ><i class='bi bi-pencil-square'> </i></button></center>
               </th>
               <input type='hidden' name='bookingId' value='${bookingId}' />`
           row.append(tdViewReceipt);
@@ -313,79 +313,81 @@
           $("#submit").click(function () {
             $("#submit").html("<span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span>");
           });
-          $("button.modify_booking").click(function () {
-            $.ajax({
-              url: "./function/getBookingData.php?bookingId=" + bookingId,
-              method: "GET",
-              dataType: "json",
-              success: function (res) {
-                //console.log(res);
 
-                /*var time = new Date(res[0].start),
-                  h = time.getHours(), // 0-24 format
-                  m = time.getMinutes();*/
-
-                $('input').val("");
-                $('#edit_timeslog').modal('show');
-                //console.log($.datepicker.formatDate('mm/dd/yy', time));
-                //console.log(dateFormat(new Date(), "mm/dd/yy, h:MM:ss TT"));
-
-                //console.log(moment(res[0].start).format("YYYY-MM-DD"));
-
-
-                var tempDate = new Date(res[0].start.replace(' ', 'T'));
-                //這個格式少了一個 T，在 Safari 上面會直接回給你一個 Invalid Date
-                //alert(res[0].start);
-                //alert(tempDate);
-
-                //Date
-                var formattedDate = [tempDate.getFullYear(), tempDate.getMonth() + 1, tempDate.getDate()].join('-');
-                //console.log(formattedDate);
-                $('input#edit_date').val(formattedDate);
-
-                //var formattedDate2 = (tempDate.getHours()>=10?tempDate.getHours():"0"+tempDate.getHours())+" : "+ (tempDate.getMinutes()>=10?tempDate.getMinutes():"0"+tempDate.getMinutes());
-                //start Time
-                var timeString = tempDate.toLocaleTimeString('en-US', {
-                  timeZone: 'Asia/Taipei',
-                  hour: 'numeric',
-                  minute: 'numeric',
-                  hour12: false
-                });
-                $('input#edit_startTime').val(timeString);
-
-                //alert(timeString);
-                //$('input#edit_startTime').val((tempDate.getHours() >= 10 ? tempDate.getHours() : "0" + tempDate.getHours()) + " : " + (tempDate.getMinutes() >= 10 ? tempDate.getMinutes() : "0" + tempDate.getMinutes()));
-
-                //end Time
-                var tempDate = new Date(res[0].end.replace(' ', 'T'));
-                var timeString = tempDate.toLocaleTimeString('en-US', {
-                  timeZone: 'Asia/Taipei',
-                  hour: 'numeric',
-                  minute: 'numeric',
-                  hour12: false
-                });
-                $('input#edit_endTime').val(timeString);
-
-                //$('input#edit_endTime').val((tempDate.getHours() >= 10 ? tempDate.getHours() : "0" + tempDate.getHours()) + " : " + (tempDate.getMinutes() >= 10 ? tempDate.getMinutes() : "0" + tempDate.getMinutes()));
-
-                $('input#edit_participiants').val(res[0].number);
-                $('input#edit_price').val(res[0].price);
-                $('input#bookingId').val(bookingId);
-
-                $('#select_status').val(res[0].bookingStatus).change();
-                console.log("res" + res[0]);
-              },
-              error: function (err) {
-
-              },
-            });
-
-          });
 
 
 
         })
+        $(".modify_booking").click(function () {
+          console.log(this.value)
+          $.ajax({
+            url: "./function/getBookingData.php?bookingId=" + this.value,
+            method: "GET",
+            dataType: "json",
+            success: function (res) {
+              //console.log(res);
+              console.log(res)
+              /*var time = new Date(res[0].start),
+                h = time.getHours(), // 0-24 format
+                m = time.getMinutes();*/
 
+              $('input').val("");
+              $('#edit_timeslog').modal('show');
+              //console.log($.datepicker.formatDate('mm/dd/yy', time));
+              //console.log(dateFormat(new Date(), "mm/dd/yy, h:MM:ss TT"));
+
+              //console.log(moment(res[0].start).format("YYYY-MM-DD"));
+
+
+              var tempDate = new Date(res[0].start.replace(' ', 'T'));
+              //這個格式少了一個 T，在 Safari 上面會直接回給你一個 Invalid Date
+              //alert(res[0].start);
+              //alert(tempDate);
+
+              //Date
+              document.getElementById("titleBookingId").textContent = res[0].bookingId;
+              document.getElementById("bookingId").value = res[0].bookingId;
+              var formattedDate = [tempDate.getFullYear(), tempDate.getMonth() + 1, tempDate.getDate()].join('-');
+              //console.log(formattedDate);
+              $('input#edit_date').val(formattedDate);
+
+              //var formattedDate2 = (tempDate.getHours()>=10?tempDate.getHours():"0"+tempDate.getHours())+" : "+ (tempDate.getMinutes()>=10?tempDate.getMinutes():"0"+tempDate.getMinutes());
+              //start Time
+              var timeString = tempDate.toLocaleTimeString('en-US', {
+                timeZone: 'Asia/Taipei',
+                hour: 'numeric',
+                minute: 'numeric',
+                hour12: false
+              });
+              $('input#edit_startTime').val(timeString);
+
+              //alert(timeString);
+              //$('input#edit_startTime').val((tempDate.getHours() >= 10 ? tempDate.getHours() : "0" + tempDate.getHours()) + " : " + (tempDate.getMinutes() >= 10 ? tempDate.getMinutes() : "0" + tempDate.getMinutes()));
+
+              //end Time
+              var tempDate = new Date(res[0].end.replace(' ', 'T'));
+              var timeString = tempDate.toLocaleTimeString('en-US', {
+                timeZone: 'Asia/Taipei',
+                hour: 'numeric',
+                minute: 'numeric',
+                hour12: false
+              });
+              $('input#edit_endTime').val(timeString);
+
+              //$('input#edit_endTime').val((tempDate.getHours() >= 10 ? tempDate.getHours() : "0" + tempDate.getHours()) + " : " + (tempDate.getMinutes() >= 10 ? tempDate.getMinutes() : "0" + tempDate.getMinutes()));
+
+              $('input#edit_participiants').val(res[0].number);
+              $('input#edit_price').val(res[0].price);
+
+              $('#select_status').val(res[0].bookingStatus).change();
+              console.log("res" + res[0]);
+            },
+            error: function (err) {
+
+            },
+          });
+
+        })
         /**********************page_item_******************** */
         function create_page_item(index) {
           var page_item = document.createElement("li");
@@ -406,11 +408,12 @@
           return page_item;
         }
         const { total_number } = booking_data[booking_data.length - 1]; // Access the last object in the array, which is COUNT(*)
-        var pages_num = parseInt(total_number) / row_each_page;
+        var pages_num = Math.ceil(total_number / row_each_page);
+        console.log(total_number + "/" + row_each_page + "=" + pages_num)
         var pages = document.getElementById("pages");
 
         pages.innerHTML = ""
-        pages_num = pages_num - (pages_num | 0) > 0 ? (pages_num + 1) | 0 : pages_num | 0;
+        //pages_num = pages_num - (pages_num | 0) > 0 ? (pages_num + 1) | 0 : pages_num | 0;
 
         var previous = document.createElement("li");
         previous.classList = "page-item page-link text-center"

@@ -1,4 +1,3 @@
-
 <?php
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -8,25 +7,24 @@ require 'PHPMailer-master/src/PHPMailer.php';
 require 'PHPMailer-master/src/SMTP.php';
 include 'conn.php';
 session_start();
-
-if(isset($_POST['status'])){    
+if (isset($_POST['status'])) {
     extract($_POST);
-
+   // print_r($_POST);
     //Approve booking 
     $body = "Here to inform you that your booked activity has been change to '$status'!";
-   
-    if($status=="Approved"){
-        $genQRcode = "T" ;
-        $body = $body."
+
+    if ($status == "Approved") {
+        $genQRcode = "T";
+        $body = $body . "
         <br/>Please bring the following QR code and have the staff scan it on the day of the event.
         <br/> <img src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=http://$_SERVER[HTTP_HOST]/FYP-WePark/staff/function/getBooking.php?bookingId=$bookingId'> ";
-    }else if($status=="Rejected"){
-        $genQRcode = "F" ;
+    } else if ($status == "Rejected") {
+        $genQRcode = "F";
         $body = "Here to inform you that your booking has been rejected, please upload a correct receipt!";
-    }else{
+    } else {
         $genQRcode = "F";
     }
-    echo "<script>alert('{$status}')</script>";
+    //echo "<script>alert('{$status}')</script>";
     $sql = "UPDATE `booking` SET `bookingStatus`='$status', genQRcode='$genQRcode' WHERE bookingId='$bookingId' ";
     mysqli_query($conn, $sql);
     /*
@@ -46,20 +44,20 @@ if(isset($_POST['status'])){
     $sql = "SELECT * FROM `booking` WHERE bookingId='$bookingId'";
     $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
     while ($rc = mysqli_fetch_assoc($rs)) {
-        sendEmail($rc['email'],"About your booking status" ,$body);
+        sendEmail($rc['email'], "About your booking status", $body);
     }
     echo "<script>alert('Update Successfully');history.back()</script>";
 }
-if(isset($_GET['edit_startTime'])){
+if (isset($_GET['edit_startTime'])) {
     extract($_GET);
     //Change time slot using move time slot (ajax)
     //Get pre date from events table
     $sql = "SELECT * FROM `events` WHERE eventId='$eventId'";
     $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
     while ($rc = mysqli_fetch_assoc($rs)) {
-        $pre_Date = date_format(date_create($rc['start']),"Y/m/d");
-        $pre_start =  date_format(date_create($rc['start']),"H:i");
-        $pre_end = date_format(date_create($rc['end']),"H:i");
+        $pre_Date = date_format(date_create($rc['start']), "Y/m/d");
+        $pre_start = date_format(date_create($rc['start']), "H:i");
+        $pre_end = date_format(date_create($rc['end']), "H:i");
     }
     //Update events table
     $sql = "UPDATE `events` SET `title`='$edit_startTime-$edit_endTime', `start`='$edit_date-$edit_startTime',`end`='$edit_date-$edit_endTime',`price`='$edit_price',`maxParticipiants`='$edit_participiants' WHERE eventId='$eventId'";
@@ -68,48 +66,48 @@ if(isset($_GET['edit_startTime'])){
     //Get the affected user email
     $sql = "SELECT * FROM `booking` WHERE eventId='$eventId'";
     $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
-    while ($rc = mysqli_fetch_assoc($rs)) {        
-        sendEmail($rc['email'],'Event update',($pre_Date==$edit_date?"":'Date change from '.$pre_Date.' to '.date_format(date_create($edit_date),"Y/m/d")."<br/>").($pre_start != $edit_startTime || $pre_end != $edit_endTime? "The time slot would be change as follows:<br/>".$pre_start."-".$pre_end." to ".$edit_startTime." - ".$edit_endTime  :""));
+    while ($rc = mysqli_fetch_assoc($rs)) {
+        sendEmail($rc['email'], 'Event update', ($pre_Date == $edit_date ? "" : 'Date change from ' . $pre_Date . ' to ' . date_format(date_create($edit_date), "Y/m/d") . "<br/>") . ($pre_start != $edit_startTime || $pre_end != $edit_endTime ? "The time slot would be change as follows:<br/>" . $pre_start . "-" . $pre_end . " to " . $edit_startTime . " - " . $edit_endTime : ""));
     }
 
-}else if(isset($_GET['eventId'])) {
+} else if (isset($_GET['eventId'])) {
     extract($_GET);
     //Cancel event
     //get event info from database data
     $sql = "SELECT * FROM `events` WHERE eventId='$eventId'";
     $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
     while ($rc = mysqli_fetch_assoc($rs)) {
-        $Date = date_format(date_create($rc['start']),"Y/m/d");
-        $start = date_format(date_create($rc['start']),"H:i");
-        $end = date_format(date_create($rc['end']),"H:i");
+        $Date = date_format(date_create($rc['start']), "Y/m/d");
+        $start = date_format(date_create($rc['start']), "H:i");
+        $end = date_format(date_create($rc['end']), "H:i");
     }
 
     //Get the affected user email
     $sql = "SELECT * FROM `booking` WHERE eventId='$eventId'";
     $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
     while ($rc = mysqli_fetch_assoc($rs)) {
-        $body = "Here to inform you that the following activity your booked has been canceled!<br/>Date: ".$Date."<br/>Time slot: ".$start." to ".$end."<br/><br/>Please contact us for any refund requests. Don't hesitate to let us know if there is anything else we can assist you with.";
-        sendEmail($rc['email'],'<h2>Cancel events</h2><br/><br/>',$body);
+        $body = "Here to inform you that the following activity your booked has been canceled!<br/>Date: " . $Date . "<br/>Time slot: " . $start . " to " . $end . "<br/><br/>Please contact us for any refund requests. Don't hesitate to let us know if there is anything else we can assist you with.";
+        sendEmail($rc['email'], '<h2>Cancel events</h2><br/><br/>', $body);
     }
-      
+
     //Cancel the selected event
-    $sql = "UPDATE `events` SET `isCancel`='T' WHERE eventId='$eventId'";  
+    $sql = "UPDATE `events` SET `isCancel`='T' WHERE eventId='$eventId'";
     mysqli_query($conn, $sql);
     echo "<script>alert('Update Successfully');location.replace('../booking.php');</script>";
 
 }
-if(isset($_POST["edit_endTime"]) && isset($_POST["edit_startTime"])){
-//if($_SERVER["REQUEST_METHOD"] == "POST"){
-    extract($_POST);    
+if (isset($_POST["edit_endTime"]) && isset($_POST["edit_startTime"])) {
+    //if($_SERVER["REQUEST_METHOD"] == "POST"){
+    extract($_POST);
     //echo "<script>console.log('$edit_startTime $edit_endTime');</script>";
-    if($edit_endTime>$edit_startTime){
+    if ($edit_endTime > $edit_startTime) {
 
         //get event info from database data
         $sql = "SELECT * FROM `events` WHERE eventId='$eventId'";
         $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
         while ($rc = mysqli_fetch_assoc($rs)) {
-            $pre_start =  date_format(date_create($rc['start']),"H:i");
-            $pre_end = date_format(date_create($rc['end']),"H:i");
+            $pre_start = date_format(date_create($rc['start']), "H:i");
+            $pre_end = date_format(date_create($rc['end']), "H:i");
             $pre_participiants = $rc['maxParticipiants'];
             $pre_price = $rc['price'];
         }
@@ -119,17 +117,17 @@ if(isset($_POST["edit_endTime"]) && isset($_POST["edit_startTime"])){
         $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
 
         while ($rc = mysqli_fetch_assoc($rs)) {
-            sendEmail($rc['email'],'<h1>Event update</h1><br/><br/>',($pre_start==$edit_startTime?'':'<br/>The start time will be changed from '.$pre_start.' to '.$edit_startTime).
-                                                ($pre_end==$edit_endTime?'':'<br/>The end time will be changed from '.$pre_end.' to '.$edit_endTime).
-                                                ($pre_participiants==$edit_participiants?'':'<br/>The max participiants will be changed from '.$pre_participiants.' to '.$edit_participiants).                                            
-                                                ($pre_price==$edit_price?'':'<br/>The price will be changed from '.$pre_price.' to '.$edit_price.'<br/><br/>'));
+            sendEmail($rc['email'], '<h1>Event update</h1><br/><br/>', ($pre_start == $edit_startTime ? '' : '<br/>The start time will be changed from ' . $pre_start . ' to ' . $edit_startTime) .
+                ($pre_end == $edit_endTime ? '' : '<br/>The end time will be changed from ' . $pre_end . ' to ' . $edit_endTime) .
+                ($pre_participiants == $edit_participiants ? '' : '<br/>The max participiants will be changed from ' . $pre_participiants . ' to ' . $edit_participiants) .
+                ($pre_price == $edit_price ? '' : '<br/>The price will be changed from ' . $pre_price . ' to ' . $edit_price . '<br/><br/>'));
         }
         //Change time slot using modal
         $sql = "UPDATE `events` SET `title`='$edit_startTime-$edit_endTime', `start`='$edit_date-$edit_startTime',`end`='$edit_date-$edit_endTime',`price`='$edit_price',`maxParticipiants`='$edit_participiants' WHERE eventId='$eventId'";
         mysqli_query($conn, $sql);
 
         echo "<script>console.log('good');history.back();</script>";
-    }else{        
+    } else {
         echo "<script>console.log('fail');alert('Update fail');history.back();</script>";
     }
 
@@ -138,7 +136,8 @@ if(isset($_POST["edit_endTime"]) && isset($_POST["edit_startTime"])){
     //mysqli_close($conn);
 }
 
-function sendEmail($userEmail,$title,$bodytxt){
+function sendEmail($userEmail, $title, $bodytxt)
+{
     $body = "
 <!DOCTYPE html>
 <head>
@@ -291,7 +290,7 @@ function sendEmail($userEmail,$title,$bodytxt){
                                                         align='center'>
 
 <body>
-                                                        <!--<img src='https://".$_SERVER['SERVER_NAME']."/FYP-REDO/assets/img/logo.svg' alt='' height='40' width='40'>-->
+                                                        <!--<img src='https://" . $_SERVER['SERVER_NAME'] . "/FYP-REDO/assets/img/logo.svg' alt='' height='40' width='40'>-->
                                                         <!--<img src='https://lh3.googleusercontent.com/8it4KLTycUuq4DZX7maqLpTaldEgyyMsrLHCspnpUCkL0xSgBhQq4FU6APw3-7cwXDxcPqZADr5QahLYv8nz15LibkuRmUTbxFDMpedIJAS_B3cV_Ej21mbLrWDj-yiFl70KkFc-HD1wC2uNtcbvfrUhCA3RVs4aySbPR60dDcdAZVyPMQwJgIpO7lu792_BlA_PLqMa6J13f4x3fdNbvXhQ5m0jD7MkCNG8dmUvRpO8Pa3iAD3Oj57Uq22CvwqjHNplloS4Z4DxU_50XFGcyPLaNJB_Mgyf9NyWCxcP6xlT56BvHzi77J4kp6Y6EoJzUfNch8ii2_hpZ6iOnO_FUmhUi8l9CRWA0iIkEDi3AOUmIWrU7p1Liqny1kpqEJJUc6uqCrBMhpBsVroE8dF-p6lTF4hThosNccjJOpj63uLJNCzseyKglpgtF3HcxpMbn5v9rWymtWGTKkKgGdqoDOBQvMI2UwYbSV6Ti6FP1lWKW18wmK_tt4rgxsalHlpW1Xf5LGpaZqbhCNzoOtRFQGp5JBCC99SNCzRVNMA8aBy4aMOPpIHO-Vy5zATmerkcx4jWF4h-Tfif7kNOeSUTILkssLQwnjZq1Z7TBkqafQorFduSS6I9DdXf4yMEpOxhp5dtafVBSc6UXPOqi_2Xw8PqoJHzuqgL4r4aJsDzjYnFaD0rhU0K-mNtlEH9MO5jZqIoWoz3Fj1iYDwvGPMRgZRH5T-MO3K0DY_eCZDfrgNsV3iYkJjMMrSTB7hzXm7rp94QsovEnnhfMJeM7cVbusqcUZLiv1bRPDd9HAN3mVmOK8IzsXWsRtQfh8RhPXDRXAEfptsN9g_mNJwztM6TyryEWNpJECdbuzC5u2YS2JtUUQ27WkE2MNnxaBQJvQ4c_LDpWfIzfHqdqx1H798jmGq_Af4m94ERteDdUbqVK2xQxJoWEaMUsP43mGeeYd3k3bMrL_U2Lf2eBbLaOWaL6ZmJa0wyAsJ9Z6NoRVRUi_RvSwLEyGKYb5XV_wxKhE3Jpdisv2AcrCYDgLYpo-Nsy9WPQrr4_3plc383Dqj9RBexM39dvXV6ceDOrg=s24-no?authuser=4' height='40' width='40'>-->
 
 			                                            <span style='font-family:Open Sans, Arial, sans-serif;
@@ -302,7 +301,7 @@ function sendEmail($userEmail,$title,$bodytxt){
                                                 <tr>
                                                     <td style='font-family:Open Sans, Arial, sans-serif;
                                                         font-size:12px; line-height:15px; color:#0d1121;' valign='top'
-                                                        align='center'>Notification Email | <a href='https://".$_SERVER['SERVER_NAME']."/FYP-REDO/' target='_blank'
+                                                        align='center'>Notification Email | <a href='https://" . $_SERVER['SERVER_NAME'] . "/FYP-REDO/' target='_blank'
                                                             style='color:#0d1121; text-decoration:underline;'>View
                                                             Online</a></td>
                                                 </tr>
@@ -320,7 +319,7 @@ function sendEmail($userEmail,$title,$bodytxt){
                                                                     alt='merry Christmas' style='display:block;
                                                                     font-family:Arial, sans-serif; font-size:30px;
                                                                     line-height:34px; color:#000000; max-width:700px;'
-                                                                    src='https://".$_SERVER['SERVER_NAME']."/FYP-REDO/assets/img/play2.jpg' width='700' border='0'
+                                                                    src='https://" . $_SERVER['SERVER_NAME'] . "/FYP-REDO/assets/img/play2.jpg' width='700' border='0'
                                                                     height='345'></td>
                                                         </tr>
                                                     </tbody>
@@ -338,7 +337,7 @@ function sendEmail($userEmail,$title,$bodytxt){
                                                                     <td style='font-family:Open Sans, Arial,
                                                                         sans-serif; font-size:16px; line-height:30px;
                                                                         color:#ffffff;' valign='top' align='center'>
-                                                                        <!--Here to inform you that the time slot for your booked activity has changed --><br/>".$title."</td>
+                                                                        <!--Here to inform you that the time slot for your booked activity has changed --><br/>" . $title . "</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td style='font-size:0px; line-height:0px;
@@ -351,7 +350,7 @@ function sendEmail($userEmail,$title,$bodytxt){
                                                                         color:#fbeb59; letter-spacing:2px;
                                                                         padding-bottom:12px;' valign='top'
                                                                         align='center'>                                                                        
-                                                                        ".$bodytxt."</td>
+                                                                        " . $bodytxt . "</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td class='em_h20' style='font-size:0px;
@@ -432,7 +431,7 @@ function sendEmail($userEmail,$title,$bodytxt){
 </body>
 
 </html>";
-    
+
     $mail = new PHPMailer(true);
 
     $mail->isSMTP();
@@ -445,7 +444,7 @@ function sendEmail($userEmail,$title,$bodytxt){
 
     $mail->setFrom('program114105.4915m.test@gmail.com');
     $mail->FromName = 'WePark';
-  
+
     $mail->AddCC($userEmail);
 
     $mail->isHTML(true);
