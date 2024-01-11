@@ -8,6 +8,10 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    /*include 'conn.php';
+    $emialCOntentsql = "SELECT * FROM email_content WHERE email_id=1";
+    $result = $conn->query($emialCOntentsql);
+    $emailVerifyContent = $result->fetch_assoc();*/
 
     require '../PHPMailer-master/src/Exception.php';
     require '../PHPMailer-master/src/PHPMailer.php';
@@ -45,7 +49,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $subject = "We Park通知: 申請驗證碼 ";
             $mail->Subject = "=?UTF-8?B?" . base64_encode($subject) . "?=";
             $mail->addAddress($school_mail, "applicant");
-            $body = $code;
+
+            $fileContent = file_get_contents("../staff/function/VerifyEmailContent.txt");
+            $body = "<pre>" . htmlspecialchars($fileContent) . "<b>" . $code . "</b>" . "</pre>";
+
+            /*if ($fileContent === false) {
+                // 处理文件读取错误
+                   echo "<script>console.log('无法读取文件内容')";
+            } else {
+                $body = "<pre>" . htmlspecialchars($fileContent) . "<b>" . $code . "</b>" . "</pre>";
+                echo "<script>console.log('" . htmlspecialchars($body) . "');</script>";
+                // 其余的代码
+            }*/
+
             $mail->Body = $body;
             $mail->send();
             echo 'Email sent successfully!';
