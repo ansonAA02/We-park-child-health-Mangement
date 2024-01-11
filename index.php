@@ -86,7 +86,7 @@
     <!-- Carousel -->
     <div style="max-width: 1500px;margin: 0 auto;">
       <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-indicators">
+        <div class="carousel-indicators" id="carousel-indicators">
           <?php
           $countSql = "SELECT COUNT(`sequence`) AS count FROM homepage_img;";
           $homepagePhotoCountResult = mysqli_query($conn, $countSql);
@@ -107,9 +107,82 @@
           <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"
             class="active" aria-current="true"></button>-->
         </div>
-        <div class="carousel-inner">
+        <div class="carousel-inner" id="homepage_img">
+          <script>
+            var divHomepage_img = document.getElementById("homepage_img");
+            var carouselIndicators = document.getElementById("carousel-indicators");
+            divHomepage_img.innerHTML = "";
+            carouselIndicators.innerHTML = ""
+            fetch("./function/homepage_img.json", {
+              cache: 'no-cache'
+            })
+              .then((res) => res.json())
+              .then((data) => {
+                console.log(data)
+
+
+                var homepage_img_infos = data;
+                homepage_img_infos.sort((a, b) => a.sequence - b.sequence);
+                homepage_img_infos.forEach(function (rc, index) {
+                  var activeClass = (index === 0) ? 'active' : '';
+
+                  var buttonElement = document.createElement('button');
+                  buttonElement.type = 'button';
+                  buttonElement.setAttribute('data-bs-target', '#carouselExampleCaptions');
+                  buttonElement.setAttribute('data-bs-slide-to', index);
+                  buttonElement.setAttribute('aria-label', 'Slide ' + (index + 1));
+                  buttonElement.className = (index === 0) ? 'active' : '';
+
+                  carouselIndicators.appendChild(buttonElement);
+
+                  var carouselItem = document.createElement('div');
+                  carouselItem.className = 'carousel-item ' + activeClass;
+
+                  var imgElement = document.createElement('img');
+                  imgElement.src = rc.img_path;
+                  imgElement.className = 'd-block w-100';
+                  imgElement.alt = '...';
+                  imgElement.style.maxHeight = '750px';
+                  imgElement.style.filter = 'blur(0px)';
+
+                  var captionDiv = document.createElement('div');
+                  captionDiv.className = 'carousel-caption d-none d-md-block';
+
+                  var titleElement = document.createElement('h5');
+                  titleElement.style.color = '#ffffff';
+                  titleElement.style.marginBottom = '20px';
+                  titleElement.style.fontSize = '45px';
+                  titleElement.style.fontWeight = '700';
+                  titleElement.style.textShadow = '2px 2px #000001';
+                  titleElement.innerText = rc.title;
+
+                  var descriptionElement = document.createElement('p');
+                  descriptionElement.style.fontSize = '25px';
+                  descriptionElement.style.textShadow = '1px 1px #000001';
+                  descriptionElement.innerText = rc.description;
+
+                  var buttonLinkElement = document.createElement('a');
+                  buttonLinkElement.className = 'btn btn-lg btn-primary';
+                  buttonLinkElement.href = rc.buttonLink;
+                  buttonLinkElement.target = '_blank';
+                  buttonLinkElement.innerText = rc.buttonText;
+
+                  var buttonParagraph = document.createElement('p');
+                  buttonParagraph.appendChild(buttonLinkElement);
+
+                  captionDiv.appendChild(titleElement);
+                  captionDiv.appendChild(descriptionElement);
+                  captionDiv.appendChild(buttonParagraph);
+
+                  carouselItem.appendChild(imgElement);
+                  carouselItem.appendChild(captionDiv);
+
+                  divHomepage_img.appendChild(carouselItem);
+                });
+              });
+          </script>
           <?php
-          $homepagePhotoSql = "SELECT * FROM homepage_img ORDER BY `sequence`;";
+          /*$homepagePhotoSql = "SELECT * FROM homepage_img ORDER BY `sequence`;";
           $homepageResult = mysqli_query($conn, $homepagePhotoSql);
           $index = 0;
           while ($rc = mysqli_fetch_assoc($homepageResult)) {
@@ -134,7 +207,7 @@
 
 EOD;
             $index++;
-          }
+          }*/
           ?>
           <!--
           <div class="carousel-item ">
@@ -425,10 +498,12 @@ EOD;
     </div>
     <script>
       document.addEventListener("DOMContentLoaded", function () {
-        fetch("./function/game_zone.json")
+        fetch("./function/game_zone.json", {
+          cache: "no-cache"
+        })
           .then((res) => res.json())
           .then((data) => {
-            sortedData = data.sort((a, b) => a.position - b.position)
+            sortedData = data.sort((a, b) => a.sequence - b.sequence)
             const container = document.getElementById("gamezone_row")
             container.classList.add("justify-content-center")
             for (var gamezone of sortedData) {
@@ -436,19 +511,18 @@ EOD;
               colDiv.classList.add('col');
               colDiv.classList.add('d-flex');
               colDiv.classList.add('justify-content-center');
-              colDiv.style.minWidth="320px"
-              colDiv.style.maxWidth="500px"
+              colDiv.style.minWidth = "320px"
+              colDiv.style.maxWidth = "500px"
 
-              colDiv.style.width="320px"
+              colDiv.style.width = "320px"
 
               var cardDiv = document.createElement('div');
               cardDiv.classList.add('card');
               var img = document.createElement('img');
               img.src = gamezone.img_path;
-              img.classList.add('card-img-top');
+              img.classList = 'card-img-top pt_child';
               img.alt = '...';
-              img.id = 'pt_child';
-              img.minWidth="320px"
+              img.minWidth = "320px"
               var cardBodyDiv = document.createElement('div');
               cardBodyDiv.classList.add('card-body');
               cardBodyDiv.style.backgroundColor = 'white';

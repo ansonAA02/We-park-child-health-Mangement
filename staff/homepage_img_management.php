@@ -24,6 +24,12 @@
   .caption {
     transform: translate(0, -270px);
   }
+
+  #thumbnailsContainer {
+    overflow-x: scroll;
+    overflow-y: hidden;
+    white-space: nowrap;
+  }
 </style>
 
 <body>
@@ -286,7 +292,7 @@
 
     </section>
     <script>
-      document.addEventListener("DOMContentLoaded",function () {
+      document.addEventListener("DOMContentLoaded", function () {
         var homepage_img_infos;
         var added_img_sequence = [];
         var imagesContainer = document.getElementById("imagesContainer")
@@ -311,13 +317,14 @@
         var editButtonLink = document.getElementById("editButtonLink")
         var formEditCoverImage = document.getElementById("editCoverImage");
 
+
         btnMoveBackward.addEventListener("click", function () {
           if (currentPos - 1 >= 0) {
             swapJson(currentPos - 1)
           }
         })
         btnMoveForward.addEventListener("click", function () {
-          if (currentPos + 1 !== homepage_img_infos.length) {
+          if (currentPos + 1 < homepage_img_infos.length) {
             swapJson(currentPos + 1)
           }
         })
@@ -325,7 +332,6 @@
           var sequenceToBeDeleted = homepage_img_infos[currentPos].sequence;
           var indexOfSequenceToBeDeleted = added_img_sequence.indexOf(sequenceToBeDeleted)
           if (indexOfSequenceToBeDeleted !== -1) {
-            alert('test')
             added_img_sequence.splice(indexOfSequenceToBeDeleted, 1)
           }
           homepage_img_infos.splice(currentPos, 1);
@@ -357,15 +363,18 @@
             $(".modal").modal("hide");
             var editFileToAdd = document.getElementById("editFileToAdd")
             const [file] = editFileToAdd.files;
-            console.log(editFileToAdd.files)
-            homepage_img_infos[currentPos].img_path = file;
+            //console.log(editFileToAdd.files)
+            if (file) {
+              homepage_img_infos[currentPos].img_path = file;
+              if (!added_img_sequence.includes(currentPos)) {
+                added_img_sequence.push(homepage_img_infos[currentPos].sequence)
+              }
+            }
             homepage_img_infos[currentPos].title = editTitle.value;
             homepage_img_infos[currentPos].description = editDescription.value;
             homepage_img_infos[currentPos].buttonLink = editButtonLink.value;
             homepage_img_infos[currentPos].buttonText = editButtonText.value;
-            if (!added_img_sequence.includes(currentPos)) {
-              added_img_sequence.push(homepage_img_infos[currentPos].sequence)
-            }
+
 
             setup()
             this.reset();
@@ -388,7 +397,7 @@
             method: "POST",
             body: data
           }).then((res) => res.text()).then((data) => {
-            console.log(data)
+            //  console.log(data)
             $(".modal").modal("hide");
 
           })
@@ -414,7 +423,7 @@
           nextCurrentThumbnailsContainer.classList.remove("opacity-25")
           setup()
         })
-        
+
         btnNext.addEventListener("click", function () {
           var dataNo = homepage_img_infos.length;
           var currentThumbnailsContainer = thumbnailsContainer.getElementsByTagName("img")[currentPos];
@@ -425,7 +434,7 @@
           nextCurrentThumbnailsContainer.classList.remove("opacity-25")
           setup()
         })
-        
+
 
 
         function create_homepage_img_info() {
@@ -455,7 +464,7 @@
             .then((res) => res.json())
             .then((data) => {
               homepage_img_infos = data;
-              console.log(data)
+              //console.log(data)
               setup();
             });
         }

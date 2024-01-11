@@ -53,16 +53,18 @@
 
             <div class="col">
               <div class='table-responsive'>
-                <table class='table'>
+                <table class='table '>
                   <thead class='thead-dark'>
                     <tr>
-                      <th class="sortable" data-attribute='p.bookingId' scope='col'>ID</th>
+                      <th class="sortable " data-attribute='p.bookingId' scope='col'>ID</th>
                       <th class="sortable" scope='col' data-attribute='events.start'>Date</th>
                       <th class="sortable" scope='col' data-attribute='p.email'>Email</th>
                       <th class="" scope='col'>Phone</th>
                       <th scope='col'>Time Slot</th>
                       <th class="sortable" scope='col' data-attribute='p.number'>Children</th>
-                      <th class="sortable" scope='col' data-attribute='p.bookingStatus'>Status</th>
+                      <th class="sortable" scope='col' data-attribute='p.bookingStatus'>Booking Status</th>
+                      <th class="" scope='col' data-attribute='p.paymentStatus'>Payment Status</th>
+
                       <th scope='col'>
                         <center>View Receipt</center>
                       </th>
@@ -150,25 +152,40 @@
                 <label for="edit_price">Price</label>
                 <input type="number" id="edit_price" name="edit_price" class="form-control" disabled /><br />
               </div>
+              <div>
+                <div class="row">
+                  <div class="col">
+                    <label for="select_status">Booking Status </label>
 
-              <select class="form-select" aria-label="Default select example" id="selete_status" name="status">
-                <option value="Waiting Approve">Waiting Approve</option>
-                <option value="Approve">Approve</option>
-                <option value="Reject">Reject</option>
-                <option value="Completed">Completed</option>
-              </select><br />
-            </div>
-            <div class="row">
-              <script>
-                $("button#buttonCancel").click(function () {
-                  //alert($('input#eventId').val());                    
-                  window.location.replace("./function/editTimeslot.php?eventId=" + $('input#eventId').val());
-                });
-              </script>
-            </div>
-            <div class="modal-footer">
-              <button type="submit" class="btn btn-primary" id="submit">Submit</button>
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <select class="form-select" aria-label="Default select example" id="select_status" name="status">
+                      <option value="Waiting Approve">Waiting Approve</option>
+                      <option value="Approved">Approved</option>
+                      <option value="Rejected">Rejected</option>
+                      <option value="Completed">Completed</option>
+                    </select>
+                  </div>
+                  <div class="col">
+                    <label for="select_payment_status">Payment Status </label>
+                    <select class="form-select" aria-label="Default select example" id="select_payment_status"
+                      name="paymentStatus">
+                      <option value="F">Not Paid</option>
+                      <option value="T">Paid</option>
+                    </select>
+                  </div>
+                </div><br />
+              </div>
+              <div class="row">
+                <script>
+                  $("button#buttonCancel").click(function () {
+                    //alert($('input#eventId').val());
+                    window.location.replace("./function/editTimeslot.php?eventId=" + $('input#eventId').val());
+                  });
+                </script>
+              </div>
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-primary" id="submit">Submit</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              </div>
             </div>
           </form>
         </div>
@@ -221,7 +238,8 @@
         tbody.innerHTML = "";
         var index = page * row_each_page + 1
         booking_data.slice(0, -1).map(function (booking) {
-          const { number, bookingId, email, bookingStatus, freeback, rating, receiptPath, start, end, phone1, phone2 } = booking;
+          const { number, bookingId, email, bookingStatus, freeback, rating, receiptPath, start, end, phone1, phone2, isPaid } = booking;
+
           const date = start && start.split(' ')[0];
           const start_time = start && start.split(' ')[1];
           const end_time = end && end.split(' ')[1];
@@ -240,22 +258,29 @@
           var tdTimeSlot = createElementToRow("td", start_time + "-" + end_time);
           var tdChildrenNumber = createElementToRow("td", number);
           var tdStatus = document.createElement("td");
+          var tdPaymentStatus = document.createElement("td");
+
           var tdViewReceipt = document.createElement("td");
           var tdManage = document.createElement("td");
+          tdPaymentStatus.classList = "text-center"
+          tdPaymentStatus.textContent = isPaid === "T" ? "Paid" : "Not Paid";
           dom_status = null;
-          if (bookingStatus == "Reject") {
-            dom_status = "<p class='badge rounded-pill bg-danger'>Rejected</p>";
+          if (bookingStatus == "Rejected") {
+            dom_status = "<a class='badge rounded-pill bg-danger text-white w-100'>Rejected</a>";
           } else if (bookingStatus == "Waiting Payment") {
-            dom_status = "<p class='badge rounded-pill bg-warning text-dark'>Waiting Payment</p>";
+            dom_status = "<a class='badge rounded-pill bg-warning text-dark w-100'>Waiting Payment</a>";
           } else if (bookingStatus == "Completed") {
-            dom_status = "<p class='badge rounded-pill bg-info text-dark'>Completed</p>";
-          } else if (bookingStatus == "Approve") {
-            dom_status = "<p class='badge rounded-pill bg-success'>Approved</p>";
+            dom_status = "<a class='badge rounded-pill bg-info text-dark w-100'>Completed</a>";
+          } else if (bookingStatus == "Approved") {
+            dom_status = "<a class='badge rounded-pill bg-success text-white w-100'>Approved</a>";
           } else if (bookingStatus == "Waiting Approve") {
-            dom_status = "<p class='badge rounded-pill bg-secondary'>Waiting Approved</p>";
+            dom_status = "<a class='badge rounded-pill bg-secondary text-white w-100'>Waiting Approve</a>";
           }
+          tdStatus.classList = "justify-content-center h-100"
           tdStatus.innerHTML = dom_status;
           row.append(tdStatus);
+          row.append(tdPaymentStatus)
+
           tbody.append(row);
           // console.log(receiptPath)
           tdViewReceipt.innerHTML = ` <th>              
@@ -263,7 +288,7 @@
                 </th>`
           tdManage.innerHTML = `       
               <th>              
-                <center><button type='button' id='modify_booking' class='btn btn-link' data-bs-toggle='modal' data-bs-target='#modifyBooking' name='${bookingId}' ><i class='bi bi-pencil-square'> </i></button></center>
+                <center><button type='button'  class='btn btn-link modify_booking' data-bs-toggle='modal' data-bs-target='#modifyBooking' name='${bookingId}' ><i class='bi bi-pencil-square'> </i></button></center>
               </th>
               <input type='hidden' name='bookingId' value='${bookingId}' />`
           row.append(tdViewReceipt);
@@ -288,8 +313,7 @@
           $("#submit").click(function () {
             $("#submit").html("<span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span>");
           });
-          $("button#modify_booking").click(function () {
-            //alert(bookingId);
+          $("button.modify_booking").click(function () {
             $.ajax({
               url: "./function/getBookingData.php?bookingId=" + bookingId,
               method: "GET",
@@ -348,8 +372,8 @@
                 $('input#edit_price').val(res[0].price);
                 $('input#bookingId').val(bookingId);
 
-                $('#selete_status ').val(res[0].bookingStatus).change();
-                console.log(res[0].bookingStatus);
+                $('#select_status').val(res[0].bookingStatus).change();
+                console.log("res" + res[0]);
               },
               error: function (err) {
 
@@ -433,7 +457,7 @@
       }
 
 
-      search_bar.addEventListener("change", function (event) {
+      search_bar.addEventListener("input", function (event) {
         page = 1;
         keyword = event.target.value;
         get_bookings();

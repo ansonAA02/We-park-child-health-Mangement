@@ -46,28 +46,112 @@
           <div class="card">
             <div class="card-body" style="background-color: white;">
               <h5 class="card-title">Homepage Gamezone</h5>
-              <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#addGamezone"> +
-                Add</button>
-              <br><br>
-              <div class="list-group list-group-numbered row">
 
-                <div class="card">
-                  <div class="card-body"></div>
-                  <legend>position: 1</legend>
-                  <img width="500" src="../assets/img/gamezoneImg1703000107.JPG" />
+
+              <button style="" type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#addGamezone">
+                +
+                Add</button>
+              <button style="" type="button" class="btn btn-dark" data-bs-toggle="modal"
+                data-bs-target="#editGamezoneModal" id="btnEditGamezone"> + Edit</button>
+
+              <button id="btnDelete" style="" type="button" class="btn btn-dark" data-bs-toggle="" data-bs-target="#"> +
+                Delete</button>
+              <button id="btnSave" style="" type="button" class="btn btn-dark" data-bs-toggle="" data-bs-target="#"> +
+                save</button>
+              <button id="btnMoveBackward" style="" type="button" class="btn btn-dark" data-bs-toggle=""
+                data-bs-target="#"> +
+                Move Backward</button>
+              <button id="btnMoveForward" style="" type="button" class="btn btn-dark" data-bs-toggle=""
+                data-bs-target="#"> +
+                Move Forward</button>
+
+
+
+              <!--edit current gamezone-->
+              <div class="modal fade" id="editGamezoneModal" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title">Edit Gamezone Information</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form id="formEditGamezone">
+                      <div class="modal-body">
+                        <div class="form-group">
+                          Select a Image
+                          <input class="btn btn-default" type="file" name="editFileToAdd" id="editFileToAdd"
+                            accept=".JPG, .JPEG, .PNG , .GIF">
+                          <br />
+                          <img id="editBlah" src="" width="200" style="max-height: 300px;" />
+                          <script>
+                            editFileToAdd.onchange = evt => {
+                              const [file] = editFileToAdd.files
+                              if (file) {
+                                editBlah.src = URL.createObjectURL(file)
+                              }
+                            }
+                          </script>
+                        </div><br />
+                        <div class="form-group">
+                          <label for="editTitle">Title</label>
+                          <textarea id="editTitle" class="form-control" name="editTitle" cols="40" rows="5" required
+                            style="min-height: 100px;"></textarea>
+                        </div><br>
+
+
+                        <div class="form-group">
+                          <label for="editDescription">Description</label>
+                          <textarea id="editDescription" class="form-control" name="editDescription" cols="40" rows="5"
+                            required style="min-height: 100px;"></textarea>
+                        </div><br />
+                      </div>
+                      <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Update</button>
+
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                      </div>
+                    </form>
+
+                  </div>
+                </div>
+              </div><!-- End Vertically centered Modal-->
+              <br><br>
+              <div class="card">
+                <div class="">
+                  <h3 class="m-2">
+                  </h3>
+                  <div class="d-flex justify-content-center align-items-center" id="btnControl">
+                    <button style="" type="button" class="btn btn-secondary m-2" id="previous">
+                      < </button>
+                        <div id="currentIndex"></div>
+                        <button style="" type="button" class="btn btn-secondary m-2" id="next">></button>
+                  </div>
 
                 </div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-center" id="divDisplayCurrent">
 
+                  </div>
+                </div>
+                <!-- End Default Table Example -->
               </div>
+              <div class="card">
+                <center>
+                  <p class="h3 m-2">Preview</p>
+                </center>
 
-              <!-- End Default Table Example -->
+                <div class="card-body">
+                  <div class="row" id="gamezone_row">
+                  </div>
+                </div>
+                <!-- End Default Table Example -->
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
 
-      <!-- <div class="modal fade" id="modifyNews" tabindex="-1">
+        <!-- <div class="modal fade" id="modifyNews" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
           <div class="modal-content">
             <div class="modal-header">
@@ -118,84 +202,339 @@
         </div>
       </div>--><!-- End Vertically centered Modal-->
 
-      <div class="modal fade" id="addGamezone" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title">Add Cover Images</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <form id="frmAddGameZone">
-              <div class="modal-body">
-                <div class="form-group">
-                  Select a image cover:
-                  <input class="btn btn-default" type="file" name="fileToAdd" id="fileToAdd"
-                    accept=".JPG, .JPEG, .PNG , .GIF">
-                  <input type="hidden" id="add" name="add" value="">
-                  <br />
-                  <img id="blah2" src="" width="200" style="max-height: 300px;" />
-                  <script>
-                    fileToAdd.onchange = evt => {
-                      const [file] = fileToAdd.files
+        <div class="modal fade" id="addGamezone" tabindex="-1">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Add Cover Images</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <form id="formAddGameZone">
+                <div class="modal-body">
+                  <div class="form-group">
+                    Select a image cover:
+                    <input class="btn btn-default" type="file" name="fileToAdd" id="fileToAdd"
+                      accept=".JPG, .JPEG, .PNG , .GIF">
+                    <input type="hidden" id="add" name="add" value="">
+                    <br />
+                    <img id="blah2" src="" width="200" style="max-height: 300px;" />
+                    <script>
+                      fileToAdd.onchange = evt => {
+                        const [file] = fileToAdd.files
+                        if (file) {
+                          blah2.src = URL.createObjectURL(file)
+                        }
+                      }
+                    </script>
+                  </div><br />
+                  <div class="form-group">
+                    <label for="addTitle">Title</label>
+                    <textarea class="form-control" name="title" id="addTitle" cols="40" rows="5" required
+                      style="min-height: 100px;"></textarea>
+                  </div><br>
+
+
+                  <div class="form-group">
+                    <label for="addDescription">Description</label>
+                    <textarea class="form-control" name="description" id="addDescription" cols="40" rows="5" required
+                      style="min-height: 100px;"></textarea>
+                  </div><br />
+
+
+                </div>
+
+                <div class="modal-footer">
+                  <button type="submit" class="btn btn-primary">Add</button>
+
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+              </form>
+              <script>
+                $(function () {
+                  var currentPos = 0;
+                  var gamezones = [];
+                  var added_img_sequence = [];
+                  var btnPrevious = document.getElementById("previous");
+                  var btnNext = document.getElementById("next")
+                  var btnDelete = document.getElementById("btnDelete");
+                  var btnSave = document.getElementById("btnSave")
+                  var btnMoveBackward = document.getElementById("btnMoveBackward");
+                  var btnMoveForward = document.getElementById("btnMoveForward");
+                  var btnEditGamezone = document.getElementById("btnEditGamezone");
+                  var formEditGamezone = document.getElementById("formEditGamezone");
+                  var formAddGameZone = document.getElementById("formAddGameZone");
+
+                  btnDelete.addEventListener("click", function () {
+
+                    var sequenceToBeDeleted = gamezones[currentPos].sequence;
+                    var indexOfSequenceToBeDeleted = added_img_sequence.indexOf(sequenceToBeDeleted)
+                    if (indexOfSequenceToBeDeleted !== -1) {
+                      added_img_sequence.splice(indexOfSequenceToBeDeleted, 1)
+                    }
+                    gamezones.splice(currentPos, 1);
+                    if (currentPos > gamezones.length - 1) {
+                      currentPos = gamezones.length - 1;
+                    }
+                    setup();
+
+                  })
+                  btnMoveForward.addEventListener("click", function () {
+                    if (currentPos + 1 < gamezones.length) {
+                      swapJson(currentPos + 1);
+                      setup();
+                    }
+                  })
+                  btnMoveBackward.addEventListener("click", function () {
+                    if (currentPos - 1 >= 0) {
+                      swapJson(currentPos - 1);
+                      setup();
+                    }
+                  })
+                  btnEditGamezone.addEventListener("click", function () {
+                    var game_zone = gamezones[currentPos];
+                    var title = document.getElementById("editTitle");
+                    var description = document.getElementById("editDescription");
+                    var editBlah = document.getElementById("editBlah")
+                    var gamezone = gamezones[currentPos];
+                    if (typeof gamezone.img_path === "object")
+                      editBlah.setAttribute("src", URL.createObjectURL(game_zone.img_path))
+                    else {
+                      editBlah.setAttribute("src", "../" + game_zone.img_path)
+                    }
+                    title.value = game_zone.title;
+                    description.value = game_zone.description
+                  })
+                  formEditGamezone.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    if (this.checkValidity()) {
+                      var title = document.getElementById("editTitle");
+                      var description = document.getElementById("editDescription");
+
+                      gamezones[currentPos].title = title.value;
+                      gamezones[currentPos].description = description.value;
+                      var editFileToAdd = document.getElementById("editFileToAdd")
+
+                      const [file] = editFileToAdd.files;
                       if (file) {
-                        blah2.src = URL.createObjectURL(file)
+                        gamezones[currentPos].img_path = file;
+                        if (!added_img_sequence.includes(currentPos)) {
+                          added_img_sequence.push(gamezones[currentPos].sequence)
+                        }
+                      }
+                      setup()
+                      this.reset();
+                      $(".modal").modal("hide")
+                    }
+                  })
+                  get_data();
+                  function get_data() {
+                    fetch("../function/game_zone.json", { cache: "no-cache" })
+                      .then((res) => res.json())
+                      .then((data) => {
+                        sortedData = data.sort((a, b) => a.sequence - b.sequence)
+                        gamezones = sortedData;
+                        setup()
+
+                      })
+                      .catch((error) => {
+                        console.log("An error occurred:", error);
+                      });
+                  }
+                  btnPrevious.addEventListener("click", function () {
+                    var dataNo = gamezones.length;
+                    currentPos--;
+                    currentPos = ((currentPos % dataNo) + dataNo) % dataNo;
+                    setup()
+                  })
+
+                  btnNext.addEventListener("click", function () {
+                    var dataNo = gamezones.length;
+                    currentPos++;
+                    currentPos = ((currentPos % dataNo) + dataNo) % dataNo;
+                    setup()
+                  })
+                  btnSave.addEventListener("click", function () {
+                    var data = new FormData();
+                    data.append("gamezones", JSON.stringify(gamezones));
+                    data.append("added_img_sequence", JSON.stringify(added_img_sequence))
+                    var postImg;
+                    for (var game_zone of gamezones) {
+                      if (typeof game_zone.img_path === "object") {
+                        var img = data.append(game_zone.sequence, game_zone.img_path)
                       }
                     }
-                  </script>
-                </div><br />
-                <div class="form-group">
-                  <label for="title">Title</label>
-                  <textarea id="title" class="form-control" name="title" cols="40" rows="3" required
-                    style="min-height: 100px;"></textarea>
-                </div><br>
 
-
-                <div class="form-group">
-                  <label for="description">Description</label>
-                  <textarea id="description" class="form-control" name="description" cols="40" rows="3" required
-                    style="min-height: 100px;"></textarea>
-                </div><br />
-
-
-              </div>
-
-              <div class="modal-footer">
-                <button type="submit" class="btn btn-primary">Add</button>
-
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-              </div>
-            </form>
-            <script>
-              $(function () {
-
-                var formAddGameZone = document.getElementById("frmAddGameZone");
-                formAddGameZone.addEventListener("submit", function () {
-                  alert('tes')
-                  event.preventDefault(); // Prevents the form from being submitted normally
-
-                  const formData = new FormData(formAddGameZone); // Create FormData object with form data
-
-                  fetch('./function/add_gamezone.php', {
-                    method: 'POST',
-                    body: formData
-                  })
-                    .then(response => {
-                      // Handle the response from the server
-                      return response.text();
-                    }).then(data => {
+                    fetch("./function/update_gamezone.php", {
+                      method: "POST",
+                      body: data
+                    }).then((res) => res.text()).then((data) => {
                       console.log(data)
                       $(".modal").modal("hide");
+
                     })
-                    .catch(error => {
-                      // Handle any errors that occur during the request
-                      console.error(error);
-                    });
-                });
-              })
-            </script>
+                  })
+                  function setup() {
+                    var currentIndex = document.getElementById("currentIndex");
+                    currentIndex.textContent = gamezones.length === 0 ? "0 Game Zone" : currentPos + 1;
+                    gamezones.sort((a, b) => a.sequence - b.sequence)
+                    setupPreview();
+                    setCurrentImage();
+
+
+                  }
+
+                  function setupPreview() {
+                    var container = document.getElementById("gamezone_row")
+                    container.innerHTML = "";
+                    container.classList.add("justify-content-center")
+                    for (var gamezone of gamezones) {
+                      var colDiv = document.createElement('div');
+                      colDiv.classList.add('col');
+                      colDiv.classList.add('d-flex');
+                      colDiv.classList.add('justify-content-center');
+                      colDiv.style.minWidth = "320px"
+                      colDiv.style.maxWidth = "500px"
+
+                      colDiv.style.width = "320px"
+
+                      var cardDiv = document.createElement('div');
+                      cardDiv.classList.add('card');
+                      var img = document.createElement('img');
+                      if (typeof gamezone.img_path === "object") {
+                        img.setAttribute('src', URL.createObjectURL(gamezone.img_path));
+
+                      } else {
+                        img.setAttribute('src', '../' + gamezone.img_path);
+                      }
+                      img.classList.add('card-img-top');
+                      img.alt = '...';
+                      img.id = 'pt_child';
+                      img.minWidth = "320px"
+                      var cardBodyDiv = document.createElement('div');
+                      cardBodyDiv.classList.add('card-body');
+                      cardBodyDiv.style.backgroundColor = 'white';
+
+                      //cardBodyDiv.style.width = '340px';
+
+                      cardBodyDiv.style.minHeight = '200px';
+
+                      var cardTitle = document.createElement('h5');
+                      cardTitle.classList.add('card-title');
+                      cardTitle.textContent = gamezone.title;
+
+                      var cardText = document.createElement('p');
+                      cardText.classList.add('card-text');
+                      cardText.textContent = gamezone.description;
+                      // Build the DOM structure
+                      cardBodyDiv.appendChild(cardTitle);
+                      cardBodyDiv.appendChild(cardText);
+
+                      cardDiv.appendChild(img);
+                      cardDiv.appendChild(cardBodyDiv);
+
+                      colDiv.appendChild(cardDiv);
+                      //container
+                      container.appendChild(colDiv)
+                    }
+                  }
+                  function setCurrentImage() {
+                    var gamezone = gamezones[currentPos];
+                    var imgElement = document.createElement("img")
+                    var container = document.getElementById("divDisplayCurrent")
+                    container.innerHTML = "";
+                    container.classList.add("justify-content-center")
+
+                    var colDiv = document.createElement('div');
+                    colDiv.classList.add('col');
+                    colDiv.classList.add('d-flex');
+                    colDiv.classList.add('justify-content-center');
+                    colDiv.style.minWidth = "320px"
+                    colDiv.style.maxWidth = "500px"
+
+                    colDiv.style.width = "320px"
+
+                    var cardDiv = document.createElement('div');
+                    cardDiv.classList.add('card');
+                    var img = document.createElement('img');
+                    if (typeof gamezone.img_path === "object") {
+                      img.setAttribute('src', URL.createObjectURL(gamezone.img_path));
+                    } else {
+                      img.setAttribute('src', '../' + gamezone.img_path);
+                    }
+
+                    img.classList.add('card-img-top');
+                    img.alt = '...';
+                    img.id = 'pt_child';
+                    img.minWidth = "320px"
+                    var cardBodyDiv = document.createElement('div');
+                    cardBodyDiv.classList.add('card-body');
+                    cardBodyDiv.style.backgroundColor = 'white';
+
+                    //cardBodyDiv.style.width = '340px';
+
+                    cardBodyDiv.style.minHeight = '200px';
+
+                    var cardTitle = document.createElement('h5');
+                    cardTitle.classList.add('card-title');
+                    cardTitle.textContent = gamezone.title;
+
+                    var cardText = document.createElement('p');
+                    cardText.classList.add('card-text');
+                    cardText.textContent = gamezone.description;
+                    // Build the DOM structure
+                    cardBodyDiv.appendChild(cardTitle);
+                    cardBodyDiv.appendChild(cardText);
+
+                    cardDiv.appendChild(img);
+                    cardDiv.appendChild(cardBodyDiv);
+
+                    colDiv.appendChild(cardDiv);
+                    //container
+                    container.appendChild(colDiv)
+
+                  }
+                  formAddGameZone.addEventListener("submit", function (e) {
+                    event.preventDefault(); // Prevents the form from being submitted normally
+                    if (this.checkValidity()) {
+                      console.log(gamezones)
+                      var newSequence = Math.max(...Array.from(gamezones, gamezone => gamezone.sequence)) + 1;
+                      var title = document.getElementById("addTitle").value;
+                      var description = document.getElementById("addDescription").value;
+                      const [file] = document.getElementById("fileToAdd").files;
+                      console.log(newSequence)
+                      gamezones.push(
+                        {
+                          "sequence": newSequence,
+                          "title": title,
+                          "description": description,
+                          "img_path": file
+                        }
+                      )
+                      added_img_sequence.push(newSequence);
+                      currentPos = gamezones.length - 1;
+                      setup();
+                      $(".modal").modal("hide")
+                    }
+                  });
+                  function swapJson(indexToBeSwaped) {
+                    if (typeof gamezones[currentPos].img_path === "object") {
+                      var indexOfAddedImg = added_img_sequence.indexOf(gamezones[currentPos].sequence)
+                      added_img_sequence[indexOfAddedImg] = gamezones[indexToBeSwaped].sequence
+                    }
+                    if (typeof gamezones[indexToBeSwaped].img_path === "object") {
+                      var indexOfAddedImg = added_img_sequence.indexOf(gamezones[indexToBeSwaped].sequence)
+                      added_img_sequence[indexOfAddedImg] = gamezones[currentPos].sequence;
+                    }
+                    var tmpSequence = gamezones[currentPos].sequence;
+                    gamezones[currentPos].sequence = gamezones[indexToBeSwaped].sequence;
+                    gamezones[indexToBeSwaped].sequence = tmpSequence;
+                    currentPos = indexToBeSwaped;
+                  }
+                })
+              </script>
+            </div>
           </div>
-        </div>
-      </div><!-- End Vertically centered Modal-->
+        </div><!-- End Vertically centered Modal-->
 
 
 

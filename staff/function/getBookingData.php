@@ -7,6 +7,5 @@ $sth = mysqli_query($conn, "SELECT * FROM `booking`, `events` WHERE bookingId='$
 while ($r = mysqli_fetch_assoc($sth)) {
     $rows[] = $r;
 }
-
 print json_encode($rows);
 ?>

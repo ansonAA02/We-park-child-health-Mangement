@@ -260,7 +260,7 @@
             }
 
 
-            search_bar.addEventListener("change", function (event) {
+            search_bar.addEventListener("input", function (event) {
                 page = 1;
                 keyword = event.target.value;
                 get_comments();

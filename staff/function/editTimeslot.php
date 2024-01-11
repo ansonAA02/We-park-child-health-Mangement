@@ -15,17 +15,18 @@ if(isset($_POST['status'])){
     //Approve booking 
     $body = "Here to inform you that your booked activity has been change to '$status'!";
    
-    if($status=="Approve"){
+    if($status=="Approved"){
         $genQRcode = "T" ;
         $body = $body."
         <br/>Please bring the following QR code and have the staff scan it on the day of the event.
         <br/> <img src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=http://$_SERVER[HTTP_HOST]/FYP-WePark/staff/function/getBooking.php?bookingId=$bookingId'> ";
-    }else if($status=="Reject"){
+    }else if($status=="Rejected"){
         $genQRcode = "F" ;
         $body = "Here to inform you that your booking has been rejected, please upload a correct receipt!";
     }else{
         $genQRcode = "F";
     }
+    echo "<script>alert('{$status}')</script>";
     $sql = "UPDATE `booking` SET `bookingStatus`='$status', genQRcode='$genQRcode' WHERE bookingId='$bookingId' ";
     mysqli_query($conn, $sql);
     /*
