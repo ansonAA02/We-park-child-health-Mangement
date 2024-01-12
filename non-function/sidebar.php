@@ -61,7 +61,9 @@
             </li>
 
             <li class="nav-item">';
-            if($_SERVER['SCRIPT_NAME']=='/FYP-WePark/rating.php'){
+
+           
+            if($_SERVER['SCRIPT_NAME']=='/FYP-WePark/viewAlltheForm.php'){
                 echo '<a class="nav-link" href="rating.php">';
                }else{
                 echo '<a class="nav-link collapsed" href="viewAlltheForm.php">';

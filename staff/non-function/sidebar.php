@@ -70,6 +70,22 @@
             
             <li class="nav-item">';
 
+            
+            if($_SERVER['SCRIPT_NAME']=='/FYP-WePark/staff/viewAlltheForm.php'){
+              echo '<a class="nav-link" href="bookingRecord.php">';
+             }else{
+              echo '<a class="nav-link collapsed" href="viewAlltheForm.php">';
+             }
+
+               echo'<i class="bi bi-table"></i>
+                  <span>Train Form</span>
+              </a>
+          </li>
+
+          
+          <li class="nav-item">';
+
+
             if($_SERVER['SCRIPT_NAME']=='/FYP-WePark/staff/map.php'){
                 echo '<a class="nav-link" href="map.php">';
                }else{
@@ -165,18 +181,7 @@ echo '<li class="nav-item">
 
 echo "</ul></li>";
 
-         echo   '<li class="nav-item">';
-            if($_SERVER['SCRIPT_NAME']=='/FYP-WePark/staff/viewAlltheForm.php'){
-                echo ' <a class="nav-link" href="viewAlltheForm.php">';
-               }else{
-                echo '<a class="nav-link collapsed" href="viewAlltheForm.php">';
-               }
-                    echo'<i class="bi bi-table"></i>
-                    <span>Application Form</span>
-                </a>
-            </li>
-          </li><!-- End Icons Nav -->
-        </ul>
+         echo'</ul>
     
     </aside>
     <!-- End Sidebar-->
