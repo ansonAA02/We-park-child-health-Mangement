@@ -1,25 +1,40 @@
 <style>
-	.barStyle{
-		background-color:#81C443;
+	.barStyle {
+		background-color: #81C443;
 		margin: 10px;
-		border-radius:10px; 
-		width:150px; 
-		text-align:center;
+		border-radius: 10px;
+		width: 150px;
+		text-align: center;
 	}
-    /* For screens with a maximum width of 1599px */
-    @media only screen and (max-width: 1040px) {
-      li {
-        width: 100%;
-      }
-    }
 
-    /* For screens with a minimum width of 1600px */
-    @media only screen and (min-width: 1041px) {
-      li {
-        width: auto;
-      }
-    }
-  </style>
+	.language{
+		cursor: pointer;
+	}
+
+	/* For screens with a maximum width of 1599px */
+	@media only screen and (max-width: 1040px) {
+		li {
+			width: 100%;
+		}
+	}
+
+	/* For screens with a minimum width of 1600px */
+	@media only screen and (min-width: 1041px) {
+		li {
+			width: auto;
+		}
+	}
+</style>
+
+<script>
+$(document).ready(function() {
+$('.language').on('click', function() {
+    var selectedLanguage = $(this).data('lang');
+    
+    $('#'+selectedLanguage).submit();
+  });
+});
+</script>
 
 <?php
 echo '
@@ -41,6 +56,18 @@ echo '
             <!-- 添加其他导航链接 -->
           </ul>  
     <!-- NEW --> ';
+
+				echo "<div style=display:flex;>
+				<div><form id=chinese  action='function/handleLanguageSession.php' method=post>
+				<input type=hidden name=language value=Chinese>
+				<span class=language data-lang=chinese>中</span>
+				<span></form>  |</div> 
+				<div><form id=english  action='function/handleLanguageSession.php' method=post>
+				<input type=hidden name=language value=English>
+				<span class=language data-lang=english>English</span>
+				<span></form></div>
+				</div>";
+
 
 if (isset($_SESSION['email'])) {
 
@@ -161,34 +188,34 @@ echo '<div class="modal fade" id="modalDialogScrollable" tabindex="-1" aria-hidd
 					</li>
 					';
 
-					if ($type == "public_user") {
-						echo
-						' <li class="nav-item flex-fill" role="presentation">
+if ($type == "public_user") {
+	echo
+		' <li class="nav-item flex-fill" role="presentation">
 											<button class="nav-link w-100" id="addchild-tab" data-bs-toggle="tab" data-bs-target="#addchild" type="button" role="tab" aria-controls="addchild" aria-selected="false" tabindex="-1">Add child</button>
 											</li>
 											';
-					}
-					echo '
+}
+echo '
 						</ul>	
 				<div class="modal-body">
 
 				<div class="tab-content pt-2" id="myTabContent">
 				<div class="tab-pane fade active show" id="booking" role="tabpanel" aria-labelledby="booking-tab" >';
 
-					if ($type == "public_user") {
-						echo
-						'<img src="assets/img/public_user_booking1.png" alt="" style="width: 100%;"/>
+if ($type == "public_user") {
+	echo
+		'<img src="assets/img/public_user_booking1.png" alt="" style="width: 100%;"/>
 						<img src="assets/img/public_user_booking2.png" alt="" style="width: 100%;"/>
 						<img src="assets/img/public_user_booking3.png" alt="" style="width: 100%;"/>
 						';
-					} else if ($type == "organization") {
-						echo
-						'<img src="assets/img/organization_booking1.png" alt="" style="width: 100%;"/>
+} else if ($type == "organization") {
+	echo
+		'<img src="assets/img/organization_booking1.png" alt="" style="width: 100%;"/>
 						<img src="assets/img/organization_booking2.png" alt="" style="width: 100%;"/>
 						';
-					}
+}
 
-					echo ' </div> 
+echo ' </div> 
 					<div class="tab-content pt-2" id="myTabContent">
 					  <div class="tab-pane fade" id="checkRecord" role="tabpanel" aria-labelledby="checkRecord-tab">
 					  <div class="accordion" id="accordionExample">
@@ -245,6 +272,3 @@ echo '</div>
 		  </div>';
 //End Need Help Button
 ?>
-
-
-

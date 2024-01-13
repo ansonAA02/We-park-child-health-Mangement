@@ -10,6 +10,11 @@
 
   <?php
   include 'non-function/library_css.php';
+  //session_start();
+  if (!isset($_SESSION['Language'])) {
+
+    $_SESSION['Language'] = "English";
+  }
   ?>
 
   <style>

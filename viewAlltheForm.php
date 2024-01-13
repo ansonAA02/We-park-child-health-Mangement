@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>WePark</title>
-
+    <script src="form_validation.js"></script>
 
     <?php
     include "non-function/library_css.php"
@@ -36,7 +36,85 @@
     $orderByColumn = isset($_SESSION['ApllicationFormSorting'][0]) ? $_SESSION['ApllicationFormSorting'][0] : ''; // 檢查並獲取排序的欄位名稱
     $orderByDirection = isset($_SESSION['ApllicationFormSorting'][1]) ? $_SESSION['ApllicationFormSorting'][1] : ''; // 檢查並獲取排序的方向
     
+
+
+    $teacherFormEnglish = array(
+        'title' => "Teacher game training application",
+        'schoolName' => 'School Name',
+        'schoolMail' => 'School Mail',
+        'contactPerson' => 'Contact Person',
+        'contactPhone' => "Contact Phone",
+        'address' => "Address",
+        'date' => "Date",
+        'startTime' => "Start Time",
+        'endTime' => "End Time",
+        'teacherNumber' => "Number of teacher",
+        'Want to participate in training programs (choose more than one)' => "Want to participate in training programs (choose more than one)",
+        'update' => "Update",
+        'free play'=>"free play",
+        'corner game'=>"corner game",
+        'construction game'=>"construction game",
+        'nature games'=>'nature games',
+        'game evaluation'=>'game evaluation',
+
+
+        'please input school name'=>"Please input school name",
+        'incorrect email format' =>"Incorrect email format",
+        'please input the contact person'=>"Please input the contact perosn",
+        'please input HK formate'=>'Please input HK formate',
+        'please input address'=>'Please input address',
+        'please input date' =>"Please input date",
+        'please enter a start time before the end time'=>'Please enter a start time before the end time',
+        'Please enter an end time that is later than the start time'=>'Please enter an end time that is later than the start time',
+        'please enter valid number of people'=>"Please enter valid number of people"
+
+    );
+
+    $teacherFormChinese = array(
+        'title' => "教師遊戲培訓申請",
+        'schoolName' => '學校名稱',
+        'schoolMail' => '學校電郵',
+        'contactPerson' => '聯絡人',
+        'contactPhone' => "聯絡電話",
+        'address' => "地點",
+        'date' => "日期",
+        'startTime' => "開始時間",
+        'endTime' => "結束時間",
+        'teacherNumber' => "教師人數",
+        'Want to participate in training programs (choose more than one)' => "欲參與培訓項目 (可選多於一項)",
+        'update' => "更新",
+        'free play'=>"自由遊戲",
+        'corner game'=>"角落遊戲",
+        'construction game'=>"建構遊戲",
+        'nature games'=>'大自然遊戲',
+        'game evaluation'=>'遊戲評估',
+
+
+        'please input school name'=>"請輸入學校名稱",
+        'incorrect email format' =>"電郵格式不正確",
+        'please input the contact person'=>"請輸入聯絡人",
+        'please input HK formate'=>'請輸入香港的電話號碼',
+        'please input address'=>'請輸入地點',
+        'please input date' =>"請輸入日期",
+        'please enter a start time before the end time'=>'請輸入早於結束時間的開始時間',
+        'Please enter an end time that is later than the start time'=>'請輸入晚於開始時間的結束時間',
+        'please enter valid number of people'=>"請輸入有效人數"
+
+    );
+    $teacherForm = $teacherFormEnglish; //default
+    if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
+        $teacherForm = $teacherFormEnglish;
+       
+    }else  if(isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
+        $teacherForm = $teacherFormChinese;
+    }
+
+   
+
     ?>
+
+
+
     <style>
         /* 创建包装整个表格的 div */
         .table-container {
@@ -220,7 +298,7 @@
             width: 100%;
             height: 100%;
             background-color: rgba(0, 0, 0, 0.5);
-            z-index: 9999;
+            z-index: 10002;
             display: none;
         }
 
@@ -284,9 +362,10 @@
                 });
             });
 
-            $(".updateForm").on('click', function () {
+            /*$(".updateForm").on('click', function () {
                 $("body").addClass("no-scroll");
-                $(".popup").css('display', 'none');
+             
+                
                 $(".overlay").css('display', 'none');
                 var overlay = $("#loading-overlay");
                 overlay.css("display", "block");
@@ -294,7 +373,7 @@
                 overlay.click(function (event) {
                     event.stopPropagation();
                 });
-            });
+            });*/
 
             $(".overlay").click(function () {
                 $("#" + formType).css('display', 'none');
@@ -525,7 +604,7 @@
                             newRow += "</tr>";
                             $("#formRecord").append(newRow);
 
-                           
+
 
 
                         });
@@ -730,86 +809,86 @@
                 ?>
                 <form name="teacher_application" action="function/updateApplicationForm.php" method="POST"
                     class="g-3 needs-validation row" novalidate>
-                    <h5 class="card-title text-center fs-4">教師遊戲培訓申請</h5>
+                    <h5 class="card-title text-center fs-4"><?php echo $teacherForm['title'];?></h5>
                     <h5 class="card-title text-center fs-4">
                         <?php echo $row['training_application_id']; ?>
                     </h5>
-                    <div class="col-12"> <label for="school_name">學校名稱</label>
+                    <div class="col-12"> <label for="school_name"><?php echo $teacherForm['schoolName'];?></label>
                         <input type="text" class="form-control" name="school_name" id="school_name" placeholder=""
                             value="<?php echo $row['school_name']; ?>" required>
                         <div class="invalid-feedback">
-                            請輸入學校名稱
+                        <?php echo $teacherForm['please input school name'];?>
                         </div>
                     </div>
 
                     <div class="col-12 form-group">
-                        <label for="school_mail" class="form-label">學校電郵</label>
+                        <label for="school_mail" class="form-label"><?php echo $teacherForm['schoolMail'];?></label>
                         <input type="email" class="form-control" name="school_mail" id="school_mail"
                             value="<?php echo $row['school_mail']; ?>" placeholder="example@gmail.com" required>
                         <div class="invalid-feedback">
-                            電郵格式不正確
+                        <?php echo $teacherForm['incorrect email format'];?>
                         </div>
                     </div>
                     <div class="col-6 form-group">
-                        <label for="contact_person">聯絡人 </label>
+                        <label for="contact_person"><?php echo $teacherForm['contactPerson'];?> </label>
                         <input type="text" class="form-control" name="contact_person" id="contact_person" placeholder="陳先生, 陳小姐"
                             value="<?php echo $row['contact_person']; ?>" required>
                         <div class="invalid-feedback">
-                            請輸入聯絡人
+                        <?php echo $teacherForm['please input the contact person'];?>
                         </div>
                     </div>
                     <div class="col-6 form-group">
-                        <label for="contact_phone">聯絡電話 </label>
+                        <label for="contact_phone"><?php echo $teacherForm['contactPhone'];?> </label>
                         <input type="text" class="form-control " name="contact_phone" id="contact_phone" placeholder="12345678"
                             value="<?php echo $row['contact_phone']; ?>" pattern="\d{8}" required>
                         <div class="invalid-feedback">
-                            請輸入香港的電話號碼
+                             <?php echo $teacherForm['please input HK formate'];?>
                         </div>
                     </div>
                     <div class="col-12 form-group">
-                        <label for="venue">地點 </label>
+                        <label for="venue"><?php echo $teacherForm['address'];?> </label>
                         <input type="text" class="form-control" name="venue" id="venue" placeholder="香港專業教育學院 沙田分校 幼兒教育中心"
                             value="<?php echo $row['venue']; ?>" required>
                         <div class="invalid-feedback">
-                            請輸入地點
+                        <?php echo $teacherForm['please input address'];?>
                         </div>
                     </div>
                     <div class="col-4 form-group">
-                        <label for="training_date">日期 </label>
+                        <label for="training_date"><?php echo $teacherForm['date'];?> </label>
                         <input type="date" class="form-control" name="training_date" id="training_date" min=""
                             value="<?php echo $row['training_date']; ?>" placeholder="香港專業教育學院 沙田分校" required>
                         <div class="invalid-feedback">
-                            請輸入日期
+                        <?php echo $teacherForm['please input date'];?>
                         </div>
                     </div>
                     <div class="col-4 form-group">
-                        <label for="start_time">開始時間 </label>
+                        <label for="start_time"><?php echo $teacherForm['startTime'];?> </label>
                         <input type="time" class="form-control" name="start_time" id="start_time"
                             value="<?php echo $row['training_start_time']; ?>" required>
                         <div class="invalid-feedback">
-                            請輸入早於結束時間的開始時間
+                          <?php echo $teacherForm['please enter a start time before the end time'];?>
                         </div>
                     </div>
                     <div class="col-4 form-group">
-                        <label for="end_time">結束時間 </label>
+                        <label for="end_time"><?php echo $teacherForm['endTime'];?> </label>
                         <input type="time" class="form-control" name="end_time" id="end_time"
                             value="<?php echo $row['training_end_time']; ?>" required>
                         <div class="invalid-feedback">
-                            請輸入晚於開始時間的結束時間
+                        <?php echo $teacherForm['Please enter an end time that is later than the start time'];?>
                         </div>
                     </div>
 
 
                     <div class="col-6 form-group">
-                        <label for="no_of_people">教師人數 </label>
+                        <label for="no_of_people"><?php echo $teacherForm['teacherNumber'];?> </label>
                         <input class="form-control" type="number" name="no_of_people" id="no_of_people" min="1"
                             value="<?php echo $row['number_of_people']; ?>" required />
                         <div class="invalid-feedback">
-                            請輸入有效人數
+                        <?php echo $teacherForm['please enter valid number of people'];?>
                         </div>
                     </div>
                     <div class="form-group" id="program_group">
-                        <label>欲參與培訓項目 (可選多於一項)</label><br>
+                        <label><?php echo $teacherForm['Want to participate in training programs (choose more than one)'];?></label><br>
                         <?php
 
                         $jsonData = $row['training_programs'];
@@ -817,14 +896,17 @@
 
 
                         $availableGames = ["自由遊戲", "角落遊戲", "建構遊戲", "大自然遊戲", "遊戲評估"];
-
+                        $showLanguage = [$teacherForm['free play'],$teacherForm['corner game'],$teacherForm['construction game'],
+                        $teacherForm['nature games'],$teacherForm['game evaluation']];
+                        $languageIndex=0;
                         foreach ($availableGames as $game) {
                             $isChecked = in_array($game, $selectedGames) ? 'checked' : '';
 
                             echo '<div class="form-check form-check-inline">
                                     <input class="form-check-input" type="checkbox" name="programs[]" value="' . $game . '" id="' . $game . '" ' . $isChecked . '>
-                                    <label class="form-check-label" for="' . $game . '">' . $game . '</label>
+                                    <label class="form-check-label" for="' . $game . '">' .    $showLanguage[$languageIndex] . '</label>
                                 </div>';
+                                $languageIndex=$languageIndex+1;
                         }
 
 
@@ -842,7 +924,7 @@
                     <input type="hidden" name="trainType" value="<?php echo $row['training_type']; ?>" />
                     <input type="hidden" name="application_datetime" value="<?php echo $row['application_datetime']; ?>" />
 
-                    <button style="<?php echo $buttonStyle; ?>" class="updateForm btn btn-primary col-12 mt-3" type="submit" <?php echo ($row['application_status'] === 'approved') ? 'disabled' : ''; ?>>更新</button>
+                    <button style="<?php echo $buttonStyle; ?>" class="updateForm btn btn-primary col-12 mt-3" type="submit" <?php echo ($row['application_status'] === 'approved') ? 'disabled' : ''; ?>><?php echo $teacherForm['update'];?> </button>
 
                     </div>
                 </form>
