@@ -93,12 +93,12 @@ if(isset($_GET["bookingId"])){
           ";
         
         if($rc['start'] < $time_stamp && $time_stamp < $rc['end']){
-            echo "<img src='https://$_SERVER[HTTP_HOST]/FYP-WePark/assets/img/approve.jpg' width='100%'> 
+            echo "<img src='http://$_SERVER[HTTP_HOST]/FYP/assets/img/approve.jpg' width='100%'> 
             $body
             $button
             "; 
         }else{
-            echo "<img src='https://$_SERVER[HTTP_HOST]/FYP-WePark/assets/img/reject.png' width='100%' >
+            echo "<img src='http://$_SERVER[HTTP_HOST]/FYP/assets/img/reject.png' width='100%' >
             $body
             "; 
         }

@@ -409,7 +409,7 @@
         }
         const { total_number } = booking_data[booking_data.length - 1]; // Access the last object in the array, which is COUNT(*)
         var pages_num = Math.ceil(total_number / row_each_page);
-        console.log(total_number + "/" + row_each_page + "=" + pages_num)
+        //console.log(total_number + "/" + row_each_page + "=" + pages_num)
         var pages = document.getElementById("pages");
 
         pages.innerHTML = ""

@@ -25,7 +25,7 @@ if (isset($_POST['status'])) {
         $genQRcode = "F";
     }
     //echo "<script>alert('{$status}')</script>";
-    $sql = "UPDATE `booking` SET `bookingStatus`='$status', genQRcode='$genQRcode' WHERE bookingId='$bookingId' ";
+    $sql = "UPDATE `booking` SET `bookingStatus`='$status',`isPaid`='$paymentStatus', genQRcode='$genQRcode' WHERE bookingId='$bookingId' ";
     mysqli_query($conn, $sql);
     /*
     if($status=="Approve"){

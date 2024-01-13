@@ -23,15 +23,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     function mail_setting()
     {
         $mail = new PHPMailer(true);
+        $mail->SMTPDebug = 4;
+
         $mail->IsSMTP();
-        $mail->Host = 'smtp.gmail.com';
+        $mail->Host = 'smtp.vtc.edu.hk';
+
+        $mail->SMTPAuth = false;
+
+        $mail->Username = 'wepark@vtc.edu.hk';
+
+        $mail->Password = 'Heidi@753';
+
+        $mail->SMTPSecure = false;
+
+        $mail->Port = '25';
+
+
         $mail->isHTML(true);
-        $mail->SMTPAuth = true;
-        $mail->Username = 'program114105.4915m.test@gmail.com';
-        $mail->Password = 'albqpowclifuhfam';
-        $mail->SMTPSecure = 'ssl';
-        $mail->Port = '465';
-        $mail->setFrom('program114105.4915m.test@gmail.com');
+
+
+        $mail->setFrom('wepark@vtc.edu.hk');
         $mail->CharSet = "GB2312"; //utf-8;
         $mail->headers = "Content-type: text/plain; charset=utf-8\r\n";
         return $mail;
@@ -110,6 +121,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         } else {
             $newID = "0000000001";
         }
+        $target_dir = "http://" . $_SERVER['HTTP_HOST'] . "/wepark/DEV_AAQkADlkZTQ5Mj";
         $school_name = trim($_POST['school_name']);
         $school_mail = trim($_POST['school_mail']);
         $contact_person = trim($_POST['contact_person']);
@@ -430,7 +442,7 @@ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
                                                         align='center'>
 
                                                         <body>
-                                                            <img src='https://" . $_SERVER['HTTP_HOST'] . "/FYP-WePark/assets/img/logo.svg' alt=''
+                                                            <img src='$target_dir/assets/img/logo.svg' alt=''
                                                                 height='40' width='40'>
                                                             <span style='font-family:Open Sans, Arial, sans-serif;
                                                         font-size:40px; color:#0d1121;' valign='top'
@@ -442,7 +454,7 @@ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
                                                     <td style='font-family:Open Sans, Arial, sans-serif;
                                                         font-size:12px; line-height:15px; color:#0d1121;' valign='top'
                                                         align='center'>Notification Email | <a
-                                                            href='https://" . $_SERVER['HTTP_HOST'] . "/FYP-WePark/'
+                                                            href='" . $_SERVER['HTTP_HOST'] . "/FYP-WePark/'
                                                             target='_blank'
                                                             style='color:#0d1121; text-decoration:underline;'>View
                                                             Online</a></td>
@@ -461,7 +473,7 @@ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
                                                                     alt='Children playing img' style='display:block;
                                                                     font-family:Arial, sans-serif; font-size:30px;
                                                                     line-height:34px; color:#000000; max-width:700px;'
-                                                                    src='../assets/img/play2.jpg' width='700' border='0'
+                                                                    src='" . $target_dir . "/assets/img/play2.jpg' width='700' border='0'
                                                                     height='345'></td>
                                                                     
                                                         </tr>

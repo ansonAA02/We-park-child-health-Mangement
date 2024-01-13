@@ -9,7 +9,7 @@
 
   <!-- Calendar CSS -->
   <!-- Bootstrap core CSS -->
-  <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+  <!--<link href="assets/css/bootstrap.min.css" rel="stylesheet">-->
   <link href='https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css' rel='stylesheet'>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.css">
   <script src="https://cdn.jsdelivr.net/gh/bbbootstrap/libraries@main/choices.min.js"></script>
@@ -21,7 +21,7 @@
     integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
   <script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
   <!-- Custom styles for this template -->
-  <link href="assets/css/dashboard.css" rel="stylesheet">
+  <!--<link href="assets/css/dashboard.css" rel="stylesheet">-->
 
   <?php
   include 'non-function/library_css.php';
@@ -141,7 +141,7 @@
                   <th scope='col'>Date</th>
                   <th scope='col'>Time Slot</th>
                   <th scope='col'>Children</th>
-                  <th scope='col'>Status</th>
+                  <th scope='col' class='align-middle'>Status</th>
                   <th scope='col' colspan='2'><center>Check Record</center></th>
                   <th scope='col'></th>
               </tr>
@@ -165,16 +165,16 @@
 
             while ($rc = mysqli_fetch_assoc($rs)) {
               $status = "";
-              if ($rc['bookingStatus'] == "Reject") {
-                $status = "<a class='badge rounded-pill bg-danger'>Rejected</a>";
+              if ($rc['bookingStatus'] == "Rejected") {
+                $status = "<a class='badge rounded-pill bg-danger text-white w-75'>Rejected</a>";
               } else if ($rc['bookingStatus'] == "Waiting Payment") {
-                $status = "<a class='badge rounded-pill bg-warning text-dark'>Waiting Payment</a>";
+                $status = "<a class='badge rounded-pill bg-warning text-dark w-75'>Waiting Payment</a>";
               } else if ($rc['bookingStatus'] == "Completed") {
-                $status = "<a class='badge rounded-pill bg-info text-dark'>Completed</a>";
-              } else if ($rc['bookingStatus'] == "Approve") {
-                $status = "<a class='badge rounded-pill bg-success'>Approved</a>";
+                $status = "<a class='badge rounded-pill bg-info text-dark w-75'>Completed</a>";
+              } else if ($rc['bookingStatus'] == "Approved") {
+                $status =  "<a class='badge rounded-pill bg-success text-white w-75'>Approved</a>";
               } else if ($rc['bookingStatus'] == "Waiting Approve") {
-                $status = "<a class='badge rounded-pill bg-secondary text-white'>Waiting Approved</a>";
+                $status = "<a class='badge rounded-pill bg-secondary text-white w-75'>Waiting Approve</a>";
               }
 
 
@@ -334,7 +334,7 @@
     crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/feather-icons@4.28.0/dist/feather.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
-  <script src="javascript/dashboard.js"></script>
+  <!--<script src="javascript/dashboard.js"></script>-->
   <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
     integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
     crossorigin="anonymous"></script>
@@ -532,7 +532,7 @@
     crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/feather-icons@4.28.0/dist/feather.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
-  <script src="assets/js/dashboard.js"></script>
+  <!--<script src="assets/js/dashboard.js"></script>-->
   <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js'></script>
   <script src='https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js'></script>
   <script src='https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js'></script>

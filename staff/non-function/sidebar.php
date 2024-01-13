@@ -78,7 +78,7 @@
              }
 
                echo'<i class="bi bi-table"></i>
-                  <span>Train Form</span>
+                  <span>Training Record</span>
               </a>
           </li>
 
