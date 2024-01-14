@@ -5,27 +5,30 @@ $barLanguageEnglish = array(
     "Booking" => "Booking",
     "BookingRecord" => "Booking Record",
     "Rating" => "Rating",
-    "MyForm" => "My Form"
+    "MyForm" => "Training & Communication"
 );
 
 $barLanguageChinese = array(
 
     "Dashboard" => "儀表板",
-    "News" => "新聞",
+    "News" => "消息",
     "Booking" => "預約",
     "BookingRecord" => "預約記錄",
     "Rating" => "評分",
-    "MyForm" => "我的申請表"
+    "MyForm" => "培訓及交流申請"
 );
 
+if (!isset($_SESSION['Language'])) {
+    $_SESSION['Language'] = "English";
+}
 
-$pageLanguage = $barLanguageEnglish;
 if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
-    
     $pageLanguage = $barLanguageEnglish;
-} else if (isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
+} 
+if (isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
     $pageLanguage = $barLanguageChinese;
 }
+print_r("<script>console.log('" . $_SESSION['Language']. "')</script>");
 
 echo '
     <!--Sidebar-->

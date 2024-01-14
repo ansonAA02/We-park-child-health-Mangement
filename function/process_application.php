@@ -28,15 +28,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $mail->IsSMTP();
         $mail->Host = 'smtp.vtc.edu.hk';
 
-        $mail->SMTPAuth = false;
+        $mail->SMTPAuth = true;
 
         $mail->Username = 'wepark@vtc.edu.hk';
 
         $mail->Password = 'Heidi@753';
 
         $mail->SMTPSecure = false;
-
-        $mail->Port = '25';
+        $mail->Port = '36';
 
 
         $mail->isHTML(true);
