@@ -772,7 +772,7 @@
         </div>
         <div id="overlay" class="overlay"></div>
         <div class="pagetitle">
-            <h1 id="languageControl" style="max-width: 1500px;margin: 0 auto;"   data-lang="<?php echo $_SESSION['Language']; ?>"><?php echo $pageLanguage['trainingForm'] ?></h1>
+            <h1 id="languageControl" style="max-width: 1500px;margin: 0 auto;"   data-lang="<?php echo  isset($_SESSION['Language']) ? $_SESSION['Language'] : 'English'; ?>"><?php echo $pageLanguage['trainingForm'] ?></h1>
         </div><!-- End Page Title -->
 
         <div class="card table-responsive" style="max-width: 1500px;margin: 0 auto;">

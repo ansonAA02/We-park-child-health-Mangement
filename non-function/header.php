@@ -25,7 +25,15 @@
 		}
 	}
 </style>
-
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script>
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+    }, 'google_translate_element');
+  }
+</script>
 <script>
 $(document).ready(function() {
 $('.language').on('click', function() {
@@ -68,7 +76,7 @@ echo '
 				<span></form></div>
 				</div>";
 
-
+				
 if (isset($_SESSION['email'])) {
 
 	$email = $_SESSION['email'];

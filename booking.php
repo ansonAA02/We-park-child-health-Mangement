@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
   <script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
   <link href="assets/css/dashboard.css" rel="stylesheet">
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/locale/zh-tw.js'></script>
 
 
   <?php
@@ -59,18 +60,59 @@
   include 'non-function/header.php';
   include 'non-function/sidebar.php';
   //include 'non-function/navbar.php';
+
+  $pageEnglish=array(
+    "Available"=>"Available",
+    "Disabled or Full"=>"Disabled or Full",
+
+
+    //booking form
+    "Booking"=>"Booking",
+    "Event Name"=>"Event Name:",
+    "Reservable number of people"=>"Reservable number of people:",
+    "Start Time"=>"Start Time",
+    "End Time"=>"End Time",
+    "Price"=>"Price",
+    "Select Child"=>"Select Child",
+    "Special Need"=>"Special Need",
+    "Submit"=>"Special Need",
+    "Close"=>"Close"
+  );
+
+  $pageChinese=array(
+    "Available"=>"可用",
+    "Disabled or Full"=>"不適用或已滿",
+    "Booking"=>"預約",
+    "Event Name"=>"活動名稱：",
+    "Reservable number of people"=>"可預訂人數：",
+    "Start Time"=>"開始時間",
+    "End Time"=>"結束時間",
+    "Price"=>"價格",
+    "Select Child"=>"選擇孩子",
+    "Special Need"=>"特殊需求",
+    "Submit"=>"提交",
+    "Close"=>"關閉"
+  );
+
+  $pageLanguage = $pageEnglish;
+  if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
+           $pageLanguage = $pageEnglish;
+  }else  if(isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
+          $pageLanguage = $pageChinese;
+  }
   ?>
 
   <!-- calendar -->
   <main id="main" class="main">
+    <input type="hidden" id="pageLanguage"  data-lan="<?php echo  isset($_SESSION['Language']) ? $_SESSION['Language'] : 'English'; ?>"/>
     <div class="card" style="max-width: 1500px;margin: 0 auto;">
         <div class="card-body"></br>
           <div id='calendar'></div>
           </br>
           <div class="text-right">
             <div>
-              <span class="badge badge-pill badge-primary"> </span> Available</br>
-              <span class="badge badge-pill badge-danger"> </span> Disabled or Full
+              <span class="badge badge-pill badge-primary"> </span><?php echo $pageLanguage["Available"];?></br>
+              <span class="badge badge-pill badge-danger"> </span><?php echo $pageLanguage["Disabled or Full"];?>
             </div>
           </div>
         </div>
@@ -83,7 +125,7 @@
       <!-- Modal content-->
       <div class="modal-content">
         <div class="modal-header">
-          <h4 class="modal-title" id="title">Booking</h4>
+          <h4 class="modal-title" id="title"><?php echo $pageLanguage["Booking"];?></h4>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body"><!-- <p id="content"></p> -->
@@ -92,15 +134,15 @@
             <p id="content"></p>
             <p id="edit_data1"></p>
             <div class="form-group">
-              <label for="startTime">Start Time</label>
+              <label for="startTime"><?php echo $pageLanguage["Start Time"];?></label>
               <input type="text" class="form-control" id="start_time" name="start_time" placeholder="Start Time" disabled>
             </div>
             <div class="form-group">
-              <label for="endTime">End Time</label>
+              <label for="endTime"><?php echo $pageLanguage["End Time"];?></label>
               <input type="text" class="form-control" id="end_time" name="end_time" placeholder="End Time" disabled>
             </div>
             <div class="form-group">
-              <label for="price">Price</label>
+              <label for="price"><?php echo $pageLanguage["Price"];?></label>
               <input type="text" class="form-control" id="price" name="price" placeholder="Price" disabled>
             </div>
 
@@ -110,7 +152,7 @@
             </div> -->
             <div class="form-group">
 
-              <label for="phone">Select Child <span class="text-muted"></span></label>
+              <label for="phone"><?php echo $pageLanguage["Select Child"];?> <span class="text-muted"></span></label>
               <select id="choices-multiple-remove-button" placeholder="Select Child" class="form-control" multiple name="children[]" required>
                 <?php
                 include "conn.php";
@@ -150,12 +192,12 @@
             </div>
 
             <div class="form-group">
-              <label for="specialNeed">Special Need</label>
+              <label for="specialNeed"><?php echo $pageLanguage["Special Need"];?></label>
               <textarea class="form-control" id="specialNeed" name="specialNeed" rows="4"></textarea>
             </div>
             <div class="modal-footer">
-              <button type="submit" class="btn btn-primary">Submit</button>
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-primary"><?php echo $pageLanguage["Submit"];?></button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?php echo $pageLanguage["Close"];?></button>
             </div>
           </form>
         </div>
@@ -219,8 +261,22 @@
 
   <!-- Calendar -->
   <script>
+      if(document.getElementById('pageLanguage').getAttribute('data-lan')=="Chinese"){
+         var lan = "zh-tw";
+         var myToday = "今天";
+         var eventName="活動名: ";
+      }else{
+        var lan = "en";
+        var myToday = "Today";
+        var eventName="Event Name: ";
+      }
+    
     document.addEventListener('DOMContentLoaded', function() {
+    
       var calendarEl = document.getElementById('calendar');
+      
+
+
       var calendar = new FullCalendar.Calendar(calendarEl, {
 
 
@@ -235,6 +291,11 @@
         selectMirror: false,
         displayEventTime: false,
 
+        
+        locale: lan, 
+        buttonText: {
+        today: myToday
+        },
         select: function(arg) {
           /*var title = prompt('Event Title:');
           if (title) {
@@ -277,7 +338,7 @@
                       var startTime = moment(arg.event.start).format("YYYY-MM-DD, hh:mm"); //YYYY-MM-DD,hh:mmTZD
                                 
                     }*/
-          $('#content').html("Event Name: " + arg.event.title);
+          $('#content').html(eventName+ arg.event.title);
           $('#start_time').val(startTime);
           $('#price').val("HKD $ " + arg.event.extendedProps.price);
           console.log("id: "+$('#eventId').val());

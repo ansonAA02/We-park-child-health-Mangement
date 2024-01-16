@@ -10,11 +10,7 @@
 
   <?php
   include 'non-function/library_css.php';
-  //session_start();
-  if (!isset($_SESSION['Language'])) {
 
-    $_SESSION['Language'] = "English";
-  }
   ?>
 
   <style>
@@ -85,7 +81,11 @@
   include 'non-function/header.php';
   include 'non-function/sidebar.php';
   require_once("./function/conn.php");
+  //session_start();
+  if (!isset($_SESSION['Language'])) {
 
+    $_SESSION['Language'] = "English";
+  }
   ?>
   <main id="main" class="main">
     <!-- Carousel -->
@@ -93,7 +93,7 @@
       <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
         <div class="carousel-indicators" id="carousel-indicators">
           <?php
-          $countSql = "SELECT COUNT(`sequence`) AS count FROM homepage_img;";
+          /*$countSql = "SELECT COUNT(`sequence`) AS count FROM homepage_img;";
           $homepagePhotoCountResult = mysqli_query($conn, $countSql);
 
           $countRow = mysqli_fetch_assoc($homepagePhotoCountResult);
@@ -103,7 +103,7 @@
           for ($x = 0; $x < $count; $x++) {
             $slide = $x + 1;
             echo "<button type='button' data-bs-target='#carouselExampleCaptions' data-bs-slide-to='$x' aria-label='Slide $slide'" . ($x === 0 ? "class='active' aria-current='true'" : "") . "></button>";
-          }
+          }*/
           ?>
           <!--<button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class=""
             aria-label="Slide 1"></button>
