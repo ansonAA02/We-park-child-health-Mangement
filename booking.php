@@ -75,8 +75,13 @@
     "Price"=>"Price",
     "Select Child"=>"Select Child",
     "Special Need"=>"Special Need",
-    "Submit"=>"Special Need",
-    "Close"=>"Close"
+    "Submit"=>"Submit",
+    "Close"=>"Close",
+
+    //Organization
+    "Upload Execl File"=>"Upload Execl File",
+    "Select Excel File"=>"Select Excel File",
+    "Download sample Excel File"=>"Download sample Excel File"
   );
 
   $pageChinese=array(
@@ -91,7 +96,12 @@
     "Select Child"=>"選擇孩子",
     "Special Need"=>"特殊需求",
     "Submit"=>"提交",
-    "Close"=>"關閉"
+    "Close"=>"關閉",
+
+     //Organization
+     "Upload Execl File"=>"上傳Excel檔案",
+     "Select Excel File"=>"選擇Excel檔案",
+     "Download sample Excel File"=>"下載範例Excel檔案"
   );
 
   $pageLanguage = $pageEnglish;
@@ -153,7 +163,8 @@
             <div class="form-group">
 
               <label for="phone"><?php echo $pageLanguage["Select Child"];?> <span class="text-muted"></span></label>
-              <select id="choices-multiple-remove-button" placeholder="Select Child" class="form-control" multiple name="children[]" required>
+              
+              <select id="choices-multiple-remove-button" placeholder="<?php echo $pageLanguage["Select Child"];?>" class="form-control" multiple name="children[]" required>
                 <?php
                 include "conn.php";
                 session_start();
@@ -168,16 +179,29 @@
                 }
                 ?>
               </select>
-
+              <script>
+             
+              </script>
               <script type='text/javascript' src='https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js'></script>
               <script type='text/javascript'>
+                 if(document.getElementById('pageLanguage').getAttribute('data-lan')=="Chinese"){
+                    var noChoiceChoose="沒有可用選項";
+                    var itemSelectChocie="按下進行選擇";
+                  }else{
+                    var noChoiceChoose = "There is no other choice."
+                    var itemSelectChocie="Press to select";
+                  }
                 $(document).ready(function() {
+
+
 
                   var multipleCancelButton = new Choices('#choices-multiple-remove-button', {
                     removeItemButton: true,
                     maxItemCount: 5,
                     searchResultLimit: 5,
-                    renderChoiceLimit: 5
+                    renderChoiceLimit: 5,
+                    noChoicesText:noChoiceChoose,
+                    itemSelectText:itemSelectChocie
                   });
 
 
@@ -212,7 +236,7 @@
       <!-- Modal content-->
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="title">Upload Execl File</h5>
+          <h5 class="modal-title" id="title"><?php echo $pageLanguage["Upload Execl File"];?></h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
@@ -225,13 +249,13 @@
           <form action="function/createBooking.php" method="POST">
             <input type="hidden" id="organization_eventId" name="eventId" class="form-control" />
             <div class="card">
-              <div class="card-header"><b>Select Excel File</b></div>
+              <div class="card-header"><b><?php echo $pageLanguage["Select Excel File"];?></b></div>
               <div class="card-body">
                 <br>
-                <a href="execl/wepark_booking.xlsx">Download sample Excel File</a></br></br>
+                <a href="execl/wepark_booking.xlsx"><?php echo $pageLanguage["Download sample Excel File"];?></a></br></br>
                 <div class="row">
                   <div class="col">
-                       <input class="form-controlform-control" type="file" id="excel_file" accept=".xlsx">
+                       <input class="form-controlform-control" type="file" id="excel_file" accept=".xlsx" >
                   </div>
                 </div>
              
@@ -241,7 +265,7 @@
             <div class="card">
             <ul class="list-group" >
                 <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Reservable number of people
+                <?php echo $pageLanguage["Reservable number of people"];?>
                   <span class="badge bg-primary rounded-pill" id="edit_data"></span>
                 </li>
               </ul>
@@ -249,8 +273,8 @@
 
             <div id="excel_data" class="mt-5"></div>
             <div class="modal-footer">
-              <button type="submit" class="btn btn-primary">Submit</button>
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-primary"><?php echo $pageLanguage["Submit"];?></button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?php echo $pageLanguage["Close"];?></button>
             </div>
           </form>
         </div>
@@ -265,10 +289,14 @@
          var lan = "zh-tw";
          var myToday = "今天";
          var eventName="活動名: ";
+         var ReservableNumberOfPeople="可預約人數: ";
+         var noChoiceChoose="沒有可用選項";
       }else{
         var lan = "en";
         var myToday = "Today";
         var eventName="Event Name: ";
+        var ReservableNumberOfPeople="Reservable number of people: ";
+        var noChoiceChoose = "There is no other choice."
       }
     
     document.addEventListener('DOMContentLoaded', function() {
@@ -353,7 +381,7 @@
                   //$("#edit_data").html(res[0].sum>0?res[0].sum:0+" / "+  arg.event.extendedProps.maxParticipiants);                  
                   $("#edit_data").html($data + " / " + $data2);
                   //$("#edit_data1").html("Reservable number of people: " + res[0].sum>=0?res[0].sum:0+" / "+  arg.event.extendedProps.maxParticipiants);
-                  $('#edit_data1').html("Reservable number of people:  "+ $data + " / " + $data2);
+                  $('#edit_data1').html(ReservableNumberOfPeople + $data + " / " + $data2);
                 },
                 error: function(err) {
 
@@ -411,12 +439,16 @@
 
         if (sheet_data.length > 0) {
           var table_output = '<table class="table table-striped table-bordered">';
-
+          var tableHeaderChinese=["名字","姓氏","年齡","性別","家長聯繫電話"];
           for (var row = 0; row < sheet_data.length; row++) {
 
             for (var col = 0; col < sheet_data[row].length; col++) {
               if (row == 0) {
-                table_output += '<th>' + sheet_data[row][col] + '</th>';
+                if(document.getElementById('pageLanguage').getAttribute('data-lan')=="Chinese"){
+                  table_output += '<th>'+tableHeaderChinese[col]+'</th>';
+                }else{
+                  table_output += '<th>' + sheet_data[row][col] + '</th>';
+                }
               } else {
                 table_output += '<td><input type="hidden" name="participant[]" value="' + sheet_data[row][col] + '">' + sheet_data[row][col] + '</td>';
               }

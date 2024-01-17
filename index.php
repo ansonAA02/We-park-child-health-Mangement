@@ -10,10 +10,6 @@
 
   <?php
   include 'non-function/library_css.php';
-<<<<<<< HEAD
-=======
-  session_start();
->>>>>>> 1be2fe5b7db6914f5740f828691bfaf4a62fa23b
 
   ?>
 
@@ -85,12 +81,9 @@
   require_once("./function/conn.php");
   include 'non-function/header.php';
   include 'non-function/sidebar.php';
-<<<<<<< HEAD
   require_once("./function/conn.php");
   //session_start();
   if (!isset($_SESSION['Language'])) {
-=======
->>>>>>> 1be2fe5b7db6914f5740f828691bfaf4a62fa23b
 
     $_SESSION['Language'] = "English";
   }
@@ -101,10 +94,6 @@
       <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
         <div class="carousel-indicators" id="carousel-indicators">
           <?php
-<<<<<<< HEAD
-=======
-
->>>>>>> 1be2fe5b7db6914f5740f828691bfaf4a62fa23b
           /*$countSql = "SELECT COUNT(`sequence`) AS count FROM homepage_img;";
           $homepagePhotoCountResult = mysqli_query($conn, $countSql);
 

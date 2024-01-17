@@ -164,7 +164,7 @@
     // 狀態
     "Waiting Payment" => "等待付款",
     "Completed" => "已完成",
-    "Approve" => "認證",
+    "Approved" => "已認證",
     "Waiting Approve" => "等待認證",
 
     "Current Page"=>"當前頁數:",
@@ -336,7 +336,7 @@
               $startDate = date_format(date_create($rc['start']), "Y/m/d");
               $startTime = date_format(date_create($rc['start']), "H:i"); //H:i is php the format of hours and minute
               $endTime = date_format(date_create($rc['end']), "H:i"); //H:i is php the format of hours and minute
-              $uploadOrUpdate = ($path == "") ? '<i class="bi bi-upload"> Upload</i>' : '<i class="bi bi-paypal"> Update</i>';
+              $uploadOrUpdate = ($path == "") ?  "<i class=bi bi-upload> $pageLanguage[Upload]</i>" : "<i class=bi bi-paypal> $pageLanguage[Update]</i>";
               $tableStr = $tableStr . "
               <tr>
               <th scope='row'>$rowNum</th>
