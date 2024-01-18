@@ -120,6 +120,7 @@
     "Current Page"=>"Current Page:",
     "Total Pages"=>"Total Pages:"
   );
+  
   $pageChinese = array(
     "OverView" => "總覽",
     "Booking Record" => "預約記錄",

@@ -9,6 +9,61 @@
 
     <?php
     include 'non-function/library_css.php';
+    session_start();
+    $pageEnglish=array(
+        "Create an Account"=>"Create an Account",
+        "Choose Your Role"=>"Choose Your Role",
+        "Public User" =>"Public User",
+        "Organization"=>"Organization",
+        "Email address"=>"Email address",
+        //public
+        "First Name"=>"First Name",
+        "Last Name"=>"Last Name",
+        "Gender"=>"Gender",
+        "Male"=>"Male",
+        "Female"=>"Female",
+        //Organization
+        "Organization Name"=>"Organization Name",
+
+        "Phone Number"=>"Phone Number",
+        "Password"=>"Password",
+        "password"=>"password",
+        "Show Password"=>"Show Password",
+        "Create"=>"Create"
+    );
+
+    $pageChinese = array(
+        "Create an Account" => "創建帳戶",
+        "Choose Your Role" => "選擇您的角色",
+        "Public User" => "公眾用戶",
+        "Organization" => "組織",
+        "Email address" => "電子郵件地址",
+
+        // 公眾用戶
+        "First Name" => "名字",
+        "Last Name" => "姓氏",
+        "Gender" => "性別",
+        "Male" => "男性",
+        "Female" => "女性",
+
+        // 組織
+        "Organization Name"=>"組織名稱",
+        "Phone Number"=>"電話號碼",
+        "Password"=>"密碼",
+        "password"=>"密碼",
+        "Show Password"=>"顯示密碼",
+        "Create" =>"創建"  
+    );
+
+    $pageLanguage = $pageEnglish;
+    if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
+      $pageLanguage = $pageEnglish;
+    }else  if(isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
+      $pageLanguage = $pageChinese;
+    }
+    
+
+
     ?>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
 
@@ -43,6 +98,17 @@
     <script src="https://code.jquery.com/jquery-2.1.1.min.js" type="text/javascript"></script>
     <script type="text/javascript">
         function checkPasswordStrength() {
+
+            if(document.getElementById("pageLanguage").value=="English"){
+                var s1 = "Weak (should be at least 6 characters.)</br> Please Rewrite the password !!";
+                var s2 = "Strong";
+                var s3 ="Medium (should include alphabets, numbers and special characters.)</br> Please Rewrite the password !!"
+            }else{
+                var s1 = "弱（應至少為6個字符）。</br>請重新輸入密碼！！";
+                var s2 = "強";
+                var s3 = "中等（應包括字母、數字和特殊字符）。</br>請重新輸入密碼！！";
+            }
+
             var number = /([0-9])/;
             var alphabets = /([a-zA-Z])/;
             var special_characters = /([~,!,@,#,$,%,^,&,*,-,_,+,=,?,>,<])/;
@@ -50,7 +116,7 @@
             if (password.length < 6) {
                 $('#password-strength-status').removeClass();
                 $('#password-strength-status').addClass('weak-password');
-                $('#password-strength-status').html("Weak (should be at least 6 characters.)</br> Please Rewrite the password !!");
+                $('#password-strength-status').html(s1);//s1
                 $(":submit").attr("disabled", true);
                 $(":submit").css("background-color", "#6f7373");
 
@@ -58,13 +124,13 @@
                 if (password.match(number) && password.match(alphabets) && password.match(special_characters)) {
                     $('#password-strength-status').removeClass();
                     $('#password-strength-status').addClass('strong-password');
-                    $('#password-strength-status').html("Strong");
+                    $('#password-strength-status').html(s2);//s2
                     $(":submit").removeAttr("disabled");
                     $(":submit").css("background-color", "#2596be");
                 } else {
                     $('#password-strength-status').removeClass();
                     $('#password-strength-status').addClass('medium-password');
-                    $('#password-strength-status').html("Medium (should include alphabets, numbers and special characters.)</br> Please Rewrite the password !!");
+                    $('#password-strength-status').html(s3);//s3
                     $(":submit").attr("disabled", true);
                     $(":submit").css("background-color", "#6f7373");
                 }
@@ -112,7 +178,7 @@
 </head>
 
 <body>
-
+    <input type="hidden" id="pageLanguage" value="<?php echo $_SESSION['Language'];?>"/>
     <div class="container">
         <section class="section register min-vh-100 d-flex flex-column align-items-center justify-content-center py-4">
             <div class="container">
@@ -128,77 +194,77 @@
                             <div class="card-body">
 
                                 <div class="pt-4 pb-2">
-                                    <h5 class="card-title text-center pb-0 fs-4">Create an Account</h5>
+                                    <h5 class="card-title text-center pb-0 fs-4"><?php echo $pageLanguage['Create an Account'];?></h5>
                                 </div>
 
 
                                 <form class="row g-3 needs-validation" method="POST" action="function/addUser.php">
 
                                     <div class="col-12">
-                                        <label for="first_name" class="form-label">Choose Your Role </label>
+                                        <label for="first_name" class="form-label"><?php echo $pageLanguage['Choose Your Role'];?></label>
                                         <div class="input-group has-validation">
                                             <label>
-                                                <input type="radio" name="role" id="public_user" value="public_user" checked="checked"> Public User &nbsp &nbsp
+                                                <input type="radio" name="role" id="public_user" value="public_user" checked="checked"><?php echo $pageLanguage['Public User'];?> &nbsp &nbsp
                                             </label>
                                             <label>
-                                                <input type="radio" name="role" id="organization" value="organization"> Organization
+                                                <input type="radio" name="role" id="organization" value="organization"> <?php echo $pageLanguage['Organization'];?>
                                             </label>
                                         </div>
                                     </div>
 
                                     <div class="col-12">
-                                        <label for="email" class="form-label">Email address</label>
+                                        <label for="email" class="form-label"><?php echo $pageLanguage['Email address'];?></label>
                                         <div class="input-group has-validation">
                                             <input type="email" class="form-control" id="email" name="email" required="">
-                                            <div class="invalid-feedback">Please enter your email.</div>
+                                            <div class="invalid-feedback"><?php echo $pageLanguage['Please enter your email.'];?></div>
                                         </div>
                                     </div>
 
                                     <div class="col-12" id="firstName_info">
-                                        <label for="first_name" class="form-label">First Name</label>
+                                        <label for="first_name" class="form-label"><?php echo $pageLanguage['First Name'];?></label>
                                         <input type="text" class="form-control" id="first_name" name="first_name" required="">
-                                        <div class="invalid-feedback">Please enter your password!</div>
+                                        <div class="invalid-feedback"><?php echo $pageLanguage['Please enter your password!'];?></div>
                                     </div>
 
                                     <div class="col-12" id="lastName_info">
-                                        <label for="last_name" class="form-label">Last Name</label>
+                                        <label for="last_name" class="form-label"><?php echo $pageLanguage['Last Name'];?></label>
                                         <input type="text" class="form-control" id="last_name" name="last_name" required="">
-                                        <div class="invalid-feedback">Please enter your password!</div>
+                                        <div class="invalid-feedback"><?php echo $pageLanguage['Please enter your password!'];?></div>
                                     </div>
 
                                     <div class="col-12" id="gender_info">
-                                        <label for="gender" class="form-label">Gender</label>
+                                        <label for="gender" class="form-label"><?php echo $pageLanguage['Gender'];?></label>
                                         <div>
                                             <label>
-                                                <input type="radio" name="gender" id="male" value="male" checked="checked"> Male &nbsp &nbsp
+                                                <input type="radio" name="gender" id="male" value="male" checked="checked"> <?php echo $pageLanguage['Male'];?> &nbsp &nbsp
                                             </label>
                                             <label>
-                                                <input type="radio" name="gender" id="female" value="female"> Female
+                                                <input type="radio" name="gender" id="female" value="female"><?php echo $pageLanguage['Female'];?>
                                             </label>
                                         </div>
                                     </div>
 
                                     <div class="col-12" id="organization_info">
-                                        <label for="orga" class="form-label">Organization Name</label>
+                                        <label for="orga" class="form-label"><?php echo $pageLanguage['Organization Name'];?></label>
                                         <input type="text" class="form-control" id="organization_name" name="organization_name">
                                     </div>
 
                                     <div class="col-12">
-                                        <label for="phone" class="form-label">Phone Number</label>
+                                        <label for="phone" class="form-label"><?php echo $pageLanguage['Phone Number'];?></label>
                                         <input type="tel" class="form-control" id="phone" name="phone" placeholder="12345678" pattern="[0-9]{8}" required>
                                     </div>
 
                                     <div class="col-12">
-                                        <label for="password" class="form-label">Password</label>
-                                        <input type="password" name="pw" id="pw" class="form-control full-width" placeholder="password" onkeyup="checkPasswordStrength();" required />
+                                        <label for="password" class="form-label"><?php echo $pageLanguage['Password']?></label>
+                                        <input type="password" name="pw" id="pw" class="form-control full-width" placeholder="<?php echo $pageLanguage['password'];?>" onkeyup="checkPasswordStrength();" required />
                                         <div class="text-right mt-2">
-                                            <input type="checkbox" onclick="myFunction()" class="text-center"> Show Password
+                                            <input type="checkbox" onclick="myFunction()" class="text-center"><?php echo $pageLanguage['Show Password'];?>
                                         </div>
                                         <div id="password-strength-status"></div>
                                     </div>
 
                                     <div class="col-12">
-                                        <button class="btn btn-primary w-100" type="submit" disabled style="background-color:#6f7373">Create</button>
+                                        <button class="btn btn-primary w-100" type="submit" disabled style="background-color:#6f7373"><?php echo $pageLanguage['Create'];?></button>
                                     </div>
 
                                 </form>

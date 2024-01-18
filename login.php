@@ -9,6 +9,44 @@
 
   <?php
   include 'non-function/library_css.php';
+  session_start();
+  $pageEnglish = array(
+    "Login to Your Account"=>"Login to Your Account",
+    "Enter your email & password to login"=>"Enter your email & password to login",
+    "Email address"=>"Email address",
+    "Password"=>"Password",
+    "Remember me"=>"Remember me",
+    "Login"=>"Login",
+    "Don't have account?"=>"Don't have account?",
+    "Create an account"=>"Create an account",
+    "Forgot Password?"=>"Forgot Password?",
+    "Reset Password"=>"Reset Password",
+
+    "Please enter your email."=>"Please enter your email."
+  );
+
+  $pageChinese = array(
+    "Login to Your Account" => "登錄到您的帳戶",
+    "Enter your email & password to login" => "輸入電子郵件和密碼進行登錄",
+    "Email address" => "電子郵件地址",
+    "Password" => "密碼",
+    "Remember me" => "記住我",
+    "Login" => "登錄",
+    "Don't have account?" => "沒有帳戶？",
+    "Create an account" => "創建一個帳戶",
+    "Forgot Password?" => "忘記密碼？",
+    "Reset Password" => "重設密碼",
+
+    "Please enter your email."=>"輸入電子郵件",
+    "Please enter your password!"=>"請輸入密碼!"
+  );
+  $pageLanguage = $pageEnglish;
+  if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
+      $pageLanguage = $pageEnglish;
+  }else  if(isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
+      $pageLanguage = $pageChinese;
+  }
+
   ?>
 
   <script>
@@ -51,34 +89,34 @@
             <div class="card mb-3" style="border-radius: 30px;">
               <div class="card-body">
                 <div class="pt-4 pb-2">
-                  <h5 class="card-title text-center pb-0 fs-4">Login to Your Account</h5>
-                  <p class="text-center small">Enter your email &amp; password to login</p>
+                  <h5 class="card-title text-center pb-0 fs-4"><?php echo $pageLanguage['Login to Your Account'];?></h5>
+                  <p class="text-center small"><?php echo $pageLanguage['Enter your email & password to login'];?></p>
                 </div>
                 <form class="row g-3 needs-validation" method="POST" action="function/login.php">
                   <div class="col-12">
-                    <label for="email" class="form-label">Email address</label>
+                    <label for="email" class="form-label"><?php echo $pageLanguage['Email address'];?></label>
                     <div class="input-group has-validation">
                       <input type="email" name="email" class="form-control" id="email" required="">
-                      <div class="invalid-feedback">Please enter your email.</div>
+                      <div class="invalid-feedback"><?php echo $pageLanguage['Please enter your email.'];?></div>
                     </div>
                   </div>
                   <div class="col-12">
-                    <label for="password" class="form-label">Password</label>
+                    <label for="password" class="form-label"><?php echo $pageLanguage['Password'];?></label>
                     <input type="password" class="form-control" id="pwd" name="pwd" required="">
-                    <div class="invalid-feedback">Please enter your password!</div>
+                    <div class="invalid-feedback"><?php echo $pageLanguage['Please enter your password!'];?></div>
                   </div>
                   <div class="col-12">
                     <div class="form-check">
                       <input class="form-check-input" type="checkbox" name="remember" value="lsRememberMe" id="rememberMe">
-                      <label class="form-check-label" for="rememberMe">Remember me</label>
+                      <label class="form-check-label" for="rememberMe"><?php echo $pageLanguage['Remember me'];?></label>
                     </div>
                   </div>
                   <div class="col-12">
-                    <button class="btn btn-primary w-100" type="submit">Login</button>
+                    <button class="btn btn-primary w-100" type="submit"><?php echo $pageLanguage['Login'];?></button>
                   </div>
                   <div class="col-12">
-                    <p class="small mb-0">Don't have account? <a href="createAccount.php">Create an account</a></p>
-                    <p class="small mb-0">Forgot Password? <a href="forgotPassword.php">Reset Password</a></p>
+                    <p class="small mb-0"><?php echo $pageLanguage["Don't have account?"];?> <a href="createAccount.php"><?php echo $pageLanguage['Create an account'];?></a></p>
+                    <p class="small mb-0"><?php echo $pageLanguage['Forgot Password?'];?> <a href="forgotPassword.php"><?php echo $pageLanguage['Reset Password'];?></a></p>
                   </div>
                 </form>
               </div>

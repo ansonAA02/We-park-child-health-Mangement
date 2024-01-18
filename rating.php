@@ -24,6 +24,7 @@
 
   <?php
   include 'non-function/library_css.php';
+
   ?>
 
 </head>
@@ -34,13 +35,65 @@
   include "function/check_login.php";
   include 'non-function/header.php';
   include 'non-function/sidebar.php';
+
+  $pageEnglish = array(
+    "Rating" => "Rating",
+    "Event you complete"=>"Completed Event",
+    "Date"=>"Date",
+    "Time Slot"=>"Time Slot",
+    "Children"=>"Children",
+    "Status"=>"Status",
+    "Rating"=>"Rating",
+    "Waiting Payment"=>"Waiting Payment",
+    "Completed" => "Completed",
+    "Feedback(optional)"=>"Feedback(optional)",
+    "Save"=>"Save",
+    "Close"=>"Close",
+
+    //rating
+    "Poor" => "Poor",
+    "Below Average"=>"Below Average",
+    "Average"=>"Average",
+    "Good"=>"Good",
+    "Excellent"=>"Excellent"
+  );
+
+  $pageChinese = array(
+    "Rating" => "評分",
+    "Event you complete" => "完成的活動",
+    "Date" => "日期",
+    "Time Slot" => "時段",
+    "Children" => "兒童",
+    "Status" => "狀態",
+    "Rating" => "評分",
+    "Waiting Payment"=>"等待付款",
+    "Completed"=>"已完成",
+    "Feedback(optional)"=>"反饋(可寫或不寫)",
+    "Save"=>"儲存",
+    "Close"=>"關閉",
+
+    //Rating
+    "Poor" => "差",
+    "Below Average" => "低於平均",
+    "Average" => "一般",
+    "Good" => "好",
+    "Excellent" => "優秀"
+  );
+
+  $pageLanguage = $pageEnglish;
+  if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
+      $pageLanguage = $pageEnglish;
+  }else  if(isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
+      $pageLanguage = $pageChinese;
+  }
+
   ?>
 
 
   <main id="main" class="main">
 
     <div class="pagetitle">
-      <h1  style="max-width: 1500px;margin: 0 auto;">Rating</h1>
+      <h1  style="max-width: 1500px;margin: 0 auto;"> <?php echo $pageLanguage['Rating'];?></h1>
     </div>
 
     <section class="section">
@@ -49,7 +102,7 @@
 
           <div class="card"  style="max-width: 1500px;margin: 0 auto;">
             <div class="card-body" style="background-color: white;">
-              <h5 class="card-title">Event you complete</h5>
+              <h5 class="card-title"> <?php echo $pageLanguage['Event you complete'];?></h5>
 
 
               <?php
@@ -61,18 +114,18 @@
               $rs2 = mysqli_query($conn, $organization) or die(mysqli_error($conn));
 
               //$rc = mysqli_fetch_assoc($rs);  
-              $tableStr = " <div class='table-responsive'> <table class='table'>
+              $tableStr = "<div class='table-responsive'> <table class='table'>
               <thead>
                 <tr>
                   <th scope='col'>#</th>
                   <th scope='col'><input type='checkbox' value='remember-me'></th>
                   <!--<th scope='col'>Name</th>
                   <th scope='col'>Phone</th>-->
-                  <th scope='col'>Date</th>
-                  <th scope='col'>Time Slot</th>
-                  <th scope='col'>Children</th>
-                  <th scope='col'>Status</th>
-                  <th scope='col'>Rating</th>
+                  <th scope='col'>$pageLanguage[Date]</th>
+                  <th scope='col'>{$pageLanguage['Time Slot']}</th>
+                  <th scope='col'>$pageLanguage[Children]</th>
+                  <th scope='col'>$pageLanguage[Status]</th>
+                  <th scope='col'>$pageLanguage[Rating]</th>
                 </tr>
               </thead>
 
@@ -94,9 +147,9 @@
                   if ($rc['bookingStatus'] == "Reject") {
                     $status = "<p class='badge rounded-pill bg-danger'>Reject</p>";
                   } else if ($rc['bookingStatus'] == "Waiting Payment") {
-                    $status = "<p class='badge rounded-pill bg-warning text-dark'>Waiting Payment</p>";
+                    $status = "<p class='badge rounded-pill bg-warning text-dark'>{$pageLanguage['Waiting Payment']}</p>";
                   } else if ($rc['bookingStatus'] == "Completed") {
-                    $status = "<p class='badge rounded-pill bg-info text-dark'>Completed</p>";
+                    $status = "<p class='badge rounded-pill bg-info text-dark'>$pageLanguage[Completed]</p>";
                   }
                   $rowNum += 1;
                   $startDate = date_format(date_create($rc['start']), "Y/m/d");
@@ -123,9 +176,9 @@
                   if ($rc['bookingStatus'] == "Reject") {
                     $status = "<p class='badge rounded-pill bg-danger'>Reject</p>";
                   } else if ($rc['bookingStatus'] == "Waiting Payment") {
-                    $status = "<p class='badge rounded-pill bg-warning text-dark'>Waiting Payment</p>";
+                    $status = "<p class='badge rounded-pill bg-warning text-dark'>{$pageLanguage['Waiting Payment']}</p>";
                   } else if ($rc['bookingStatus'] == "Completed") {
-                    $status = "<p class='badge rounded-pill bg-info text-dark'>Completed</p>";
+                    $status = "<p class='badge rounded-pill bg-info text-dark'>$pageLanguage[Completed]</p>";
                   }
                   $startDate = date_format(date_create($rc['start']), "Y/m/d");
                   $startTime = date_format(date_create($rc['start']), "H:m");
@@ -209,7 +262,7 @@
       <!-- Modal content-->
       <div class="modal-content"><!--style="  min-width: 1000px;">-->
         <div class="modal-header">
-          <h5 class="modal-title">Rating</h5>
+          <h5 class="modal-title"><?php echo $pageLanguage['Rating'];?></h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
@@ -218,30 +271,30 @@
               <div class="shadow-lg p-2 mb-5 bg-white rounded">
                 <div class="rate">
                   <input type="radio" id="star5" name="rate" value="5" />
-                  <label for="star5" title="Excellent">5 stars</label>
+                  <label for="star5" title="<?php echo $pageLanguage['Excellent'];?>">5 stars</label>
                   <input type="radio" id="star4" name="rate" value="4" />
-                  <label for="star4" title="Good">4 stars</label>
+                  <label for="star4" title="<?php echo $pageLanguage['Good'];?>">4 stars</label>
                   <input type="radio" id="star3" name="rate" value="3" />
-                  <label for="star3" title="Average">3 stars</label>
+                  <label for="star3" title="<?php echo $pageLanguage['Average'];?>">3 stars</label>
                   <input type="radio" id="star2" name="rate" value="2" />
-                  <label for="star2" title="Below Average">2 stars</label>
+                  <label for="star2" title="<?php echo $pageLanguage['Below Average'];?>">2 stars</label>
                   <input type="radio" id="star1" name="rate" value="1" />
-                  <label for="star1" title="Poor">1 star</label>
+                  <label for="star1" title="<?php echo $pageLanguage['Poor']?>">1 star</label>
                   <input type="radio" id="star0" name="rate" value="0" />
                 </div>
               </div>
             </div>
             <div class="input-group">
               <div class="input-group-prepend">
-                <span class="input-group-text">Feedback(optional)</span>
+                <span class="input-group-text"><?php echo $pageLanguage['Feedback(optional)'];?></span>
               </div>
               <textarea class="form-control" aria-label="With textarea" rows="4" id='feedback' name='feedback' maxlength="500" style="height: 140px;"></textarea>
             </div>
             <input type="hidden" id="bookingId" name="bookingId" value="">
         </div>
         <div class="modal-footer">
-          <button type="submit" class="btn btn-primary">SAVE</button>
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-primary"><?php echo $pageLanguage['Save'];?></button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?php echo $pageLanguage['Close'];?></button>
         </div>
 
         </form>

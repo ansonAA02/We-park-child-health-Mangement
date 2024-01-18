@@ -78,11 +78,12 @@
   ?>
 
   <?php
+  session_start();
   require_once("./function/conn.php");
   include 'non-function/header.php';
   include 'non-function/sidebar.php';
   require_once("./function/conn.php");
-  //session_start();
+  
   if (!isset($_SESSION['Language'])) {
 
     $_SESSION['Language'] = "English";
