@@ -183,9 +183,6 @@
         $formLanguage = $formLanguageChinese;
         $pageLanguage = $pageChinese;
     }
-
-   
-
     ?>
 
 
