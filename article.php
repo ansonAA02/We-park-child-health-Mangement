@@ -21,6 +21,7 @@
 
 <style>
     /* For screens with a maximum width of 1599px */
+    
     @media only screen and (max-width: 1040px) {
       #pt_new {
         height: 200px;
@@ -43,12 +44,43 @@
   include "function/check_login.php";
   include 'non-function/header.php';
   include 'non-function/sidebar.php';
+
+  $pageEnglish = array(
+    "News & Article"=>"News & Article",
+    "News"=>"News",
+    "Lastest updated"=>"Lastest updated",
+    "View"=>"View",
+    "Close"=>"Close",
+    "Article"=>"Article"
+  );
+
+  $pageChinese = array(
+    "News & Article" => "新聞與文章",
+    "News" => "新聞",
+    "Lastest updated" => "最新更新",
+    "View" => "查看",
+    "Close" => "關閉",
+    "Article" => "文章"
+  );
   ?>
 
   <?php
   include 'function/conn.php';
 
-  $sql = "select * FROM news ORDER BY time DESC limit 3;";
+  $pageLanguageInnews = "news";
+  $pageLanguageArticle = "news";
+  $pageLanguage = $pageEnglish;
+  if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
+           $pageLanguageInnews = "news";
+           $pageLanguageArticle = "article";
+           $pageLanguage = $pageEnglish;
+  }else  if(isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
+          $pageLanguageInnews = "news_traditional_chinese";
+          $pageLanguageArticle ="article_traditional_chinese";
+          $pageLanguage = $pageChinese;
+  }
+
+  $sql = "select * FROM $pageLanguageInnews ORDER BY time DESC;";
   $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
   while ($rc = mysqli_fetch_assoc($rs)) {
     $title[] = $rc['title'];
@@ -63,29 +95,30 @@
   <!-- Content -->
   <main id="main" class="main">
     <div class="pagetitle" style="max-width: 1500px;margin: 0 auto;">
-      <h1 >News &amp; Article</h1>
+      <h1 ><?php echo $pageLanguage['News & Article'];?></h1>
       <div id="google_translate_element"></div>
     </div>
 
     <!-- News -->
     </br><div class="card" style="max-width: 1500px;margin: 0 auto;">
       <div class="card-body">
-        <h5 class="card-title">News</h5>
+        <h5 class="card-title"><?php echo $pageLanguage['News'];?></h5>
         <?php
 
 
         include 'function/conn.php';
-        $index = ['firstNews', 'secondNews', 'thirdNews'];
+        $index = ['firstNews', 'secondNews', 'thirdNews',"thourth"];
         $imgPath = array();
         $sql = "SELECT * FROM `news` ORDER BY time DESC;";
         $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
-
+        $count = mysqli_num_rows($rs); 
         while ($rc = mysqli_fetch_assoc($rs)) {
           array_push($imgPath, $rc['imgPath']);
         }
 
-        echo '<div class="row">';
-        for ($i = 0; $i < 3; $i++) {
+        echo '<div class="row containerNews">';
+        
+        for ($i = 0; $i <4; $i++) {
 
           echo '
       <div class="col" style="min-width:300px">
@@ -95,11 +128,11 @@
           <h5 class="card-title">';
 
           echo $title[$i];
-          echo '</h5><p class="card-text">Latest updated ';
+          echo "</h5><p class=card-text>{$pageLanguage['Lastest updated']}";
           echo $time[$i] . ".";
           echo '</p><a type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#' . $index[$i];
-          echo '">
-              View
+          echo '">'
+          .$pageLanguage["View"].'
             </a>
             <div class="modal fade" id="' . $index[$i];
           echo '" tabindex="-1">
@@ -114,7 +147,7 @@
           echo $content[$i];
           echo '</div>
                   <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">'.$pageLanguage['Close'].'</button>
                   </div>
                 </div>
               </div>
@@ -132,11 +165,11 @@
     <!-- Acticle -->
     <?php
     include 'function/conn.php';
-    $sql = "select count(*) as number FROM article;";
+    $sql = "select count(*) as number FROM  $pageLanguageArticle;";
     $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
     $rc = mysqli_fetch_assoc($rs);
     $number = $rc['number'];
-    $sql = "select * FROM article;";
+    $sql = "select * FROM  $pageLanguageArticle;";
     $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
     while ($rc = mysqli_fetch_assoc($rs)) {
       $article[] = $rc['title'];
@@ -148,7 +181,7 @@
     <br>
     <div class="card" style="max-width: 1500px; margin: 0 auto;">
       <div class="card-body">
-        <h5 class="card-title">Article</h5>
+        <h5 class="card-title"><?php echo $pageLanguage['Article'];?></h5>
         <div class="row">
           <div class="col">
             <div class="list-group">

@@ -75,7 +75,7 @@
                     <div class="ms-2 me-auto">
                       <div class="fw-bold">
                       <a href="#">';
-                    echo $title[$i];
+                    echo $title[$i]."aa";//debug
                     echo '</a>
                     </div>
                     <p>';
@@ -124,6 +124,12 @@
               $('#newsTitle').val(res[0].title);
               $('#content').val(res[0].content);
               $('#newsId').val(res[0].id);
+
+              //traditional chinese
+              $('#newsTitleChinese').val(res[1].title);
+              $('#contentChinese').val(res[1].content);
+              $('#newsIdTraditionalChinese').val(res[1].id);
+              
             },
             error: function(err) {
               console.log(err);
@@ -161,6 +167,7 @@
                   Select the News cover to upload:
                   <input  type="file" name="fileToUpload" id="fileToUpload" accept=".JPG, .JPEG, .PNG , .GIF" class="btn btn-default">
                   <input type="hidden" id="newsId" name="newsId" value="">
+                  <input type="hidden" id="newsIdTraditionalChinese" name="newsIdTraditionalChinese" value="">
                   <br />
                   <img id="blah" src="" width="400" />
                   <script>
@@ -175,15 +182,27 @@
                 </div><br />
 
                 <div class="form-group">
-                  <label for="newsTitle">Title</label>
+                  <label for="newsTitle">Title(English)</label>
                   <textarea id="newsTitle" class="form-control" name="newsTitle" cols="40" rows="5" required style="min-height: 100px;"></textarea>
                 </div><br>
 
 
                 <div class="form-group">
-                  <label for="content">Content</label>
+                  <label for="content">Content(English)</label>
                   <textarea id="content" class="form-control" name="content" cols="40" rows="5" required style="min-height: 100px;"></textarea>
                 </div>
+
+                <div class="form-group">
+                  <label for="newsTitle">Title(Chinese)</label>
+                  <textarea id="newsTitleChinese" class="form-control" name="newsTitleChinese" cols="40" rows="5" required style="min-height: 100px;"></textarea>
+                </div><br>
+
+
+                <div class="form-group">
+                  <label for="content">Content(Chinese)</label>
+                  <textarea id="contentChinese" class="form-control" name="contentChinese" cols="40" rows="5" required style="min-height: 100px;"></textarea>
+                </div>
+
 
               </div>
               <div class="modal-footer">
@@ -221,14 +240,25 @@
                   </script>
                 </div><br />
                 <div class="form-group">
-                  <label for="newsTitle">Title</label>
+                  <label for="newsTitle">Title(English)</label>
                   <textarea id="newsTitle" class="form-control" name="newsTitle" cols="40" rows="5" required style="min-height: 100px;"></textarea>
                 </div><br>
 
 
                 <div class="form-group">
-                  <label for="content">Content</label>
+                  <label for="content">Content(English)</label>
                   <textarea id="content" class="form-control" name="content" cols="40" rows="5" required style="min-height: 100px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="newsTitle">Title(Chinese)</label>
+                  <textarea id="newsTitle" class="form-control" name="newsTitleChinese" cols="40" rows="5" required style="min-height: 100px;"></textarea>
+                </div><br>
+
+
+                <div class="form-group">
+                  <label for="content">Content(Chinese)</label>
+                  <textarea id="content" class="form-control" name="contentChinese" cols="40" rows="5" required style="min-height: 100px;"></textarea>
                 </div>
 
               </div>
@@ -319,6 +349,9 @@
               $('#articleTitle').val(res[0].title);
               $('#link').val(res[0].link);
               $('#articleId').val(res[0].id);
+
+              $('#articleTitleChinese').val(res[1].title);
+              $('#articleId_Tradition_Chinese').val(res[1].id);
               document.forms.addArticleAction.action='./function/editArticle.php';
               //$('#newsId').val(res[0].id);
             },
@@ -361,11 +394,16 @@
               <div class="modal-body">
 
               <input type="hidden" id="articleId" name="articleId" value="">
-
+              <input type="hidden" id="articleId_Tradition_Chinese" name="articleId_Tradition_Chinese" value="">
 
                 <div class="form-group">
-                  <label for="articleTitle">Title</label>
+                  <label for="articleTitle">Title(English)</label>
                   <textarea id="articleTitle" class="form-control" name="articleTitle" cols="40" rows="5" style="min-height: 100px;"></textarea>
+                </div><br>
+
+                <div class="form-group">
+                  <label for="articleTitle">Title(Chinese)</label>
+                  <textarea id="articleTitleChinese" class="form-control" name="articleTitleChinese" cols="40" rows="5" style="min-height: 100px;"></textarea>
                 </div><br>
 
                 <div class="form-group">

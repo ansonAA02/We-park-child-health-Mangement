@@ -6,6 +6,10 @@ include 'conn.php';
 $newsTitle = $_POST['newsTitle'];
 $content = $_POST['content'];
 
+$newsTitleChinese = $_POST['newsTitleChinese'];
+$contentChinese = $_POST['contentChinese'];
+$englishNewsid=0;
+
 if(is_uploaded_file($_FILES["fileToAdd"]['tmp_name'])){
 //check directory file exists or not if not create it
 if (!file_exists('../uploads/newsImg/')) {
@@ -65,6 +69,12 @@ if ($uploadOk == 0) {
     mysqli_query($conn, $sql);*/
     $sql = "INSERT INTO news (title,content,imgPath) VALUES ('$newsTitle','$content','uploads/newsImg/$newfilename')";
     mysqli_query($conn, $sql);
+    $englishNewsid = mysqli_insert_id($conn);
+
+    $sql = "INSERT INTO news_traditional_chinese (title,content,imgPath,news_english_id) VALUES ('$newsTitleChinese','$contentChinese','uploads/newsImg/$newfilename','$englishNewsid')";
+    mysqli_query($conn, $sql);
+  
+
     echo "<script>alert('Create Successfully');window.location.href='../news.php';</script>";
     mysqli_close($conn);
   } else {
@@ -76,7 +86,11 @@ if ($uploadOk == 0) {
   if($_SERVER["REQUEST_METHOD"] == "POST"){
 
     $sql = "INSERT INTO news (title,content,imgPath) VALUES ('$newsTitle','$content','uploads/newsImg/default.jpg')";
-     mysqli_query($conn, $sql);
+    mysqli_query($conn, $sql);
+    $englishNewsid = mysqli_insert_id($conn);
+
+    $sql = "INSERT INTO news_traditional_chinese (title,content,imgPath,news_english_id) VALUES ('$newsTitleChinese','$contentChinese','uploads/newsImg/default.jpg','$englishNewsid')";
+    mysqli_query($conn, $sql);
 
     //echo "<script>alert('Create Successfully');window.location.href='../news.php';</script>";
     mysqli_close($conn);

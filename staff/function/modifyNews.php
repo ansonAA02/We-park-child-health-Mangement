@@ -6,6 +6,12 @@ include 'conn.php';
 $newsTitle = $_POST['newsTitle'];
 $content = $_POST['content'];
 $id = $_POST['newsId'];
+
+//traditional chinese
+$newsTitle_Traditional_chinese=$_POST['newsTitleChinese'];
+$content_Traditional_chinese = $_POST['contentChinese'];
+$id_Traditional_chinese = $_POST['newsIdTraditionalChinese'];
+
 if(is_uploaded_file($_FILES["fileToUpload"]['tmp_name'])){
 
 //check directory file exists or not if not create it
@@ -68,6 +74,11 @@ if ($uploadOk == 0) {
     $sql = "UPDATE `news` SET `title`='$newsTitle', `content`='$content', `imgPath`='uploads/newsImg/$newfilename' WHERE id='$id'";
     //$sql = "UPDATE news (title,content,imgPath) VALUES ('$newsTitle','$content','uploads/newsImg/$newfilename')";
     mysqli_query($conn, $sql);
+
+    //Chinese
+    $sql = "UPDATE `news_traditional_chinese` SET `title`='$newsTitle_Traditional_chinese', `content`='$content_Traditional_chinese', `imgPath`='uploads/newsImg/$newfilename' WHERE id='$id_Traditional_chinese'";
+    mysqli_query($conn, $sql);
+
     echo "<script>alert('Create Successfully');window.location.href='../news.php';</script>";
     mysqli_close($conn);
   } else {
@@ -80,6 +91,9 @@ if ($uploadOk == 0) {
   if($_SERVER["REQUEST_METHOD"] == "POST"){
 
     $sql = "UPDATE `news` SET `title`='$newsTitle', `content`='$content' WHERE id='$id'";
+    mysqli_query($conn, $sql);
+
+    $sql = "UPDATE `news_traditional_chinese` SET `title`='$newsTitle_Traditional_chinese', `content`='$content_Traditional_chinese' WHERE id='$id_Traditional_chinese'";
     mysqli_query($conn, $sql);
 
     echo "<script>alert('Create Successfully');window.location.href='../news.php';</script>";
