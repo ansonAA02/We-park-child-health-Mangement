@@ -13,10 +13,11 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
 
     <style>
-        #password-strength-status {
+        #password-strength-status, .invalid-feedback {
             padding: 5px 10px;
             border-radius: 4px;
             margin-top: 5px;
+            color:#808080;
         }
 
         .medium-password {
@@ -83,9 +84,9 @@
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             $("#organization_info").hide();
-            $("#organization").click(function() {
+            $("#organization").click(function () {
                 $("#organization_info").show();
                 $("#firstName_info").hide();
                 $("#lastName_info").hide();
@@ -95,7 +96,7 @@
                 $("#first_name").removeAttr('required', 'required');
                 $("#last_name").removeAttr('required', 'required');
             });
-            $("#public_user").click(function() {
+            $("#public_user").click(function () {
                 $("#organization_info").hide();
                 $("#firstName_info").show();
                 $("#lastName_info").show();
@@ -138,10 +139,12 @@
                                         <label for="first_name" class="form-label">Choose Your Role </label>
                                         <div class="input-group has-validation">
                                             <label>
-                                                <input type="radio" name="role" id="public_user" value="public_user" checked="checked"> Public User &nbsp &nbsp
+                                                <input type="radio" name="role" id="public_user" value="public_user"
+                                                    checked="checked"> Public User &nbsp &nbsp
                                             </label>
                                             <label>
-                                                <input type="radio" name="role" id="organization" value="organization"> Organization
+                                                <input type="radio" name="role" id="organization" value="organization">
+                                                Organization
                                             </label>
                                         </div>
                                     </div>
@@ -149,20 +152,24 @@
                                     <div class="col-12">
                                         <label for="email" class="form-label">Email address</label>
                                         <div class="input-group has-validation">
-                                            <input type="email" class="form-control" id="email" name="email" required="">
-                                            <div class="invalid-feedback">Please enter your email.</div>
+                                            <input type="email" class="form-control" id="email" name="email"
+                                                required="">
+                                            <div class="invalid-feedback" id="email_feedback">Please enter your email.
+                                            </div>
                                         </div>
                                     </div>
 
                                     <div class="col-12" id="firstName_info">
                                         <label for="first_name" class="form-label">First Name</label>
-                                        <input type="text" class="form-control" id="first_name" name="first_name" required="">
+                                        <input type="text" class="form-control" id="first_name" name="first_name"
+                                            required="">
                                         <div class="invalid-feedback">Please enter your password!</div>
                                     </div>
 
                                     <div class="col-12" id="lastName_info">
                                         <label for="last_name" class="form-label">Last Name</label>
-                                        <input type="text" class="form-control" id="last_name" name="last_name" required="">
+                                        <input type="text" class="form-control" id="last_name" name="last_name"
+                                            required="">
                                         <div class="invalid-feedback">Please enter your password!</div>
                                     </div>
 
@@ -170,7 +177,8 @@
                                         <label for="gender" class="form-label">Gender</label>
                                         <div>
                                             <label>
-                                                <input type="radio" name="gender" id="male" value="male" checked="checked"> Male &nbsp &nbsp
+                                                <input type="radio" name="gender" id="male" value="male"
+                                                    checked="checked"> Male &nbsp &nbsp
                                             </label>
                                             <label>
                                                 <input type="radio" name="gender" id="female" value="female"> Female
@@ -180,25 +188,30 @@
 
                                     <div class="col-12" id="organization_info">
                                         <label for="orga" class="form-label">Organization Name</label>
-                                        <input type="text" class="form-control" id="organization_name" name="organization_name">
+                                        <input type="text" class="form-control" id="organization_name"
+                                            name="organization_name">
                                     </div>
 
                                     <div class="col-12">
                                         <label for="phone" class="form-label">Phone Number</label>
-                                        <input type="tel" class="form-control" id="phone" name="phone" placeholder="12345678" pattern="[0-9]{8}" required>
+                                        <input type="tel" class="form-control" id="phone" name="phone"
+                                            placeholder="12345678" pattern="[0-9]{8}" required>
                                     </div>
 
                                     <div class="col-12">
                                         <label for="password" class="form-label">Password</label>
-                                        <input type="password" name="pw" id="pw" class="form-control full-width" placeholder="password" onkeyup="checkPasswordStrength();" required />
+                                        <input type="password" name="pw" id="pw" class="form-control full-width"
+                                            placeholder="password" onkeyup="checkPasswordStrength();" required />
                                         <div class="text-right mt-2">
-                                            <input type="checkbox" onclick="myFunction()" class="text-center"> Show Password
+                                            <input type="checkbox" onclick="myFunction()" class="text-center"> Show
+                                            Password
                                         </div>
                                         <div id="password-strength-status"></div>
                                     </div>
 
                                     <div class="col-12">
-                                        <button class="btn btn-primary w-100" type="submit" disabled style="background-color:#6f7373">Create</button>
+                                        <button class="btn btn-primary w-100" type="submit" disabled
+                                            style="background-color:#6f7373">Create</button>
                                     </div>
 
                                 </form>
@@ -209,7 +222,29 @@
             </div>
         </section>
     </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.getElementById("email").addEventListener("change", function () {
+                fetch("./function/check_email.php?email=" + this.value)
+                    .then(res => res.json())
+                    .then((data) => {
+                        var email_feedback = document.getElementById("email_feedback")
+                        email_feedback.textContent = data.message;
+                        email_feedback.style.display = "block"
+                        if (data.isUsed === true) {
+                            email_feedback.style.backgroundColor="#FBE1E1"
+                        } else {
+                            email_feedback.style.backgroundColor="#D5F9D5"
+                            email_feedback.classList.remove("valid")
+                            email_feedback.classList.add("invalid")
+                        }
+                    })
+            })
+        })
 
+
+
+    </script>
 </body>
 
 </html>

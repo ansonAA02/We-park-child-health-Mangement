@@ -28,7 +28,6 @@ if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
 if (isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
     $pageLanguage = $barLanguageChinese;
 }
-print_r("<script>console.log('" . $_SESSION['Language']. "')</script>");
 
 echo '
     <!--Sidebar-->

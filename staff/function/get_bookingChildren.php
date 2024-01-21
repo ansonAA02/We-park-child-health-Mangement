@@ -1,0 +1,20 @@
+<?php
+
+if ($_SERVER["REQUEST_METHOD"] === "GET") {
+    require_once("./conn.php");
+    $bookingId = $_GET["bookingId"];
+    $sql = "SELECT `id`,`firstName`,`lastName`,`age`,`gender`,`specialNeed` FROM children 
+    INNER JOIN `booking_children` ON `booking_children`.childrenId = `children`.id
+    WHERE `booking_children`.bookingId= ? AND
+    `children`.`isDeleted`='F';";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("s", $bookingId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $childrenData = [];
+    while ($row = $result->fetch_assoc()) {
+        $childrenData[] = $row;
+    }
+    echo json_encode($childrenData);
+}
+?>

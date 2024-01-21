@@ -513,6 +513,7 @@
                       added_img_sequence.push(newSequence);
                       currentPos = gamezones.length - 1;
                       setup();
+                      this.reset();
                       $(".modal").modal("hide")
                     }
                   });
