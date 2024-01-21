@@ -5,6 +5,15 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>WePark</title>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <script>
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+    }, 'google_translate_element');
+  }
+</script>
 
   <?php
   include 'non-function/library_css.php';
@@ -55,6 +64,7 @@
   <main id="main" class="main">
     <div class="pagetitle" style="max-width: 1500px;margin: 0 auto;">
       <h1 >News &amp; Article</h1>
+      <div id="google_translate_element"></div>
     </div>
 
     <!-- News -->

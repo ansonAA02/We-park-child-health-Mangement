@@ -21,7 +21,7 @@ $barLanguageChinese = array(
 if (!isset($_SESSION['Language'])) {
     $_SESSION['Language'] = "English";
 }
-
+$pageLanguage = $barLanguageEnglish;
 if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
     $pageLanguage = $barLanguageEnglish;
 } 

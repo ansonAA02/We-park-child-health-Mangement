@@ -33,17 +33,65 @@
   include "function/check_login.php";
   include 'non-function/header.php';
   include 'non-function/sidebar.php';
+
+  $pageEnglish = array(
+    "OverView"=>"Overview",
+    "Booking Record"=>"Booking Record",
+    "Date"=>"Date",
+    "Time Slot"=>"Time Slot",
+    "Number of children"=>"Number of children",
+
+    "Ckeck Record"=>"Check Record",
+    "Status"=>"Status",
+    "Receipt"=>"Receipt",
+    //upload receipt
+    "Upload Receipt"=>"Upload Receipt",
+    "Bank Transfer"=>"Bank Transfer",
+    "(1) Users can transfer the payment via HSBC"=>"(1) Users can transfer the payment via HSBC",
+    "Account Number : 747152221838"=>"Account Number : 747152221838",
+    "Account Name : IVE (Sha Tin)"=>"Account Name : IVE (Sha Tin)",
+    "(2) Payment must be transferred within two days, otherwise thee booking might be canceled"=>"(2) Payment must be transferred within two days, otherwise thee booking might be canceled",
+    "(3) Once you have completed your bank transfer, please upload the deposit receipt below"=>"(3) Once you have completed your bank transfer, please upload the deposit receipt below",
+
+  );
+  $pageChinese = array(
+    "OverView" => "總覽",
+    "Booking Record" => "預訂記錄",
+    "Date" => "日期",
+    "Time Slot" => "時間段",
+    "Number of children"=>"兒童數量",
+    "Status"=>"狀態",
+    "Ckeck Record" => "檢查記錄",
+
+    // 上傳收據
+    "Upload Receipt" => "上傳收據",
+    "Bank Transfer" => "銀行轉帳",
+    "(1) Users can transfer the payment via HSBC" => "(1) 用戶可以通過匯豐銀行轉帳支付",
+    "Account Number : 747152221838" => "帳戶號碼：747152221838",
+    "Account Name : IVE (Sha Tin)" => "帳戶名稱：IVE（沙田）",
+    "(2) Payment must be transferred within two days, otherwise the booking might be canceled" => "(2) 必須在兩天內轉帳，否則預訂可能會被取消",
+    "(3) Once you have completed your bank transfer, please upload the deposit receipt below" => "(3) 完成銀行轉帳後，請在下方上傳存款收據",
+
+  );
+
+  $pageLanguage = $pageEnglish;
+  if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
+           $pageLanguage = $pageEnglish;
+  }else  if(isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
+          $pageLanguage = $pageChinese;
+  }
+
   ?>
 
   <!-- calendar -->
   <main id="main" class="main">
     <div class="pagetitle">
-      <h1>OverView</h1>
+      <h1><?php echo $pageLanguage["OverView"];?></h1>
     </div>
 
     <div class="card">
       <div class="card-body" style="background-color: white;">
-        <h5 class="card-title">Booking Record</h5>
+        <h5 class="card-title"><?php echo $pageLanguage["Booking Record"];?></h5>
 
         <section class="section dashboard">
 
@@ -104,12 +152,12 @@
           <thead>
               <tr>
                   <th scope='col'>#</th>
-                  <th scope='col'>Date</th>
-                  <th scope='col'>Time Slot</th>
-                  <th scope='col'>Children</th>
-                  <th scope='col'>Status</th>
-                  <th scope='col' colspan='2'><center>Payment</center></th>
-                  <th scope='col'></th>
+                  <th scope='col'>$pageEnglisg[Date]</th>
+                  <th scope='col'>$pageEnglisg[Time Slot]</th>
+                  <th scope='col'>$pageEnglisg[Number of children]</th>
+                  <th scope='col'>$pageEnglisg[Status]</th>
+                  <th scope='col'>$pageEnglisg[Receipt]</th>
+                  <th scope='col'>$pageEnglisg[Status]</th>
               </tr>
           </thead>
           <tbody id='myTable'>

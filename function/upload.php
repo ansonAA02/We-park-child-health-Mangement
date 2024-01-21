@@ -65,9 +65,21 @@ if ($uploadOk == 0) {
     $dataID=date("ymdHi");
     $sql = "UPDATE `booking` SET `IsPaid`='T',bookingStatus='Waiting Approve', receiptPath='uploads/$email/$newfilename' WHERE bookingId='$bookingId'";
     mysqli_query($conn, $sql);
-    echo '<script language="javascript">alert("Upload successfully");window.location.replace("../bookingRecord.php")</script>';
+
+    if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
+      echo '<script language="javascript">alert("Upload successfully");window.location.replace("../bookingRecord.php")</script>';
+    }else  if(isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
+      echo '<script language="javascript">alert("上傳成功");window.location.replace("../bookingRecord.php")</script>';
+    }
+    //echo '<script language="javascript">alert("Upload successfully");window.location.replace("../bookingRecord.php")</script>';
   } else {
-    echo '<script language="javascript">alert("failed to upload");window.location.replace("../bookingRecord.php")</script>';
+
+    if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
+      echo '<script language="javascript">alert("failed to upload");window.location.replace("../bookingRecord.php")</script>';
+    }else{
+      echo '<script language="javascript">alert("上傳失敗");window.location.replace("../bookingRecord.php")</script>';
+    }
+    //echo '<script language="javascript">alert("failed to upload");window.location.replace("../bookingRecord.php")</script>';
   }
 }
 

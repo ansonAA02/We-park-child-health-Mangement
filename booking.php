@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
   <script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
   <link href="assets/css/dashboard.css" rel="stylesheet">
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/locale/zh-tw.js'></script>
 
 
   <?php
@@ -59,18 +60,69 @@
   include 'non-function/header.php';
   include 'non-function/sidebar.php';
   //include 'non-function/navbar.php';
+
+  $pageEnglish=array(
+    "Available"=>"Available",
+    "Disabled or Full"=>"Disabled or Full",
+
+
+    //booking form
+    "Booking"=>"Booking",
+    "Event Name"=>"Event Name:",
+    "Reservable number of people"=>"Reservable number of people:",
+    "Start Time"=>"Start Time",
+    "End Time"=>"End Time",
+    "Price"=>"Price",
+    "Select Child"=>"Select Child",
+    "Special Need"=>"Special Need",
+    "Submit"=>"Submit",
+    "Close"=>"Close",
+
+    //Organization
+    "Upload Execl File"=>"Upload Execl File",
+    "Select Excel File"=>"Select Excel File",
+    "Download sample Excel File"=>"Download sample Excel File"
+  );
+
+  $pageChinese=array(
+    "Available"=>"可用",
+    "Disabled or Full"=>"不適用或已滿",
+    "Booking"=>"預約",
+    "Event Name"=>"活動名稱：",
+    "Reservable number of people"=>"可預訂人數：",
+    "Start Time"=>"開始時間",
+    "End Time"=>"結束時間",
+    "Price"=>"價格",
+    "Select Child"=>"選擇孩子",
+    "Special Need"=>"特殊需求",
+    "Submit"=>"提交",
+    "Close"=>"關閉",
+
+     //Organization
+     "Upload Execl File"=>"上傳Excel檔案",
+     "Select Excel File"=>"選擇Excel檔案",
+     "Download sample Excel File"=>"下載範例Excel檔案"
+  );
+
+  $pageLanguage = $pageEnglish;
+  if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
+           $pageLanguage = $pageEnglish;
+  }else  if(isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
+          $pageLanguage = $pageChinese;
+  }
   ?>
 
   <!-- calendar -->
   <main id="main" class="main">
+    <input type="hidden" id="pageLanguage"  data-lan="<?php echo  isset($_SESSION['Language']) ? $_SESSION['Language'] : 'English'; ?>"/>
     <div class="card" style="max-width: 1500px;margin: 0 auto;">
         <div class="card-body"></br>
           <div id='calendar'></div>
           </br>
           <div class="text-right">
             <div>
-              <span class="badge badge-pill badge-primary"> </span> Available</br>
-              <span class="badge badge-pill badge-danger"> </span> Disabled or Full
+              <span class="badge badge-pill badge-primary"> </span><?php echo $pageLanguage["Available"];?></br>
+              <span class="badge badge-pill badge-danger"> </span><?php echo $pageLanguage["Disabled or Full"];?>
             </div>
           </div>
         </div>
@@ -83,7 +135,7 @@
       <!-- Modal content-->
       <div class="modal-content">
         <div class="modal-header">
-          <h4 class="modal-title" id="title">Booking</h4>
+          <h4 class="modal-title" id="title"><?php echo $pageLanguage["Booking"];?></h4>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body"><!-- <p id="content"></p> -->
@@ -92,15 +144,15 @@
             <p id="content"></p>
             <p id="edit_data1"></p>
             <div class="form-group">
-              <label for="startTime">Start Time</label>
+              <label for="startTime"><?php echo $pageLanguage["Start Time"];?></label>
               <input type="text" class="form-control" id="start_time" name="start_time" placeholder="Start Time" disabled>
             </div>
             <div class="form-group">
-              <label for="endTime">End Time</label>
+              <label for="endTime"><?php echo $pageLanguage["End Time"];?></label>
               <input type="text" class="form-control" id="end_time" name="end_time" placeholder="End Time" disabled>
             </div>
             <div class="form-group">
-              <label for="price">Price</label>
+              <label for="price"><?php echo $pageLanguage["Price"];?></label>
               <input type="text" class="form-control" id="price" name="price" placeholder="Price" disabled>
             </div>
 
@@ -110,8 +162,9 @@
             </div> -->
             <div class="form-group">
 
-              <label for="phone">Select Child <span class="text-muted"></span></label>
-              <select id="choices-multiple-remove-button" placeholder="Select Child" class="form-control" multiple name="children[]" required>
+              <label for="phone"><?php echo $pageLanguage["Select Child"];?> <span class="text-muted"></span></label>
+              
+              <select id="choices-multiple-remove-button" placeholder="<?php echo $pageLanguage["Select Child"];?>" class="form-control" multiple name="children[]" required>
                 <?php
                 include "conn.php";
                 session_start();
@@ -126,16 +179,29 @@
                 }
                 ?>
               </select>
-
+              <script>
+             
+              </script>
               <script type='text/javascript' src='https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js'></script>
               <script type='text/javascript'>
+                 if(document.getElementById('pageLanguage').getAttribute('data-lan')=="Chinese"){
+                    var noChoiceChoose="沒有可用選項";
+                    var itemSelectChocie="按下進行選擇";
+                  }else{
+                    var noChoiceChoose = "There is no other choice."
+                    var itemSelectChocie="Press to select";
+                  }
                 $(document).ready(function() {
+
+
 
                   var multipleCancelButton = new Choices('#choices-multiple-remove-button', {
                     removeItemButton: true,
                     maxItemCount: 5,
                     searchResultLimit: 5,
-                    renderChoiceLimit: 5
+                    renderChoiceLimit: 5,
+                    noChoicesText:noChoiceChoose,
+                    itemSelectText:itemSelectChocie
                   });
 
 
@@ -150,12 +216,12 @@
             </div>
 
             <div class="form-group">
-              <label for="specialNeed">Special Need</label>
+              <label for="specialNeed"><?php echo $pageLanguage["Special Need"];?></label>
               <textarea class="form-control" id="specialNeed" name="specialNeed" rows="4"></textarea>
             </div>
             <div class="modal-footer">
-              <button type="submit" class="btn btn-primary">Submit</button>
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-primary"><?php echo $pageLanguage["Submit"];?></button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?php echo $pageLanguage["Close"];?></button>
             </div>
           </form>
         </div>
@@ -170,7 +236,7 @@
       <!-- Modal content-->
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="title">Upload Execl File</h5>
+          <h5 class="modal-title" id="title"><?php echo $pageLanguage["Upload Execl File"];?></h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
@@ -183,13 +249,13 @@
           <form action="function/createBooking.php" method="POST">
             <input type="hidden" id="organization_eventId" name="eventId" class="form-control" />
             <div class="card">
-              <div class="card-header"><b>Select Excel File</b></div>
+              <div class="card-header"><b><?php echo $pageLanguage["Select Excel File"];?></b></div>
               <div class="card-body">
                 <br>
-                <a href="execl/wepark_booking.xlsx">Download sample Excel File</a></br></br>
+                <a href="execl/wepark_booking.xlsx"><?php echo $pageLanguage["Download sample Excel File"];?></a></br></br>
                 <div class="row">
                   <div class="col">
-                       <input class="form-controlform-control" type="file" id="excel_file" accept=".xlsx">
+                       <input class="form-controlform-control" type="file" id="excel_file" accept=".xlsx" >
                   </div>
                 </div>
              
@@ -199,7 +265,7 @@
             <div class="card">
             <ul class="list-group" >
                 <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Reservable number of people
+                <?php echo $pageLanguage["Reservable number of people"];?>
                   <span class="badge bg-primary rounded-pill" id="edit_data"></span>
                 </li>
               </ul>
@@ -207,8 +273,8 @@
 
             <div id="excel_data" class="mt-5"></div>
             <div class="modal-footer">
-              <button type="submit" class="btn btn-primary">Submit</button>
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-primary"><?php echo $pageLanguage["Submit"];?></button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?php echo $pageLanguage["Close"];?></button>
             </div>
           </form>
         </div>
@@ -219,8 +285,26 @@
 
   <!-- Calendar -->
   <script>
+      if(document.getElementById('pageLanguage').getAttribute('data-lan')=="Chinese"){
+         var lan = "zh-tw";
+         var myToday = "今天";
+         var eventName="活動名: ";
+         var ReservableNumberOfPeople="可預約人數: ";
+         var noChoiceChoose="沒有可用選項";
+      }else{
+        var lan = "en";
+        var myToday = "Today";
+        var eventName="Event Name: ";
+        var ReservableNumberOfPeople="Reservable number of people: ";
+        var noChoiceChoose = "There is no other choice."
+      }
+    
     document.addEventListener('DOMContentLoaded', function() {
+    
       var calendarEl = document.getElementById('calendar');
+      
+
+
       var calendar = new FullCalendar.Calendar(calendarEl, {
 
 
@@ -235,6 +319,11 @@
         selectMirror: false,
         displayEventTime: false,
 
+        
+        locale: lan, 
+        buttonText: {
+        today: myToday
+        },
         select: function(arg) {
           /*var title = prompt('Event Title:');
           if (title) {
@@ -277,7 +366,7 @@
                       var startTime = moment(arg.event.start).format("YYYY-MM-DD, hh:mm"); //YYYY-MM-DD,hh:mmTZD
                                 
                     }*/
-          $('#content').html("Event Name: " + arg.event.title);
+          $('#content').html(eventName+ arg.event.title);
           $('#start_time').val(startTime);
           $('#price').val("HKD $ " + arg.event.extendedProps.price);
           console.log("id: "+$('#eventId').val());
@@ -292,7 +381,7 @@
                   //$("#edit_data").html(res[0].sum>0?res[0].sum:0+" / "+  arg.event.extendedProps.maxParticipiants);                  
                   $("#edit_data").html($data + " / " + $data2);
                   //$("#edit_data1").html("Reservable number of people: " + res[0].sum>=0?res[0].sum:0+" / "+  arg.event.extendedProps.maxParticipiants);
-                  $('#edit_data1').html("Reservable number of people:  "+ $data + " / " + $data2);
+                  $('#edit_data1').html(ReservableNumberOfPeople + $data + " / " + $data2);
                 },
                 error: function(err) {
 
@@ -350,12 +439,16 @@
 
         if (sheet_data.length > 0) {
           var table_output = '<table class="table table-striped table-bordered">';
-
+          var tableHeaderChinese=["名字","姓氏","年齡","性別","家長聯繫電話"];
           for (var row = 0; row < sheet_data.length; row++) {
 
             for (var col = 0; col < sheet_data[row].length; col++) {
               if (row == 0) {
-                table_output += '<th>' + sheet_data[row][col] + '</th>';
+                if(document.getElementById('pageLanguage').getAttribute('data-lan')=="Chinese"){
+                  table_output += '<th>'+tableHeaderChinese[col]+'</th>';
+                }else{
+                  table_output += '<th>' + sheet_data[row][col] + '</th>';
+                }
               } else {
                 table_output += '<td><input type="hidden" name="participant[]" value="' + sheet_data[row][col] + '">' + sheet_data[row][col] + '</td>';
               }

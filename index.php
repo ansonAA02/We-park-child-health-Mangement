@@ -10,7 +10,6 @@
 
   <?php
   include 'non-function/library_css.php';
-  session_start();
 
   ?>
 
@@ -79,10 +78,16 @@
   ?>
 
   <?php
+  session_start();
   require_once("./function/conn.php");
   include 'non-function/header.php';
   include 'non-function/sidebar.php';
+  require_once("./function/conn.php");
+  
+  if (!isset($_SESSION['Language'])) {
 
+    $_SESSION['Language'] = "English";
+  }
   ?>
   <main id="main" class="main">
     <!-- Carousel -->
@@ -90,7 +95,6 @@
       <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
         <div class="carousel-indicators" id="carousel-indicators">
           <?php
-
           /*$countSql = "SELECT COUNT(`sequence`) AS count FROM homepage_img;";
           $homepagePhotoCountResult = mysqli_query($conn, $countSql);
 

@@ -67,17 +67,128 @@
   include "function/check_login.php";
   include 'non-function/header.php';
   include 'non-function/sidebar.php';
+
+  $pageEnglish = array(
+    "OverView"=>"Overview",
+    "Booking Record"=>"Booking Record",
+
+    "Date"=>"Date",
+    "Time Slot"=>"Time Slot",
+    "Number of children"=>"Number of children",
+    "Status"=>"Status",
+    "View Receipt"=>"View Receipt",
+
+    "Update"=>"Update",
+    "Upload"=>"Upload",
+    
+    //upload receipt
+    "Upload Receipt"=>"Upload Receipt",
+    "Bank Transfer"=>"Bank Transfer",
+    "(1) Users can transfer the payment via HSBC"=>"(1) Users can transfer the payment via HSBC",
+    "Account Number : 747152221838"=>"Account Number : 747152221838",
+    "Account Name : IVE (Sha Tin)"=>"Account Name : IVE (Sha Tin)",
+    "(2) Payment must be transferred within two days, otherwise the booking might be canceled"=>"(2) Payment must be transferred within two days, otherwise thee booking might be canceled",
+    "(3) Once you have completed your bank transfer, please upload the deposit receipt below"=>"(3) Once you have completed your bank transfer, please upload the deposit receipt below",
+
+    //fps
+    "FPS"=>"FPS",
+    "(1) Log on to your bank's mobile app and select FPS as transfer method"=>"(1) Log on to your bank's mobile app and select \"FPS\" as transfer method",
+    "(2) Scan QR code"=>"(2) Scan QR code",
+    "(3) After you have completed the transfer, please upload the receipt below"=>"(3) After you have completed the transfer, please upload the receipt below",
+
+
+    "Select the receipt copy to upload:"=>"Select the receipt copy to upload:",
+    "Save"=>"Save",
+    "Close"=>"Close",
+
+    //delete
+    "Are You Sure you want to delete the following booking"=>"Are You Sure you want to delete the following booking!",
+    "Event Date"=>"Event Date",
+    "Start time"=>"Start time",
+    "End time"=>"End time",
+    "Delete"=>"Delete",
+    
+
+    "Search..."=>"Search...",
+    
+    //status
+    "Waiting Payment"=>"Waiting Payment",
+    "Completed"=>"Completed",
+    "Approved"=>"Approved",
+    "Waiting Approve"=>"Waiting Approve",
+
+    "Current Page"=>"Current Page:",
+    "Total Pages"=>"Total Pages:"
+  );
+  
+  $pageChinese = array(
+    "OverView" => "總覽",
+    "Booking Record" => "預約記錄",
+
+    "Date" => "日期",
+    "Time Slot" => "時間段",
+    "Number of children"=>"兒童數量",
+    "Status"=>"狀態",
+    "View Receipt"=>"查看收據",
+
+    "Update"=>"更新",
+    "Upload"=>"上傳",
+    // 上傳收據
+    "Upload Receipt" => "上傳收據",
+    "Bank Transfer" => "銀行轉帳",
+    "(1) Users can transfer the payment via HSBC" => "(1) 用戶可以通過匯豐銀行轉帳支付",
+    "Account Number : 747152221838" => "帳戶號碼：747152221838",
+    "Account Name : IVE (Sha Tin)" => "帳戶名稱：IVE（沙田）",
+    "(2) Payment must be transferred within two days, otherwise the booking might be canceled" => "(2) 必須在兩天內轉帳，否則預訂可能會被取消",
+    "(3) Once you have completed your bank transfer, please upload the deposit receipt below" => "(3) 完成銀行轉帳後，請在下方上傳存款收據",
+
+
+    //fps
+    "FPS" => "FPS",
+    "(1) Log on to your bank's mobile app and select FPS as transfer method" => "(1) 登入您的銀行手機應用程式，並選擇「FPS」作為轉帳方式",
+    "(2) Scan QR code" => "(2) 掃描二維碼",
+    "(3) After you have completed the transfer, please upload the receipt below" => "(3) 在完成轉帳後，請在下方上傳收據",
+
+    "Select the receipt copy to upload:"=>"選擇要上傳的收據副本：",
+    "Save"=>"儲存",
+    "Close"=>"關閉",
+
+    // delete
+    "Are You Sure you want to delete the following booking" => "您確定要刪除以下預約嗎？",
+    "Event Date" => "活動日期",
+    "Start time" => "開始時間",
+    "End time" => "結束時間",
+    "Delete" => "刪除",
+
+    "Search..."=>"搜索...",
+
+    // 狀態
+    "Waiting Payment" => "等待付款",
+    "Completed" => "已完成",
+    "Approved" => "已認證",
+    "Waiting Approve" => "等待認證",
+
+    "Current Page"=>"當前頁數:",
+    "Total Pages"=>"總頁數:"
+  );
+
+  $pageLanguage = $pageEnglish;
+  if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
+           $pageLanguage = $pageEnglish;
+  }else  if(isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
+          $pageLanguage = $pageChinese;
+  }
   ?>
 
   <!-- calendar -->
   <main id="main" class="main">
     <div class="pagetitle">
-      <h1 style="max-width: 1500px;margin: 0 auto;">OverView</h1>
+      <h1 style="max-width: 1500px;margin: 0 auto;"><?php echo $pageLanguage["OverView"];?></h1>
     </div>
 
     <div class="card table-responsive" style="max-width: 1500px;margin: 0 auto;">
       <div class="card-body" style="background-color: white;">
-        <h5 class="card-title">Booking Record</h5>
+        <h5 class="card-title"><?php echo $pageLanguage["Booking Record"];?></h5>
 
         <section class="section dashboard">
 
@@ -93,7 +204,7 @@
             </div>-->
 
             <div class="col">
-              <input class="form-control" id="myInput" type="text" placeholder="Search.."><br>
+              <input class="form-control" id="myInput" type="text" placeholder="<?php echo $pageLanguage["Search..."];?>"><br>
             </div>
 
             <!--<div class="col" style="max-width:150px">
@@ -138,11 +249,12 @@
           <thead>
               <tr>
                   <th scope='col'>#</th>
-                  <th scope='col'>Date</th>
-                  <th scope='col'>Time Slot</th>
-                  <th scope='col'>Children</th>
-                  <th scope='col' class='align-middle'>Status</th>
-                  <th scope='col' colspan='2'><center>Check Record</center></th>
+                  <th scope='col'>$pageLanguage[Date]</th>
+                  <th scope='col'>{$pageLanguage['Time Slot']}</th>
+                  <th scope='col'>{$pageLanguage['Number of children']}</th>
+                  <th scope='col' class='align-middle'>$pageLanguage[Status]</th>
+                  <th scope='col' ><center>{$pageLanguage['View Receipt']}</center></th>
+                  <th scope='col' ><center>{$pageLanguage['Upload Receipt']}</center></th>
                   <th scope='col'></th>
               </tr>
           </thead>
@@ -168,13 +280,13 @@
               if ($rc['bookingStatus'] == "Rejected") {
                 $status = "<a class='badge rounded-pill bg-danger text-white w-75'>Rejected</a>";
               } else if ($rc['bookingStatus'] == "Waiting Payment") {
-                $status = "<a class='badge rounded-pill bg-warning text-dark w-75'>Waiting Payment</a>";
+                $status = "<a class='badge rounded-pill bg-warning text-dark w-75'>{$pageLanguage['Waiting Payment']}</a>";
               } else if ($rc['bookingStatus'] == "Completed") {
-                $status = "<a class='badge rounded-pill bg-info text-dark w-75'>Completed</a>";
+                $status = "<a class='badge rounded-pill bg-info text-dark w-75'>{$pageLanguage['Completed']}</a>";
               } else if ($rc['bookingStatus'] == "Approved") {
-                $status =  "<a class='badge rounded-pill bg-success text-white w-75'>Approved</a>";
+                $status =  "<a class='badge rounded-pill bg-success text-white w-75'>{$pageLanguage['Approved']}</a>";
               } else if ($rc['bookingStatus'] == "Waiting Approve") {
-                $status = "<a class='badge rounded-pill bg-secondary text-white w-75'>Waiting Approve</a>";
+                $status = "<a class='badge rounded-pill bg-secondary text-white w-75'>{$pageLanguage['Waiting Approve']}</a>";
               }
 
 
@@ -185,7 +297,7 @@
                 $disabled = "disabled";
               }
 
-              $uploadOrUpdate = ($path == "") ? '<i class="bi bi-upload"> Upload</i>' : '<i class="bi bi-paypal"> Update</i>';
+              $uploadOrUpdate = ($path == "") ? "<i class=bi bi-upload> $pageLanguage[Upload]</i>" : "<i class=bi bi-paypal> $pageLanguage[Update]</i>";
               $startDate = date_format(date_create($rc['start']), "Y/m/d");
               $startTime = date_format(date_create($rc['start']), "H:i");
               $endTime = date_format(date_create($rc['end']), "H:i");
@@ -208,13 +320,13 @@
               if ($rc['bookingStatus'] == "Reject") {
                 $status = "<p class='badge rounded-pill bg-danger'>Rejected</p>";
               } else if ($rc['bookingStatus'] == "Waiting Payment") {
-                $status = "<p class='badge rounded-pill bg-warning text-dark'>Waiting Payment</p>";
+                $status = "<p class='badge rounded-pill bg-warning text-dark'>{$pageLanguage['Waiting Payment']}</p>";
               } else if ($rc['bookingStatus'] == "Completed") {
-                $status = "<p class='badge rounded-pill bg-info text-dark'>Completed</p>";
+                $status = "<p class='badge rounded-pill bg-info text-dark'>{$pageLanguage['Completed']}</p>";
               } else if ($rc['bookingStatus'] == "Approve") {
-                $status = "<p class='badge rounded-pill bg-success'>Approved</p>";
+                $status = "<p class='badge rounded-pill bg-success'>{$pageLanguage['Approved']}</p>";
               } else if ($rc['bookingStatus'] == "Waiting Approve") {
-                $status = "<p class='badge rounded-pill bg-secondary'>Waiting Approved</p>";
+                $status = "<p class='badge rounded-pill bg-secondary'>{$pageLanguage['Waiting Approve']}</p>";
               }
               $rowNum += 1;
               $path = $rc['receiptPath'];
@@ -225,7 +337,7 @@
               $startDate = date_format(date_create($rc['start']), "Y/m/d");
               $startTime = date_format(date_create($rc['start']), "H:i"); //H:i is php the format of hours and minute
               $endTime = date_format(date_create($rc['end']), "H:i"); //H:i is php the format of hours and minute
-              $uploadOrUpdate = ($path == "") ? '<i class="bi bi-upload"> Upload</i>' : '<i class="bi bi-paypal"> Update</i>';
+              $uploadOrUpdate = ($path == "") ?  "<i class=bi bi-upload> $pageLanguage[Upload]</i>" : "<i class=bi bi-paypal> $pageLanguage[Update]</i>";
               $tableStr = $tableStr . "
               <tr>
               <th scope='row'>$rowNum</th>
@@ -245,7 +357,8 @@
           </tbody></table></div>";
           echo $tableStr;
           echo '<center><tr><td colspan="5"><a href="bookingRecord.php?page=1" class="btn btn-primary"><i class="bi bi-chevron-bar-left"></i></a>  <a href="bookingRecord.php?page=' . ($page - 1) . '" class="btn btn-primary"><i class="bi bi-chevron-left"></i></a>   <a href="bookingRecord.php?page=' . ($page + 1) . '" class="btn btn-primary"><i class="bi bi-chevron-right"></i></a>  <a href="bookingRecord.php?page=' . $total . '" class="btn btn-primary"><i class="bi bi-chevron-bar-right"></i></a></td></tr></center>';
-          echo "<center>Current Page: $page   Total Pages: $total<center>";
+          echo "<center>{$pageLanguage['Current Page']} $page {$pageLanguage['Total Pages']} $total</center>";
+
           ?>
 
         </section>
@@ -348,7 +461,7 @@
     <div class="modal-dialog modal-dialog-centered" id="form">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">Upload Receipt</h5>
+          <h5 class="modal-title"><?php echo $pageLanguage["Upload Receipt"];?></h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
@@ -358,26 +471,22 @@
                 <div class="col-6">
                   <div class="card">
                     <div class="card-body" style="background-color: white;">
-                      <h5 class="card-title">Bank Transfer</h5>
-                      <p class="card-text mb-auto">(1) Users can transfer the payment via HSBC </p><br>
-                      <p class="card-text mb-auto">Account Number : 747152221838 </p>
-                      <p class="card-text mb-auto">Account Name : IVE (Sha Tin) </p><br>
-                      <p class="card-text mb-auto">(2) Payment must be transferred within two days, otherwise thee
-                        booking might be canceled</p><br>
-                      <p class="card-text mb-auto">(3) Once you have completed your bank transfer, please upload the
-                        deposit receipt below </p>
+                      <h5 class="card-title"><?php echo $pageLanguage["Bank Transfer"];?></h5>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["(1) Users can transfer the payment via HSBC"];?> </p><br>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["Account Number : 747152221838"];?> </p>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["Account Name : IVE (Sha Tin)"];?> </p><br>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["(2) Payment must be transferred within two days, otherwise the booking might be canceled"];?></p><br>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["(3) Once you have completed your bank transfer, please upload the deposit receipt below"];?> </p>
                     </div>
                   </div>
                 </div>
                 <div class="col-6">
                   <div class="card">
                     <div class="card-body" style="background-color: white;">
-                      <h5 class="card-title">FPS</h5>
-                      <p class="card-text mb-auto">(1) Log on to your bank's mobile app and select "FPS" as transfer
-                        method </p><br>
-                      <p class="card-text mb-auto">(2) Scan QR code </p><br>
-                      <p class="card-text mb-auto">(3) After you have completed the transfer, please upload the receipt
-                        below </p><br>
+                      <h5 class="card-title"><?php echo $pageLanguage["FPS"];?></h5>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["(1) Log on to your bank's mobile app and select FPS as transfer method"];?> </p><br>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["(2) Scan QR code"];?></p><br>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["(3) After you have completed the transfer, please upload the receipt below"];?></p><br>
                       <div class="text-center">
                         <img src="assets/img/fps.png" width="50%" height=auto alt="">
                       </div>
@@ -396,19 +505,17 @@
                     <h2 class="accordion-header" id="headingOne">
                       <button class="accordion-button" type="button" data-bs-toggle="collapse"
                         data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                        Bank Transfer
+                        <?php echo $pageLanguage["Bank Transfer"];?>
                       </button>
                     </h2>
                     <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
                       data-bs-parent="#accordionExample">
                       <div class="accordion-body">
-                        <p class="card-text mb-auto">(1) Users can transfer the payment via HSBC </p><br>
-                        <p class="card-text mb-auto">Account Number : 747152221838 </p>
-                        <p class="card-text mb-auto">Account Name : IVE (Sha Tin) </p><br>
-                        <p class="card-text mb-auto">(2) Payment must be transferred within two days, otherwise thee
-                          booking might be canceled</p><br>
-                        <p class="card-text mb-auto">(3) Once you have completed your bank transfer, please upload the
-                          deposit receipt below </p>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["(1) Users can transfer the payment via HSBC"];?> </p><br>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["Account Number : 747152221838"];?> </p>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["Account Name : IVE (Sha Tin)"];?> </p><br>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["(2) Payment must be transferred within two days, otherwise the booking might be canceled"];?></p><br>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["(3) Once you have completed your bank transfer, please upload the deposit receipt below"];?> </p>
                       </div>
                     </div>
                   </div>
@@ -416,17 +523,15 @@
                     <h2 class="accordion-header" id="headingTwo">
                       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                         data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                        FPS
+                        <?php echo $pageLanguage["FPS"];?>
                       </button>
                     </h2>
                     <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
                       data-bs-parent="#accordionExample">
                       <div class="accordion-body">
-                        <p class="card-text mb-auto">(1) Log on to your bank's mobile app and select "FPS" as transfer
-                          method </p><br>
-                        <p class="card-text mb-auto">(2) Scan QR code </p><br>
-                        <p class="card-text mb-auto">(3) After you have completed the transfer, please upload the
-                          receipt below </p><br>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["(1) Log on to your bank's mobile app and select FPS as transfer method"];?> </p><br>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["(2) Scan QR code"];?></p><br>
+                      <p class="card-text mb-auto"><?php echo $pageLanguage["(3) After you have completed the transfer, please upload the receipt below"];?></p><br>
                         <div class="text-center">
                           <img src="assets/img/fps.png" width="100%" height=auto alt="">
                         </div>
@@ -438,14 +543,14 @@
               </div>
               <!-- End Phone Size -->
             </div>
-            <p>Select the receipt copy to upload:</p>
+            <p><?php echo $pageLanguage["Select the receipt copy to upload:"];?></p>
             <input class="btn btn-default" type="file" name="fileToUpload" id="fileToUpload"
               accept=".JPG, .JPEG, .PNG , .GIF" required>
             <input type="hidden" id="bookingId" name="bookingId" value="">
 
             <div class="modal-footer">
-              <button class="btn btn-primary" type="submit">SAVE</button>
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button class="btn btn-primary" type="submit"><?php echo $pageLanguage["Save"];?></button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?php echo $pageLanguage["Close"];?></button>
             </div>
           </form>
         </div>
@@ -459,14 +564,14 @@
     <div class="modal-dialog modal-dialog-centered" id="form">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">View Receipt</h5>
+          <h5 class="modal-title"><?php echo $pageLanguage["View Receipt"];?></h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <img src="" class="img-fluid img-thumbnail" id="receiptImage" />
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?php echo $pageLanguage["Close"];?></button>
         </div>
       </div>
     </div>
@@ -479,7 +584,7 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">Delete</h5>
+          <h5 class="modal-title"><?php echo $pageLanguage["Delete"];?></h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
 
@@ -489,26 +594,26 @@
             <input type="hidden" id="delBookingId" name="bookingId" class="form-control" />
             <div class="alert alert-danger alert-dismissible fade show" role="alert">
               <i class="bi bi-exclamation-octagon me-1"></i>
-              Are You Sure you want to delete the following booking !
+              <?php echo $pageLanguage["Are You Sure you want to delete the following booking"];?>
             </div>
 
-            <label for="edit_date">Event Date</label><br />
+            <label for="edit_date"><?php echo $pageLanguage["Event Date"];?></label><br />
             <input type="text" id="edit_date" name="edit_date" class="form-control" disabled /><br />
             <div class="row">
               <div class="col">
-                <label for="edit_startTime">Start time</label>
+                <label for="edit_startTime"><?php echo $pageLanguage["Start time"];?></label>
                 <input type="text" id="edit_startTime" name="edit_startTime" class="form-control" disabled /><br />
               </div>
               <div class="col">
-                <label for="edit_endTime">End time</label>
+                <label for="edit_endTime"><?php echo $pageLanguage["End time"];?></label>
                 <input type="text" id="edit_endTime" name="edit_endTime" class="form-control" disabled /><br />
               </div>
             </div>
           </div>
 
           <div class="modal-footer">
-            <button type="submit" class="btn btn-danger" id="submit">Delete</button>
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-danger" id="submit"><?php echo $pageLanguage["Delete"];?></button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?php echo $pageLanguage["Close"];?></button>
           </div>
         </form>
       </div>
