@@ -86,6 +86,10 @@
                         <button style="" type="button" class="btn btn-secondary m-2" id="next">
                           ></button>
                   </div>
+                  <div class="btn-group" role="group" aria-label="Basic example">
+                    <button class=" btn btn-outline-primary btnSwitchLang active" value="English">English</button>
+                    <button class="btn btn-outline-primary btnSwitchLang" value="Chinese">Chinese</button>
+                  </div>
                   <div class="d-flex justify-content-center align-items-center m-2 testimonial-group"
                     id="thumbnailsContainer">
 
@@ -93,6 +97,7 @@
                 </div>
 
                 <div class="card-body" id="imagesContainer">
+
                   <!-- <div> <img style="height:750px" class="w-100" src="../assets/img/gamezoneImg1703000107.JPG" />
                     <div class="caption">
                       <center>
@@ -171,7 +176,7 @@
       </div>--><!-- End Vertically centered Modal-->
 
         <div class="modal fade" id="AddCoverImage" tabindex="-1">
-          <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
               <div class="modal-header">
                 <h5 class="modal-title">Add Cover Images</h5>
@@ -195,22 +200,43 @@
                       }
                     </script>
                   </div><br />
-                  <div class="form-group">
-                    <label for="addTitle">Title</label>
-                    <textarea id="addTitle" class="form-control" name="addTitle" cols="40" rows="3" required
-                      style="min-height: 100px;"></textarea>
+                  <div class="form-group row">
+                    <div class="col">
+                      <label for="addTitleEng">Title(English)</label>
+                      <textarea id="addTitleEng" class="form-control" name="addTitleEng" cols="40" rows="3" required
+                        style="min-height: 100px;"></textarea>
+                    </div>
+                    <div class="col">
+                      <label for="addTitleChi">Title (Chinese)</label>
+                      <textarea id="addTitleChi" class="form-control" name="addTitleChi" cols="40" rows="3" required
+                        style="min-height: 100px;"></textarea>
+                    </div>
                   </div><br>
 
 
-                  <div class="form-group">
-                    <label for="addDescription">Description</label>
-                    <textarea id="addDescription" class="form-control" name="addDescription" cols="40" rows="3" required
-                      style="min-height: 100px;"></textarea>
+                  <div class="form-group row">
+                    <div class="col">
+                      <label for="addDescriptionEng">Description(English)</label>
+                      <textarea id="addDescriptionEng" class="form-control" name="addDescriptionEng" cols="40" rows="3"
+                        required style="min-height: 100px;"></textarea>
+                    </div>
+                    <div class="col">
+                      <label for="addDescriptionChi">Description(Chinese)</label>
+                      <textarea id="addDescriptionChi" class="form-control" name="addDescriptionChi" cols="40" rows="3"
+                        required style="min-height: 100px;"></textarea>
+                    </div>
                   </div><br />
-                  <div class="form-group">
-                    <label for="addButtonText">Button Text</label>
-                    <input type="text" id="addButtonText" class="form-control" name="addButtonText" cols="10" rows="5"
-                      required style="" />
+                  <div class="form-group row">
+                    <div class="col">
+                      <label for="addButtonTextEng">Button Text(English)</label>
+                      <input type="text" id="addButtonTextEng" class="form-control" name="addButtonTextEng" cols="10"
+                        rows="5" required />
+                    </div>
+                    <div class="col">
+                      <label for="addButtonTextChi">Button Text(Chinses)</label>
+                      <input type="text" id="addButtonTextChi" class="form-control" name="addButtonTextChi" cols="10"
+                        rows="5" required />
+                    </div>
                   </div><br />
                   <div class="form-group">
                     <label for="addButtonLink">Button Link</label>
@@ -230,7 +256,7 @@
         </div><!-- End Vertically centered Modal-->
 
         <div class="modal fade" id="editCoverImageModal" tabindex="-1">
-          <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-dialog modal-dialog-centered modal-dialog modal-lg">
             <div class="modal-content">
               <div class="modal-header">
                 <h5 class="modal-title">Edit Cover Images</h5>
@@ -254,33 +280,60 @@
                     </script>
                   </div><br />
                   <div class="form-group">
-                    <label for="editTitle">Title</label>
-                    <textarea id="editTitle" class="form-control" name="editTitle" cols="40" rows="3" required
-                      style="min-height: 100px;"></textarea>
-                  </div><br>
+                    <div class="row">
+                      <div class="col">
+                        <label for="editTitle">Title</label>
+                        <textarea id="editTitleEng" class="form-control col" name="editTitleEng" cols="40" rows="3"
+                          required style="min-height: 100px;"></textarea>
+                      </div>
+                      <div class="col">
+                        <label for="editTitleChi">Title (Chinese)</label>
+                        <textarea id="editTitleChi" class="form-control col" name="editTitleChi" cols="40" rows="3"
+                          required style="min-height: 100px;"></textarea>
+                      </div>
+                    </div><br>
 
 
-                  <div class="form-group">
-                    <label for="editDescription">Description</label>
-                    <textarea id="editDescription" class="form-control" name="editDescription" cols="40" rows="3"
-                      required style="min-height: 100px;"></textarea>
-                  </div><br />
-                  <div class="form-group">
-                    <label for="editButtonText">Button Text</label>
-                    <input type="text" id="editButtonText" class="form-control" name="editButtonText" cols="10" rows="5"
-                      required style="" />
-                  </div><br />
-                  <div class="form-group">
-                    <label for="editButtonLink">Button Link</label>
-                    <textarea id="editButtonLink" class="form-control" name="editButtonLink" cols="10" rows="3" required
-                      style=""></textarea>
+                    <div class="form-group">
+                      <div class="row">
+                        <div class="col">
+                          <label for="editDescriptionEng">Description</label>
+                          <textarea id="editDescriptionEng" class="form-control" name="editDescriptionEng" cols="40"
+                            rows="3" required style="min-height: 100px;"></textarea>
+                        </div>
+                        <div class="col">
+                          <label for="editDescriptionChi">Description(Chinese)</label>
+                          <textarea id="editDescriptionChi" class="form-control" name="editDescriptionChi" cols="40"
+                            rows="3" required style="min-height: 100px;"></textarea>
+                        </div>
+                      </div>
+                    </div><br />
+                    <div class="form-group">
+                      <div class="row">
+                        <div class="col">
+                          <label for="editButtonTextEng">Button Text</label>
+                          <input type="text" id="editButtonTextEng" class="form-control" name="editButtonTextEng"
+                            cols="10" rows="5" required style="" />
+                        </div>
+                        <div class="col">
+                          <label for="editButtonTextChi">Button Text(Chinese)</label>
+                          <input type="text" id="editButtonTextChi" class="form-control" name="editButtonTextChi"
+                            cols="10" rows="5" required style="" />
+                        </div>
+
+                      </div>
+                    </div><br />
+                    <div class="form-group">
+                      <label for="editButtonLink">Button Link</label>
+                      <textarea id="editButtonLink" class="form-control" name="editButtonLink" cols="10" rows="3"
+                        required style=""></textarea>
+                    </div>
                   </div>
-                </div>
-                <div class="modal-footer">
-                  <button type="submit" class="btn btn-primary">Update</button>
+                  <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Update</button>
 
-                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                </div>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                  </div>
               </form>
 
             </div>
@@ -295,6 +348,7 @@
       document.addEventListener("DOMContentLoaded", function () {
         var homepage_img_infos;
         var added_img_sequence = [];
+        var language = "English";
         var imagesContainer = document.getElementById("imagesContainer")
         var thumbnailsContainer = document.getElementById("thumbnailsContainer");
         var btnPrevious = document.getElementById("previous");
@@ -306,7 +360,6 @@
         var btnMoveForward = document.getElementById("btnMoveForward")
         var currentPos = 0;
         var currentIndex = document.getElementById("currentIndex")
-
         var formAddCoverImage = document.getElementById("addNewCoverImage");
 
         //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~edit form~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~->
@@ -317,7 +370,17 @@
         var editButtonLink = document.getElementById("editButtonLink")
         var formEditCoverImage = document.getElementById("editCoverImage");
 
-
+        function handleSwitchLang(e) {
+          document.querySelectorAll(".btnSwitchLang").forEach(function (btn) {
+            btn.classList.remove("active")
+          })
+          e.target.classList.add("active")
+          language = e.target.value;
+          setMainCover();
+        }
+        document.querySelectorAll(".btnSwitchLang").forEach(function (btn) {
+          btn.addEventListener('click', handleSwitchLang);
+        });
         btnMoveBackward.addEventListener("click", function () {
           if (currentPos - 1 >= 0) {
             swapJson(currentPos - 1)
@@ -343,16 +406,23 @@
 
         btnEditCurrentCoverImage.addEventListener("click", function () {
 
-          const { sequence, title, description, buttonLink, buttonText, img_path } = homepage_img_infos[currentPos];
+          const { sequence, buttonLink, img_path } = homepage_img_infos[currentPos];
+          const { English: { title: titleEng, buttonText: buttonTextEng, description: descriptionEng },
+            Chinese: { title: titleChi, buttonText: buttonTextChi, description: descriptionChi } } = homepage_img_infos[currentPos];
+
           if (typeof homepage_img_info.img_path === "object") {
             editBlah.src = URL.createObjectURL(img_path);
           } else {
             editBlah.src = "../" + img_path;
           }
-          editTitle.value = title;
-          editDescription.value = description;
+          editTitleEng.value = titleEng;
+          editDescriptionEng.value = descriptionEng;
+          editButtonTextEng.value = buttonTextEng
+          editTitleChi.value = titleChi;
+          editDescriptionChi.value = descriptionChi;
+          editButtonTextChi.value = buttonTextChi;
           editButtonLink.value = buttonLink
-          editButtonText.value = buttonText
+
         })
 
         formEditCoverImage.addEventListener("submit", function (e) {
@@ -371,11 +441,13 @@
               }
             }
             homepage_img_infos[currentPos].title = editTitle.value;
-            homepage_img_infos[currentPos].description = editDescription.value;
             homepage_img_infos[currentPos].buttonLink = editButtonLink.value;
-            homepage_img_infos[currentPos].buttonText = editButtonText.value;
-
-
+            homepage_img_infos[currentPos]["English"].title = editTitleEng.value;
+            homepage_img_infos[currentPos]["English"].description = editDescriptionEng.value;
+            homepage_img_infos[currentPos]["English"].buttonText = editButtonTextEng.value;
+            homepage_img_infos[currentPos]["Chinese"].title = editTitleChi.value;
+            homepage_img_infos[currentPos]["Chinese"].description = editDescriptionChi.value;
+            homepage_img_infos[currentPos]["Chinese"].buttonText = editButtonTextChi.value;
             setup()
             this.reset();
 
@@ -397,7 +469,7 @@
             method: "POST",
             body: data
           }).then((res) => res.text()).then((data) => {
-            //  console.log(data)
+            console.log(data)
             $(".modal").modal("hide");
 
           })
@@ -440,23 +512,38 @@
         function create_homepage_img_info() {
           var newSequence = Math.max(...Array.from(homepage_img_infos, img => img.sequence)) + 1;
           const [file] = fileToAdd.files;
-          var title = document.getElementById("addTitle").value;
-          var description = document.getElementById("addDescription").value;
           var buttonLink = document.getElementById("addButtonLink").value;
-          var buttonText = document.getElementById("addButtonText").value;
+
+          var titleEng = document.getElementById("addTitleEng").value;
+          var descriptionEng = document.getElementById("addDescriptionEng").value;
+          var buttonTextEng = document.getElementById("addButtonTextEng").value;
+
+          var titleChi = document.getElementById("addTitleChi").value;
+          var descriptionChi = document.getElementById("addDescriptionChi").value;
+          var buttonTextChi = document.getElementById("addButtonTextChi").value;
+
+
           homepage_img_infos.push({
             "sequence": newSequence,
-            "title": title,
-            "description": description,
             "buttonLink": buttonLink,
-            "buttonText": buttonText,
-            "img_path": file
+            "img_path": file,
+            "English":
+            {
+              "title": titleEng,
+              "description": descriptionEng,
+              "buttonText": buttonTextEng
+            }
+            ,
+            "Chinese": {
+              "title": titleChi,
+              "description": descriptionChi,
+              "buttonText": buttonTextChi
+            }
           })
           added_img_sequence.push(newSequence);
           setup();
           //console.log(newSequence)
         }
-        get_json_data();
         function get_json_data() {
           fetch("../function/homepage_img.json", {
             cache: 'no-cache'
@@ -482,7 +569,7 @@
           // Create the img element
           for (homepage_img_info of homepage_img_infos) {
             var img = document.createElement("img")
-            const { sequence, title, description, buttonLink, buttonText, img_path } = homepage_img_info;
+            const { img_path } = homepage_img_info;
 
             if (typeof img_path === "object") {
               img.src = URL.createObjectURL(img_path);
@@ -492,7 +579,7 @@
             }
 
             img.style.width = '185px';
-            img.style.height = '100px';
+            //img.style.height = '100px';
             img.className = 'thumbnail mx-2 opacity-25';
             // Append the img element to a parent element
             thumbnailsContainer.appendChild(img);
@@ -501,19 +588,19 @@
           }
           var currentThumbnailsContainer = thumbnailsContainer.getElementsByTagName("img")[currentPos];
           currentThumbnailsContainer.classList.remove("opacity-25")
-
-
         }
 
 
 
         function setMainCover() {
+          imagesContainer.innerHTML = "";
           const homepage_img_info = homepage_img_infos[currentPos];
-          const { sequence, title, description, buttonLink, buttonText, img_path } = homepage_img_info;
-          // Create the <img> element                     
+          const { sequence, img_path, buttonLink } = homepage_img_info;
+          const { title, description, buttonText } = homepage_img_info[language]
+          // Create the <img> element
           const divElement = document.createElement('div');
           const imgElement = document.createElement('img');
-          imgElement.setAttribute('style', 'height:750px');
+          //imgElement.setAttribute('style', 'height:750px');
           imgElement.setAttribute('class', 'w-100');
           if (typeof img_path === "object") {
             imgElement.setAttribute('src', URL.createObjectURL(img_path));
@@ -573,6 +660,7 @@
           currentPos = indexToBeSwaped;
           setup();
         }
+        get_json_data();
       })
     </script>
   </main>

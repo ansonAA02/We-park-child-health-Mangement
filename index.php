@@ -83,7 +83,7 @@
   include 'non-function/header.php';
   include 'non-function/sidebar.php';
   require_once("./function/conn.php");
-  
+
   if (!isset($_SESSION['Language'])) {
 
     $_SESSION['Language'] = "English";
@@ -125,12 +125,11 @@
             })
               .then((res) => res.json())
               .then((data) => {
-                console.log(data)
-
-
                 var homepage_img_infos = data;
                 homepage_img_infos.sort((a, b) => a.sequence - b.sequence);
                 homepage_img_infos.forEach(function (rc, index) {
+                  const { sequence, buttonLink, img_path } = rc;
+                  const { title, description, buttonText } = rc.<?php echo $_SESSION['Language'] ?>;
                   var activeClass = (index === 0) ? 'active' : '';
 
                   var buttonElement = document.createElement('button');
@@ -146,7 +145,7 @@
                   carouselItem.className = 'carousel-item ' + activeClass;
 
                   var imgElement = document.createElement('img');
-                  imgElement.src = rc.img_path;
+                  imgElement.src = img_path;
                   imgElement.className = 'd-block w-100';
                   imgElement.alt = '...';
                   imgElement.style.maxHeight = '750px';
@@ -161,18 +160,18 @@
                   titleElement.style.fontSize = '45px';
                   titleElement.style.fontWeight = '700';
                   titleElement.style.textShadow = '2px 2px #000001';
-                  titleElement.innerText = rc.title;
+                  titleElement.innerText = title;
 
                   var descriptionElement = document.createElement('p');
                   descriptionElement.style.fontSize = '25px';
                   descriptionElement.style.textShadow = '1px 1px #000001';
-                  descriptionElement.innerText = rc.description;
+                  descriptionElement.innerText = description;
 
                   var buttonLinkElement = document.createElement('a');
                   buttonLinkElement.className = 'btn btn-lg btn-primary';
-                  buttonLinkElement.href = rc.buttonLink;
+                  buttonLinkElement.href = buttonLink;
                   buttonLinkElement.target = '_blank';
-                  buttonLinkElement.innerText = rc.buttonText;
+                  buttonLinkElement.innerText = buttonText;
 
                   var buttonParagraph = document.createElement('p');
                   buttonParagraph.appendChild(buttonLinkElement);
@@ -514,6 +513,9 @@ EOD;
             const container = document.getElementById("gamezone_row")
             container.classList.add("justify-content-center")
             for (var gamezone of sortedData) {
+
+              //console.log(gamezone)
+              const {<?php echo $_SESSION["Language"]?>: {title, description},img_path} = gamezone;
               var colDiv = document.createElement('div');
               colDiv.classList.add('col');
               colDiv.classList.add('d-flex');
@@ -526,7 +528,7 @@ EOD;
               var cardDiv = document.createElement('div');
               cardDiv.classList.add('card');
               var img = document.createElement('img');
-              img.src = gamezone.img_path;
+              img.src = img_path;
               img.classList = 'card-img-top pt_child';
               img.alt = '...';
               img.minWidth = "320px"
@@ -540,11 +542,11 @@ EOD;
 
               var cardTitle = document.createElement('h5');
               cardTitle.classList.add('card-title');
-              cardTitle.textContent = gamezone.title;
+              cardTitle.textContent = title;
 
               var cardText = document.createElement('p');
               cardText.classList.add('card-text');
-              cardText.textContent = gamezone.description;
+              cardText.textContent = description;
               // Build the DOM structure
               cardBodyDiv.appendChild(cardTitle);
               cardBodyDiv.appendChild(cardText);
