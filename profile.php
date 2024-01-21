@@ -9,6 +9,7 @@
   <?php
   include 'non-function/library_css.php';
   ?>
+  
 
 <style>
     
@@ -71,6 +72,76 @@
   include "function/check_login.php";
   include 'non-function/header.php';
   include 'non-function/sidebar.php';
+
+  //session_start();
+  $pageEnglish = array(
+
+    //account settings
+    "User Profile"=>"User Profile",
+    "public_user"=>"public_user",
+    "Account Settings"=>"Account Settings",
+    "First name"=>"First name",
+    "Last name"=>"Last name",
+    "Email Address"=>"Email Address",
+    "Phone"=>"Phone",
+    "Save Change"=>"Save Change",
+
+    //Change password
+    "Change Password"=>"Change Passowrd",
+    "Password"=>"Password",
+    "Confirm Password" =>"Confirm Password",
+
+    //add child
+    "Add Child" =>"Add Child",
+    "Add Childs"=>"Add Childs",
+    "Add New Child"=>"Add New Child",
+    "First Name"=>"First Name",
+    "Last Name"=>"Last Name",
+    "Age"=>"Age",
+    "Gender"=>"Gender:",
+    "Male"=>"Male",
+    "Female"=>"Female",
+    "Special Need"=>"Special Need",
+    "Close"=>"Close"
+  );
+
+  $pageChinese = array(
+     //account settings
+    "User Profile" => "用戶資料",
+    "public_user" => "公眾用戶",
+    "Account Settings" => "帳戶設置",
+    "First name" => "名字",
+    "Last name" => "姓氏",
+    "Email Address" => "電子郵件地址",
+    "Phone" => "電話",
+    "Save Change" => "保存更改",
+   
+    //Change password
+    "Change Password"=>"更改密碼",
+    "Password"=>"密碼",
+    "Confirm Password" =>"確認密碼",
+
+    //add child
+    "Add New Child"=>"新增兒童",
+    "Add Child" =>"新增兒童",
+    "Add Childs" =>"新增兒童",
+    "First Name" =>"名字",
+    "Last Name" =>"姓氏",
+    "Age" =>"年齡",
+    "Gender" => "性別:",
+    "Male" => "男性",
+    "Female" => "女性",
+    "Special Need" => "特殊需求",
+    "Close" => "關閉"
+
+  );
+
+  $pageLanguage = $pageChinese;
+    if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
+        $pageLanguage = $pageEnglish;
+    }else  if(isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
+        $pageLanguage = $pageChinese;
+    }
   ?>
 
 
@@ -168,7 +239,7 @@
   <!-- Content -->
   <main id="main" class="main">
     <div  style="max-width: 1500px;margin: 0 auto;">
-    <h4 class="border-bottom border-gray pb-2 mb-0">User Profile</h4><br>
+    <h4 class="border-bottom border-gray pb-2 mb-0"><?php echo $pageLanguage['User Profile'];?></h4><br>
     <section class="section profile">
 
       <div class="row">
@@ -226,7 +297,7 @@
                 }
                 ?>
               </h2>
-              <h3><?php echo $type ?></h3>
+              <h3><?php echo $pageLanguage[$type]; ?></h3>
             </div>
           </div>
         </div>
@@ -237,15 +308,15 @@
 
               <ul class="nav nav-tabs nav-tabs-bordered" >
                 <li class="nav-item" id="fix_tag">
-                  <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#profile-overview" id="fix_tag">Account Settings</button>
+                  <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#profile-overview" id="fix_tag"><?php echo $pageLanguage['Account Settings'];?></button>
                 </li>
                 <li class="nav-item" id="fix_tag">
-                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-change-password" id="fix_tag">Change Password</button>
+                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-change-password" id="fix_tag"><?php echo $pageLanguage['Change Password'];?></button>
                 </li>
                 <li class="nav-item"  id="fix_tag">
                   <?php
                   if ($type == "public_user") {
-                    echo  '<button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-edit" id="fix_tag">Add Child</button>';
+                    echo '<button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-edit" id="fix_tag">' . $pageLanguage['Add Child'] . '</button>';
                   }
                   ?>
                 </li>
@@ -262,14 +333,14 @@
                       <?php
                       if ($type == "public_user") {
                         echo '<div class="col-md-6">';
-                        echo '<label>First name</label>';
+                        echo "<label>{$pageLanguage['First name']}</label>";
                         echo '<input type="text" class="form-control" id="firstName" name="firstName" placeholder="" value="';
                         echo $firstName;
                         echo '" required>';
                         echo '</div>';
 
                         echo '<div class="col-md-6">';
-                        echo '<label>Last name</label>';
+                        echo "<label>{$pageLanguage['Last name']}</label>";
                         echo '<input type="text" class="form-control" id="lastName" name="lastName" placeholder="" value="';
                         echo $lastName;
                         echo '" required>';
@@ -287,17 +358,17 @@
 
                     <div class="row mb-5">
                       <div class="col-md-6">
-                        <label>Email Address</label>
+                        <label><?php echo $pageLanguage['Email Address'];?></label>
                         <input type="text" class="form-control" id="email" placeholder="" value="<?php echo $email ?>" readonly="readonly">
                       </div>
                       <div class="col-md-6">
-                        <label>Phone</label>
+                        <label><?php echo $pageLanguage['Phone'];?></label>
                         <input type="tel" class="form-control" id="phone" name="phone" placeholder="12345678" pattern="[0-9]{8}" value="<?php echo $phone ?>" required>
                       </div>
                     </div>
 
                     <div class="text-center">
-                      <button type="submit" class="btn btn-primary" onclick="chkForm()">Save Change</button>
+                      <button type="submit" class="btn btn-primary" onclick="chkForm()"><?php echo $pageLanguage['Save Change'];?></button>
                     </div>
 
                   </form>
@@ -309,7 +380,7 @@
                 <!-- Add Child -->
                 <div class="tab-pane fade profile-edit pt-3" id="profile-edit">
 
-                  <h5 class="card-title">Add Childs</h5>
+                  <h5 class="card-title"><?php echo $pageLanguage['Add Childs'];?></h5>
                   <div class="form-group mb-5">
                     <select multiple class="form-control" id="exampleFormControlSelect2">
                       <?php
@@ -329,7 +400,7 @@
                   </div>
                   <div class="text-center">
                     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#verticalycentered">
-                      Add Child
+                    <?php echo $pageLanguage['Add Child'];?>
                     </button>
                   </div>
 
@@ -337,7 +408,7 @@
                     <div class="modal-dialog modal-dialog-centered">
                       <div class="modal-content">
                         <div class="modal-header">
-                          <h5 class="modal-title">Add New Child</h5>
+                          <h5 class="modal-title"><?php echo $pageLanguage['Add New Child'];?></h5>
                           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
@@ -345,35 +416,35 @@
                             <div class="modal-body">
 
                               <div class="form-group mb-3">
-                                <label>First Name</label>
-                                <input type="text" class="form-control" id="first_name" name="first_name" placeholder="First Name" required>
+                                <label><?php echo $pageLanguage['First Name'];?></label>
+                                <input type="text" class="form-control" id="first_name" name="first_name" placeholder="<?php echo $pageLanguage['First Name'];?>" required>
                               </div>
 
                               <div class="form-group mb-3">
-                                <label>Last Name</label>
-                                <input type="text" class="form-control" id="last_name" name="last_name" placeholder="Last Name" required>
+                                <label><?php echo $pageLanguage['Last Name'];?></label>
+                                <input type="text" class="form-control" id="last_name" name="last_name" placeholder="<?php echo $pageLanguage['Last Name'];?>" required>
                               </div>
 
                               <div class="form-group mb-3">
-                                <label>Age</label>
-                                <input type="number" class="form-control" id="age" name="age" placeholder="Age" min="2" required>
+                                <label><?php echo $pageLanguage['Age'];?></label>
+                                <input type="number" class="form-control" id="age" name="age" placeholder="<?php echo $pageLanguage['Age'];?>" min="2" required>
                               </div>
 
                               <div class="form-group mb-3">
-                                <label>Gender : </label>
+                                <label><?php echo $pageLanguage['Gender'];?> </label>
                                 <div>
                                   <label>
-                                    <input type="radio" name="gender" id="male" value="male" required> Male
+                                    <input type="radio" name="gender" id="male" value="male" required> <?php echo $pageLanguage['Male'];?>
                                     &nbsp &nbsp
                                   </label>
                                   <label>
-                                    <input type="radio" name="gender" id="female" value="female" required> Female
+                                    <input type="radio" name="gender" id="female" value="female" required> <?php echo $pageLanguage['Female'];?>
                                   </label>
                                 </div>
                               </div>
 
                               <div class="form-group">
-                                <label for="specialNeed">Special Need</label>
+                                <label for="specialNeed"><?php echo $pageLanguage['Special Need'];?></label>
                                 <textarea id="specialNeed" class="form-control" name="specialNeed" cols="40" rows="5"></textarea>
                               </div>
 
@@ -381,8 +452,8 @@
 
                         </div>
                         <div class="modal-footer">
-                          <button class="btn btn-primary" type="submit">Add New Child</button>
-                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                          <button class="btn btn-primary" type="submit"><?php echo $pageLanguage['Add New Child'];?></button>
+                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?php echo $pageLanguage['Close'];?></button>
                         </div>
                         </form>
                       </div>
@@ -398,16 +469,16 @@
                     <div class="row mb-4">
                       <div class="col-md-6">
                         <div class="form-group">
-                          <label>Password</label>
-                          <input type="password" class="form-control" id="new_password" name="new_password" placeholder="Password" onkeyup="checkPasswordStrength();" required>
+                          <label><?php echo $pageLanguage['Password'];?></label>
+                          <input type="password" class="form-control" id="new_password" name="new_password" placeholder="<?php echo $pageLanguage['Password'];?>" onkeyup="checkPasswordStrength();" required>
                           <div id="password-strength-status"></div>
                         </div>
                       </div>
 
                       <div class="col-md-6">
                         <div class="form-group">
-                          <label>Confirm Password</label>
-                          <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required>
+                          <label><?php echo $pageLanguage['Confirm Password'];?></label>
+                          <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="<?php echo $pageLanguage['Confirm Password'];?>" required>
                           <div id="password-strength-status"></div>
                         </div>
                       </div>
@@ -415,7 +486,7 @@
                     <div class="row">
                       <div class="col">
                         <div class="text-center">
-                          <button type="submit" class="btn btn-primary" onclick="chkForm()">Save Change</button>
+                          <button type="submit" class="btn btn-primary" onclick="chkForm()"><?php echo $pageLanguage['Save Change'];?></button>
                         </div>
                       </div>
 

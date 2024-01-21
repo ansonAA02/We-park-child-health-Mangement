@@ -9,7 +9,59 @@
 
     <?php
     include 'non-function/library_css.php';
+    session_start();
+    $pageEnglish = array(
+        "Forgot Password"=>"Forgot Password",
+        "You will receive verify code via your email"=>"You will receive verify code via your email",
+        "Email address"=>"Email address",
+        "Your Email..."=>"Your Email...",
+        "Submit" =>"Submit",
+        "Return to Login Page"=>"Return to Login Page",
+        "Please enter your email."=>"Please enter your email.",
 
+
+        //verify
+        "Verify Code"=>"Verify Code",
+        "Enter the verification code you received"=>"Enter the verification code you received",
+        "Enter verify Code..."=>"Enter verify Code...",
+
+        //Change password
+        "Change Password"=>"Change Password",
+        "Please enter the new password"=>"Please enter the new password",
+        "Password"=>"Password",
+        "Confirm Password"=>"Confirm Password",
+        "Save Change"=>"Save Change"
+    );
+
+    $pageChinese = array(
+        "Forgot Password" => "忘記密碼",
+        "You will receive verify code via your email" => "您將通過電子郵件收到驗證碼",
+        "Email address" => "電子郵件地址",
+        "Your Email..." => "您的電子郵件...",
+        "Submit" => "提交",
+        "Return to Login Page" => "返回登錄頁面",
+        "Please enter your email."=>"請輸入您的電子郵件地址",
+
+        //verify
+        "Verify Code" => "驗證碼",
+        "Enter the verification code you received" => "輸入您收到的驗證碼",
+        "Enter verify Code..." => "輸入驗證碼...",
+
+        //Change password
+        "Change Password" => "修改密碼",
+        "Please enter the new password" => "請輸入新密碼",
+        "Password" => "密碼",
+        "Confirm Password" => "確認密碼",
+        "Save Change" => "保存更改"
+    );
+
+    $pageLanguage = $pageEnglish;
+    if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
+        $pageLanguage = $pageEnglish;
+    }else  if(isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
+        $pageLanguage = $pageChinese;
+    }
+    
     ?>
 
     <style>
@@ -262,79 +314,79 @@
                                         <!--forgot form-->
                                         <form id="email-side" class="form " action="sendVerifyCode.php" method="POST">
                                             <div class="pt-4 pb-2">
-                                                <h5 class="card-title text-center pb-0 fs-4">Forgot Password</h5>
-                                                <p class="text-center small">You will receive verify code via your email</p>
+                                                <h5 class="card-title text-center pb-0 fs-4"><?php echo $pageLanguage['Forgot Password'];?></h5>
+                                                <p class="text-center small"><?php echo $pageLanguage['You will receive verify code via your email'];?></p>
                                             </div>
                                             <div class="col-12">
-                                                <label for="email" class="form-label">Email address</label>
+                                                <label for="email" class="form-label"><?php echo $pageLanguage['Email address'];?></label>
                                                 <div class="input-group has-validation">
-                                                    <input type="email" name="email" class="form-control" id="email" required="" placeholder="Your Email...">
-                                                    <div class="invalid-feedback">Please enter your email.</div>
+                                                    <input type="email" name="email" class="form-control" id="email" required="" placeholder="<?php echo $pageLanguage['Your Email...'];?>">
+                                                    <div class="invalid-feedback"><?php echo $pageLanguage['Please enter your email.'];?></div>
                                                 </div>
                                             </div>
                                             <div class="col-12">
                                                 <p class="small mb-0" id="msgBox"></p>
                                             </div>
                                             <div class="col-12">
-                                                <button class="btn btn-primary form-control" type="submit" id="submitEmail"><!--<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>-->Submit</button>
+                                                <button class="btn btn-primary form-control" type="submit" id="submitEmail"><!--<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>--><?php echo $pageLanguage['Submit'];?></button>
                                             </div>
                                             </br>
                                             <div class="col-12">
-                                                <p class="small mb-0"><a href="login.php">Return to Login Page</a></p>
+                                                <p class="small mb-0"><a href="login.php"><?php echo $pageLanguage['Return to Login Page'];?></a></p>
                                             </div>
                                         </form>
 
                                         <!--verify form-->
                                         <form id="verify-side" class="form " action="sendVerifyCode.php" method="POST">
                                             <div class="pt-4 pb-2">
-                                                <h5 class="card-title text-center pb-0 fs-4">Verify Code</h5>
-                                                <p class="text-center small">Enter the verification code you received</p>
+                                                <h5 class="card-title text-center pb-0 fs-4"><?php echo $pageLanguage['Verify Code'];?></h5>
+                                                <p class="text-center small"><?php echo $pageLanguage['Enter the verification code you received'];?></p>
                                             </div>
                                             <div class="col-12">
-                                                <label for="verifyCode" class="form-label">Verify Code</label>
+                                                <label for="verifyCode" class="form-label"><?php echo $pageLanguage['Verify Code'];?></label>
                                                 <div class="input-group has-validation">
-                                                    <input type="text" name="verifyCode" class="form-control" id="verifyCode" required="" placeholder="Enter verify Code...">
-                                                    <div class="invalid-feedback">Please enter the Verify Code.</div>
+                                                    <input type="text" name="verifyCode" class="form-control" id="verifyCode" required="" placeholder="<?php echo $pageLanguage['Enter verify Code...'];?>">
+                                                    <div class="invalid-feedback"><?php echo $pageLanguage['Please enter the Verify Code.'];?></div>
                                                 </div>
                                             </div>
                                             <div class="col-12">
                                                 <p class="small mb-0" id="verifyMsgBox"></p>
                                             </div>
                                             <div class="col-12">
-                                                <button class="btn btn-primary form-control" type="submit" id="submitVerify">Submit</button>
+                                                <button class="btn btn-primary form-control" type="submit" id="submitVerify"><?php echo $pageLanguage['Submit'];?></button>
                                             </div>
                                             </br>
                                             <div class="col-12">
-                                                <p class="small mb-0"><a href="login.php">Return to Login Page</a></p>
+                                                <p class="small mb-0"><a href="login.php"><?php echo $pageLanguage['Return to Login Page'];?></a></p>
                                             </div>
                                         </form>
 
                                         <!--change pwd form-->
                                         <form id="change-side" class="form" action="function/changePassword.php" method="POST">
                                             <div class="pt-4 pb-2">
-                                                <h5 class="card-title text-center pb-0 fs-4">Change Password</h5>
-                                                <p class="text-center small">Please enter the new password</p>
+                                                <h5 class="card-title text-center pb-0 fs-4"><?php echo $pageLanguage['Change Password'];?></h5>
+                                                <p class="text-center small"><?php echo $pageLanguage['Please enter the new password'];?></p>
                                             </div>
                                             <div class="col-12">
                                                 <div class="form-group">
-                                                    <label>Password</label>
-                                                    <input type="password" class="form-control" id="new_password" name="new_password" placeholder="Password" onkeyup="checkPasswordStrength();" required>
+                                                    <label><?php echo $pageLanguage['Password'];?></label>
+                                                    <input type="password" class="form-control" id="new_password" name="new_password" placeholder="<?php echo $pageLanguage['Password'];?>" onkeyup="checkPasswordStrength();" required>
                                                     <div id="password-strength-status"></div>
                                                 </div>
                                             </div></br>
                                             <div class="col-12">
                                                 <div class="form-group">
-                                                    <label>Confirm Password</label>
-                                                    <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required>
+                                                    <label><?php echo $pageLanguage['Confirm Password'];?></label>
+                                                    <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="<?php echo $pageLanguage['Confirm Password'];?>" required>
                                                     <div id="password-strength-status"></div>
                                                 </div>
                                             </div>
                                             <div class="col-12">
-                                                <button class="btn btn-primary form-control" type="submit" onclick="chkForm()">Save Change</button>
+                                                <button class="btn btn-primary form-control" type="submit" onclick="chkForm()"><?php echo $pageLanguage['Save Change'];?></button>
                                             </div>
                                             </br>
                                             <div class="col-12">
-                                                <p class="small mb-0"><a href="login.php">Return to Login Page</a></p>
+                                                <p class="small mb-0"><a href="login.php"><?php echo $pageLanguage['Return to Login Page'];?></a></p>
                                             </div>
                                         </form>
                                         <!--change pwd form-->
