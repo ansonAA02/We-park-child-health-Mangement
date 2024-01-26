@@ -34,6 +34,20 @@
         height: 300px;
       }
     }
+
+    .newsWidth {
+        max-width: 450px;
+        width: 100%;
+        margin: 0 auto;
+        box-sizing: border-box;
+        transition: max-width 0.5s ease; /* 添加过渡效果 */
+      }
+
+      @media (max-width: 767px) {
+        .newsWidth {
+          max-width: 250px;
+        }
+      }
   </style>
 
 </head>
@@ -80,7 +94,7 @@
           $pageLanguage = $pageChinese;
   }
 
-  $sql = "select * FROM $pageLanguageInnews ORDER BY time DESC;";
+  $sql = "select * FROM $pageLanguageInnews  WHERE display_order != 4 ORDER BY display_order ASC;";
   $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
   while ($rc = mysqli_fetch_assoc($rs)) {
     $title[] = $rc['title'];
@@ -109,7 +123,7 @@
         include 'function/conn.php';
         $index = ['firstNews', 'secondNews', 'thirdNews',"thourth"];
         $imgPath = array();
-        $sql = "SELECT * FROM `news` ORDER BY time DESC;";
+        $sql = "select * FROM $pageLanguageInnews  WHERE display_order != 4 ORDER BY display_order ASC;";
         $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
         $count = mysqli_num_rows($rs); 
         while ($rc = mysqli_fetch_assoc($rs)) {
@@ -118,11 +132,11 @@
 
         echo '<div class="row containerNews">';
         
-        for ($i = 0; $i <4; $i++) {
+        for ($i = 0; $i <$count; $i++) {
 
           echo '
       <div class="col" style="min-width:300px">
-      <div class="card">
+      <div class="card newsWidth">
         <img src="staff/' . $imgPath[$i] . '" class="card-img-top" alt="..." id="pt_new">
         <div class="card-body"  style="background-color: white;min-height: 200px;">
           <h5 class="card-title">';

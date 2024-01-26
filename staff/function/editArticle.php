@@ -28,8 +28,8 @@ if(isset($_GET['articleId'])){
 
     $sql = "UPDATE `article_traditional_chinese` SET `title`='$articleTitleChinese',`link`='$link' WHERE `id`='$articleId_Tradition_Chinese'";
     mysqli_query($conn, $sql);
-    
-    echo "<script>alert('Edit article successfully');window.location.href='../news.php';</script>";
+    header('Location:../news.php');
+    //echo "<script>alert('Edit article successfully');window.location.href='../news.php';</script>";
 }
 
 ?>
