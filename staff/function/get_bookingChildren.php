@@ -6,7 +6,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
     $sql = "SELECT `id`,`firstName`,`lastName`,`age`,`gender`,`specialNeed` FROM children 
     INNER JOIN `booking_children` ON `booking_children`.childrenId = `children`.id
     WHERE `booking_children`.bookingId= ? AND
-    `children`.`isDeleted`='F';";
+    `booking_children`.`isDeleted`='F';";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("s", $bookingId);
     $stmt->execute();

@@ -67,7 +67,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
     foreach ($idToBeDeleted as $id) {
-        $sql_delete = "UPDATE `children` SET `children`.`isDeleted` ='T' WHERE `children`.`id` = '$id';";
+        $sql_delete = "UPDATE `booking_children` SET `booking_children`.`isDeleted` ='T' WHERE `booking_children`.`bookingId` = '$bookingId'
+        AND `booking_children`.`childrenId`='$id';";
         if (!$conn->query($sql_delete)) {
             echo "SQL Error: " . $conn->error;
 

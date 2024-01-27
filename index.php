@@ -148,7 +148,7 @@
                   imgElement.src = img_path;
                   imgElement.className = 'd-block w-100';
                   imgElement.alt = '...';
-                  imgElement.style.maxHeight = '750px';
+                  //imgElement.style.maxHeight = '750px';
                   imgElement.style.filter = 'blur(0px)';
 
                   var captionDiv = document.createElement('div');

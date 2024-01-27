@@ -597,24 +597,27 @@
           btnAddChildren.style.display = status === "Completed" || status === "Approved" ? "none" : "block"
           btnDeleteCheckedChildren.style.display = status === "Completed" || status === "Approved" ? "none" : "block"
 
-
+          availableNumber = get_availableNumber(bookingId);
+          //console.log(availableNumber);
           title.textContent = bookingId;
-          get_bookingChildren_data();
-          get_availableNumber();
-          function get_bookingChildren_data() {
-            fetch(`./function/get_bookingChildren.php?bookingId=${bookingId}`)
-              .then((res) => res.json())
-              .then((data) => {
-                display_bookingChildren_data(data);
-              }).catch(e => console.log(e))
-          }
-          function get_availableNumber() {
+          get_bookingChildren_data(bookingId);
+          get_availableNumber(bookingId);
+
+          function get_availableNumber(bookingId) {
             fetch(`./function/get_availableNumber.php?bookingId=${bookingId}`)
               .then((res) => res.text())
               .then((data) => {
                 availableNumber = data;
               }).catch(e => console.log(e))
           }
+          function get_bookingChildren_data(bookingId) {
+            fetch(`./function/get_bookingChildren.php?bookingId=${bookingId}`)
+              .then((res) => res.json())
+              .then((data) => {
+                display_bookingChildren_data(data);
+              }).catch(e => console.log(e))
+          }
+
           function display_bookingChildren_data(data) {
             var childrenData = JSON.parse(JSON.stringify(data));
             childrenData.sort((a, b) => {
@@ -671,34 +674,11 @@
             }
             btnAddChildren.addEventListener("click", handleBtnAddChildren)
 
-            btnUpdateBookingChildren.addEventListener("click", handleUpdateBookingChildren)
+            btnUpdateBookingChildren.addEventListener("click", () => { handleUpdateBookingChildren(childrenToBeAdded, idToBeDeleted) })
 
             frmAddChildren.addEventListener("submit", handleFrmAddChildren)
 
             btnDeleteCheckedChildren.addEventListener("click", handleDeleteCheckedChildren)
-
-            function handleUpdateBookingChildren() {
-              if (!isUpdating) {
-                isUpdating = true;
-                var formData = new FormData();
-                formData.append("childrenToBeAdded", JSON.stringify(childrenToBeAdded))
-                formData.append("idToBeDeleted", JSON.stringify(idToBeDeleted));
-                formData.append("bookingId", bookingId);
-
-                fetch("./function/update_bookingChildren.php", {
-                  method: "POST",
-                  body: formData
-                })
-                  .then(res => res.text())
-                  .then((data) => {
-                    console.log(data);
-                    isUpdating = false;
-                    $("#childrenModal").modal("hide");
-                  })
-              }
-            }
-
-
 
             function handleFrmAddChildren(e) {
               e.preventDefault();
@@ -735,10 +715,30 @@
               display_bookingChildren_data(childrenData);
 
             }
+            function handleUpdateBookingChildren() {
+              if (!isUpdating) {
+                isUpdating = true;
+                var formData = new FormData();
+                formData.append("childrenToBeAdded", JSON.stringify(childrenToBeAdded))
+                formData.append("idToBeDeleted", JSON.stringify(idToBeDeleted));
+                formData.append("bookingId", bookingId);
+
+                fetch("./function/update_bookingChildren.php", {
+                  method: "POST",
+                  body: formData
+                })
+                  .then(res => res.text())
+                  .then((data) => {
+                    console.log(data);
+                    isUpdating = false;
+                    $("#childrenModal").modal("hide");
+                  })
+              }
+            }
             function removeAllEventListeners() {
               frmAddChildren.removeEventListener("submit", handleFrmAddChildren)
               btnAddChildren.removeEventListener("click", handleBtnAddChildren)
-              btnUpdateBookingChildren.removeEventListener("click", handleUpdateBookingChildren);
+              btnUpdateBookingChildren.removeEventListener("click", () => { handleUpdateBookingChildren(childrenToBeAdded, idToBeDeleted) });
               btnDeleteCheckedChildren.removeEventListener("click", handleDeleteCheckedChildren);
             }
             $("#childrenModal").on("hide.bs.modal", function (e) {
@@ -748,6 +748,7 @@
             })
           }
         })
+
       }
     });
   </script>
