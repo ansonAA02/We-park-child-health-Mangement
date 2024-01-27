@@ -43,6 +43,7 @@
         'titleParent' => "Parent training application",
         'titleComunication'=>'Local community and overseas game exchange application',
 
+      
         'schoolName' => 'School Name',
         'schoolMail' => 'School Mail',
         'contactPerson' => 'Contact Person',
@@ -98,6 +99,7 @@
         'titleParent' => "家長遊戲培訓申請",
         'titleComunication'=>'本地社區及海外遊戲交流申請',
 
+     
         'schoolName' => '學校名稱',
         'schoolMail' => '學校電郵',
         'contactPerson' => '聯絡人',
@@ -150,6 +152,7 @@
     $pageEnglish =array(
         'trainingForm'=>"Training Form",
         'Form Record'=>"Form Record",
+        "Search..."=>"Search...",
 
         'Training Application ID'=>"Training Application ID",
         'Training Type'=>"Training Type",
@@ -164,7 +167,7 @@
     $pageChinese =array(
         'trainingForm'=>"訓練表格",
         'Form Record'=>"表格記錄",
-
+        "Search..."=>"搜索...",
         'Training Application ID'=>"申請編碼",
         'Training Type'=>"訓練類型",
         'School Name'=>'學校名稱',
@@ -780,7 +783,7 @@
                     <div class="row">
 
                         <div class="col">
-                            <input class="form-control" id="search" type="text" placeholder="Search.."><br>
+                            <input class="form-control" id="search" type="text" placeholder="<?php echo $pageLanguage['Search...'];?>"><br>
                         </div>
 
                     </div>

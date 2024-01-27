@@ -255,7 +255,7 @@
                 <a href="execl/wepark_booking.xlsx"><?php echo $pageLanguage["Download sample Excel File"];?></a></br></br>
                 <div class="row">
                   <div class="col">
-                       <input class="form-controlform-control" type="file" id="excel_file" accept=".xlsx" >
+                       <input class="form-controlform-control" type="file" id="excel_file" accept=".xlsx" required >
                   </div>
                 </div>
              
@@ -468,7 +468,7 @@
           table_output += '</table>';
           document.getElementById('excel_data').innerHTML = table_output;
         }
-        excel_file.value = '';
+        //excel_file.value = '';
       }
     });
   </script>

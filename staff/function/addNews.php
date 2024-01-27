@@ -5,6 +5,7 @@ include 'conn.php';
 
 $newsTitle = $_POST['newsTitle'];
 $content = $_POST['content'];
+$newsDisplayOrderInadd = $_POST['newsDisplayOrderInadd'];
 
 $newsTitleChinese = $_POST['newsTitleChinese'];
 $contentChinese = $_POST['contentChinese'];
@@ -67,15 +68,27 @@ if ($uploadOk == 0) {
     $dataID=date("ymdHi");
     /*$sql = "UPDATE `booking` SET `IsPaid`='T',bookingStatus='Waiting Approve', receiptPath='uploads/$email/$newfilename' WHERE bookingId='$bookingId'";
     mysqli_query($conn, $sql);*/
-    $sql = "INSERT INTO news (title,content,imgPath) VALUES ('$newsTitle','$content','uploads/newsImg/$newfilename')";
+    //update the display position
+    $sql = "UPDATE news
+        SET display_order = display_order + 1
+        WHERE display_order IN (1, 2, 3)";
+    mysqli_query($conn, $sql);
+
+    $sql = "UPDATE news_traditional_chinese
+        SET display_order = display_order + 1
+        WHERE display_order IN (1, 2, 3)";
+    mysqli_query($conn, $sql);
+
+
+    $sql = "INSERT INTO news (title,content,imgPath,display_order) VALUES ('$newsTitle','$content','uploads/newsImg/$newfilename','$newsDisplayOrderInadd')";
     mysqli_query($conn, $sql);
     $englishNewsid = mysqli_insert_id($conn);
 
-    $sql = "INSERT INTO news_traditional_chinese (title,content,imgPath,news_english_id) VALUES ('$newsTitleChinese','$contentChinese','uploads/newsImg/$newfilename','$englishNewsid')";
+    $sql = "INSERT INTO news_traditional_chinese (title,content,imgPath,news_english_id,display_order) VALUES ('$newsTitleChinese','$contentChinese','uploads/newsImg/$newfilename','$englishNewsid','$newsDisplayOrderInadd')";
     mysqli_query($conn, $sql);
   
-
-    echo "<script>alert('Create Successfully');window.location.href='../news.php';</script>";
+    header('Location:../news.php');
+    //echo "<script>alert('Create Successfully');window.location.href='../news.php';</script>";
     mysqli_close($conn);
   } else {
     echo '<script language="javascript">alert("failed to upload");window.location.replace("../news.php")</script>';
@@ -85,13 +98,23 @@ if ($uploadOk == 0) {
 }else{
   if($_SERVER["REQUEST_METHOD"] == "POST"){
 
-    $sql = "INSERT INTO news (title,content,imgPath) VALUES ('$newsTitle','$content','uploads/newsImg/default.jpg')";
+    $sql = "UPDATE news
+    SET display_order = display_order + 1
+    WHERE display_order IN (1, 2, 3)";
+    mysqli_query($conn, $sql);
+
+    $sql = "UPDATE news_traditional_chinese
+        SET display_order = display_order + 1
+        WHERE display_order IN (1, 2, 3)";
+    mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO news (title,content,imgPath,display_order) VALUES ('$newsTitle','$content','uploads/newsImg/default.jpg','$newsDisplayOrderInadd')";
     mysqli_query($conn, $sql);
     $englishNewsid = mysqli_insert_id($conn);
 
-    $sql = "INSERT INTO news_traditional_chinese (title,content,imgPath,news_english_id) VALUES ('$newsTitleChinese','$contentChinese','uploads/newsImg/default.jpg','$englishNewsid')";
+    $sql = "INSERT INTO news_traditional_chinese (title,content,imgPath,news_english_id,display_order) VALUES ('$newsTitleChinese','$contentChinese','uploads/newsImg/default.jpg','$englishNewsid','$newsDisplayOrderInadd')";
     mysqli_query($conn, $sql);
-
+    header('Location:../news.php');
     //echo "<script>alert('Create Successfully');window.location.href='../news.php';</script>";
     mysqli_close($conn);
 }

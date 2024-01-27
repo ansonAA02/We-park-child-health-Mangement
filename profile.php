@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>WePark</title>
-
+  <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
   <?php
   include 'non-function/library_css.php';
   ?>
@@ -85,9 +85,10 @@
     "Email Address"=>"Email Address",
     "Phone"=>"Phone",
     "Save Change"=>"Save Change",
+    "organization"=>"Organization",
 
     //Change password
-    "Change Password"=>"Change Passowrd",
+    "Change Password"=>"Change Password",
     "Password"=>"Password",
     "Confirm Password" =>"Confirm Password",
 
@@ -98,11 +99,18 @@
     "First Name"=>"First Name",
     "Last Name"=>"Last Name",
     "Age"=>"Age",
-    "Gender"=>"Gender:",
+    "Gender"=>"Gender",
     "Male"=>"Male",
     "Female"=>"Female",
+    "male"=>"male",
+    "female"=>"female",
     "Special Need"=>"Special Need",
-    "Close"=>"Close"
+    "Close"=>"Close",
+
+    //modify children
+    "Modify Children"=>"Modify Children Detail",
+    "Name" =>"Name",
+    "Modify" => "Modify"
   );
 
   $pageChinese = array(
@@ -128,12 +136,17 @@
     "First Name" =>"名字",
     "Last Name" =>"姓氏",
     "Age" =>"年齡",
-    "Gender" => "性別:",
+    "Gender" => "性別",
     "Male" => "男性",
     "Female" => "女性",
+    "male"=>"男性",
+    "female"=>"女性",
     "Special Need" => "特殊需求",
-    "Close" => "關閉"
-
+    "Close" => "關閉",
+    //modify children
+    "Modify Children"=>"更改兒童信息",
+    "Name" =>"名字",
+    "Modify" => "更改"
   );
 
   $pageLanguage = $pageChinese;
@@ -308,20 +321,49 @@
 
               <ul class="nav nav-tabs nav-tabs-bordered" >
                 <li class="nav-item" id="fix_tag">
-                  <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#profile-overview" id="fix_tag"><?php echo $pageLanguage['Account Settings'];?></button>
+                  <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#profile-overview" id="fix_tag"  onclick="setCookieFromNavLink(this)"><?php echo $pageLanguage['Account Settings'];?></button>
                 </li>
                 <li class="nav-item" id="fix_tag">
-                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-change-password" id="fix_tag"><?php echo $pageLanguage['Change Password'];?></button>
+                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-change-password" id="fix_tag"  onclick="setCookieFromNavLink(this)"><?php echo $pageLanguage['Change Password'];?></button>
                 </li>
                 <li class="nav-item"  id="fix_tag">
                   <?php
                   if ($type == "public_user") {
-                    echo '<button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-edit" id="fix_tag">' . $pageLanguage['Add Child'] . '</button>';
+                    echo '<button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-edit" id="fix_tag"  onclick="setCookieFromNavLink(this)">' . $pageLanguage['Add Child'] . '</button>';
                   }
                   ?>
                 </li>
               </ul>
+              <script>
+                 document.addEventListener('DOMContentLoaded', function() {
+                  console.log('DOMContentLoaded event triggered');
+                  var targetId = getCookie('tabBar');
+                  if (targetId) {
+                    var button = document.querySelector('[data-bs-target="' + targetId + '"]');
+                    if (button) {
+                      button.click();
+                    }
+                  }
+                });
+                function getCookie(name) {
+                  var nameEQ = name + "=";
+                  var ca = document.cookie.split(';');
+                  for (var i = 0; i < ca.length; i++) {
+                    var c = ca[i];
+                    while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+                  }
+                  return null;
+                }
 
+                  function setCookieFromNavLink(navLink) {
+                    var targetId = navLink.getAttribute('data-bs-target');
+                    document.cookie = 'tabBar=' + targetId + '; expires=' + new Date(new Date().getTime() + 24 * 60 * 60 * 1000).toUTCString() + '; path=/';
+
+                    console.log('Cookie set with name: tabBar, value:', targetId);
+                  }
+
+              </script>
               <!-- Account Setting -->
                 </br><div class="tab-content pt-2">
 
@@ -376,33 +418,129 @@
                 </div>
 
                 <!-- End Account Setting -->
+                <script>
+                   $(document).ready(function() {
+                    $(".modify").click(function() {
+                          //console.log($(this).attr('name'));          
+                          newsId = $(this).val();
+                          $.ajax({
+                              url: "./function/getEditChildrenDetail.php?childrenId=" + newsId,
+                              method: "GET",
+                              dataType: "json",
+                              success: function(res) {
+                                  console.log(res);
+                                  $('input').val("");
+                                  $('#first_name2').val(res[0].firstName);
+                                  $('#last_name2').val(res[0].lastName);
+                                  $('#age2').val(res[0].age);
+                                  //$('#male').val(res[0].display_order);
+                                  $('#gender2').val(res[0].gender);
+                                  //res[0].gender=="male"? $("#male2").prop("checked", true): $("#female2").prop("checked", true);;
+                                  $('#specialNeed2').val(res[0].specialNeed);
+                                  $('#childrenID').val(res[0].id);
 
-                <!-- Add Child -->
+                              },
+                              error: function(err) {
+                                  console.log(err);
+                              },
+                          });
+                      });
+                   });
+                </script>
+                <!-- Add Child and modify -->
                 <div class="tab-pane fade profile-edit pt-3" id="profile-edit">
 
                   <h5 class="card-title"><?php echo $pageLanguage['Add Childs'];?></h5>
                   <div class="form-group mb-5">
-                    <select multiple class="form-control" id="exampleFormControlSelect2">
-                      <?php
-                      include "function/conn.php";
-                      session_start();
-                      $email = $_SESSION['email'];
-                      $sql = "SELECT * FROM `children` WHERE email='$email'";
-                      $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
-                      while ($rc = mysqli_fetch_assoc($rs)) {
-                        $children = $rc['firstName'];
-                        $children_id = $rc['id'];
-                        //echo "<script>alert('$children');</script>";
-                        echo "<option disabled='disabled' value='$children_id'>$children</option>";
-                      }
-                      ?>
-                    </select>
-                  </div>
-                  <div class="text-center">
-                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#verticalycentered">
+                  <div style="text-align: right;">
+                    <button type="button" class="btn btn-primary " data-bs-toggle="modal" data-bs-target="#verticalycentered">
                     <?php echo $pageLanguage['Add Child'];?>
                     </button>
                   </div>
+                  <table class='table'>
+                    <tr>
+                      <th><?php echo $pageLanguage['Name'];?></th>
+                      <th><?php echo $pageLanguage['Age'];?></th>
+                      <th><?php echo $pageLanguage['Gender'];?></th>
+                      <th><?php echo $pageLanguage['Special Need'];?></th>
+                      <th><?php echo $pageLanguage['Modify'];?></th>
+                    </tr>
+                      <?php
+                      include "function/conn.php";
+                     
+                      $email = $_SESSION['email'];
+                      $sql = "SELECT * FROM `children` WHERE email='$email' ORDER BY creationTime DESC";
+                      $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
+                      while ($rc = mysqli_fetch_assoc($rs)) {
+                        echo "<tr><td>$rc[lastName] $rc[firstName]</td>
+                              <td>$rc[age]</td>
+                              <td>{$pageLanguage[$rc['gender']]}</td>
+                              <td>$rc[specialNeed]</td>";
+                        echo "<td><button type='button' value=$rc[id] class='modify btn btn-primary' data-bs-toggle='modal' data-bs-target='#modifyChildren'>$pageLanguage[Modify]</button></td>
+                        </tr>";
+                    }
+                    
+                      ?>
+                    </table>
+                  </div>
+
+                  <!--Modify Children-->
+                  <div class="modal fade" id="modifyChildren" tabindex="-1">
+                  <div class="modal-dialog modal-dialog-centered">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title"><?php echo $pageLanguage['Modify Children'];?></h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        
+                        <div class="modal-body">
+                          <form action="./function/handleUpdateChild.php" method="POST">
+                          <input type="hidden" id="childrenID" name="childrenID"/>
+                            <div class="modal-body">
+
+                              <div class="form-group mb-3">
+                                <label><?php echo $pageLanguage['First Name'];?></label>
+                                <input type="text" class="form-control" id="first_name2" name="first_name" placeholder="<?php echo $pageLanguage['First Name'];?>" required>
+                              </div>
+
+                              <div class="form-group mb-3">
+                                <label><?php echo $pageLanguage['Last Name'];?></label>
+                                <input type="text" class="form-control" id="last_name2" name="last_name" placeholder="<?php echo $pageLanguage['Last Name'];?>" required>
+                              </div>
+
+                              <div class="form-group mb-3">
+                                <label><?php echo $pageLanguage['Age'];?></label>
+                                <input type="number" class="form-control" id="age2" name="age" placeholder="<?php echo $pageLanguage['Age'];?>" min="2" required>
+                              </div>
+
+                              <div class="form-group mb-3">
+                                <label><?php echo $pageLanguage['Gender'];?> </label>
+                                <div>
+                                <select class="form-select" style="width:150px;"name="gender" id="gender2">
+                                    <option value="male"><?php echo $pageLanguage['Male'];?></option>
+                                    <option value="female"><?php echo $pageLanguage['Female'];?></option>
+                                </select>
+                                </div>
+                              </div>
+
+                              <div class="form-group">
+                                <label for="specialNeed"><?php echo $pageLanguage['Special Need'];?></label>
+                                <textarea id="specialNeed2" class="form-control" name="specialNeed" cols="40" rows="5"></textarea>
+                              </div>
+
+                            </div>
+
+                        </div>
+                        <div class="modal-footer">
+                          <button class="btn btn-primary" type="submit"><?php echo $pageLanguage['Modify Children'];?></button>
+                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?php echo $pageLanguage['Close'];?></button>
+                        </div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                  
 
                   <div class="modal fade" id="verticalycentered" tabindex="-1">
                     <div class="modal-dialog modal-dialog-centered">
@@ -433,13 +571,11 @@
                               <div class="form-group mb-3">
                                 <label><?php echo $pageLanguage['Gender'];?> </label>
                                 <div>
-                                  <label>
-                                    <input type="radio" name="gender" id="male" value="male" required> <?php echo $pageLanguage['Male'];?>
-                                    &nbsp &nbsp
-                                  </label>
-                                  <label>
-                                    <input type="radio" name="gender" id="female" value="female" required> <?php echo $pageLanguage['Female'];?>
-                                  </label>
+                                <select class="form-select" style="width:150px;"name="gender" id="gender2">
+                                    <option value="male"><?php echo $pageLanguage['Male'];?></option>
+                                    <option value="female"><?php echo $pageLanguage['Female'];?></option>
+                                </select>
+
                                 </div>
                               </div>
 

@@ -29,12 +29,21 @@
 <script>
   function googleTranslateElementInit() {
     new google.translate.TranslateElement({
-      pageLanguage: 'en',
+      pageLanguage2: 'en',
       layout: google.translate.TranslateElement.InlineLayout.SIMPLE
     }, 'google_translate_element');
   }
 </script>
 <script>
+	window.onload = function() {
+	var currentURL = window.location.href;
+	var urlObject = new URL(currentURL);
+	var pathname = urlObject.pathname;
+	var fileName = pathname.split('/').pop();
+	document.getElementById('changeChinese').value = fileName;
+	document.getElementById('changeEnglish').value = fileName;
+	console.log('Current file name:', fileName);
+	}
 $(document).ready(function() {
 $('.language').on('click', function() {
     var selectedLanguage = $(this).data('lang');
@@ -45,6 +54,53 @@ $('.language').on('click', function() {
 </script>
 
 <?php
+$pageEnglish2 = array(
+	"My Profile" =>"My Profile",
+	"Need Help"=>"Need Help?",
+	"Sign Out"=>"Sign Out",
+	"public_user"=>"public user",
+
+	"Booking"=>"Booking",
+	"Check Booking Record & Payment"=>"Check Booking Record & Payment",
+	"Modify Profile"=>"Modify Profile",
+	"Comment & Rating"=>"Comment & Rating",
+	"Add child"=>"Add child",
+	"Close"=>"Close",
+	"Userguide"=>"User guide",
+	"Login"=>"Login",
+	"organization"=>"Organization",
+	"Check Booking Record"=>"Check Booking Record",
+	"Payment"=>"Payment"
+);
+
+$pageTraditionalChinese2 = array(
+	"My Profile" => "我的個人檔案",
+	"Need Help" => "需要幫助",
+	"Sign Out" => "登出",
+	"public_user" => "公眾用戶",
+
+	"Booking" => "預約",
+	"Check Booking Record & Payment" => "查看預訂記錄和支付",
+	"Modify Profile" => "修改個人檔案",
+	"Comment & Rating" => "評論與評分",
+	"Add child" => "新增孩童",
+	"Close" => "關閉",
+	"Userguide"=>"用戶指南",
+	"Login"=>"登入",
+	"organization"=>"組織",
+	"Check Booking Record"=>"查看預約記錄",
+	"Payment"=>"付款"
+
+
+  );
+
+  $pageLanguage2 = $pageEnglish2;
+  if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
+	  $pageLanguage2 = $pageEnglish2;
+  }else  if(isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
+	  $pageLanguage2 = $pageTraditionalChinese2;
+  }
+  
 echo '
 		<header id="header" class="header fixed-top d-flex align-items-center">
 	
@@ -68,10 +124,12 @@ echo '
 				echo "<div style=display:flex;>
 				<div><form id=chinese  action='function/handleLanguageSession.php' method=post>
 				<input type=hidden name=language value=Chinese>
+				<input type=hidden id=changeChinese name=fileName>
 				<span class=language data-lang=chinese>中</span>
 				<span></form>  |</div> 
 				<div><form id=english  action='function/handleLanguageSession.php' method=post>
 				<input type=hidden name=language value=English>
+				<input type=hidden id=changeEnglish name=fileName>
 				<span class=language data-lang=english>English</span>
 				<span></form></div>
 				</div>";
@@ -105,7 +163,7 @@ if (isset($_SESSION['email'])) {
 					  ';
 		echo "<h6>" . $_SESSION['name'] . "</h6>";
 		echo "<span>"
-			. $_SESSION['type'] .
+			. $pageLanguage2[$_SESSION['type']] .
 			"</span>";
 		echo '</li>
 					  <li>
@@ -115,7 +173,7 @@ if (isset($_SESSION['email'])) {
 					  <li>
 					  <a class="dropdown-item d-flex align-items-center" href="profile.php">
 					  <i class="bi bi-person"></i>
-						  <span>My Profile</span>
+						  <span>'.$pageLanguage2['My Profile'].'</span>
 						</a>
 					  </li>
 		  
@@ -130,7 +188,7 @@ if (isset($_SESSION['email'])) {
 					  <li>
 						<a class="dropdown-item d-flex align-items-center" href="#" data-bs-toggle="modal" data-bs-target="#modalDialogScrollable">
 						  <i class="bi bi-question-circle"></i>
-						  <span>Need Help?</span>
+						  <span>'.$pageLanguage2['Need Help'].'</span>
 						</a>
 					  </li>
 					  <li>
@@ -140,7 +198,7 @@ if (isset($_SESSION['email'])) {
 					  <li>
 						<a class="dropdown-item d-flex align-items-center" href="function/logout.php">
 						  <i class="bi bi-box-arrow-right"></i>
-						  <span>Sign Out</span>
+						  <span>'.$pageLanguage2['Sign Out'].'</span>
 						  
 						</a>
 					  </li>
@@ -154,7 +212,7 @@ if (isset($_SESSION['email'])) {
 		echo ' <nav class="header-nav ms-auto">
 				<ul class="d-flex align-items-center">
 				  <li class="nav-item dropdown pe-3">
-					<a class="btn" href="login.php">Login</a>
+					<a class="btn" href="login.php">'.$pageLanguage2['Login'].'</a>
 				  </li>
 				</ul>
 			  </nav>';
@@ -163,7 +221,7 @@ if (isset($_SESSION['email'])) {
 	echo ' <nav class="header-nav ms-auto">
 		  <ul class="d-flex align-items-center">
 			<li class="nav-item dropdown pe-3">
-			  <a class="btn" href="login.php">Login</a>
+			  <a class="btn" href="login.php">'.$pageLanguage2['Login'].'</a>
 			</li>
 		  </ul>
 		</nav>';
@@ -176,30 +234,30 @@ echo '<div class="modal fade" id="modalDialogScrollable" tabindex="-1" aria-hidd
 			<div class="modal-dialog modal-dialog-scrollable" style="min-width: 80%;">
 			  <div class="modal-content">
 				<div class="modal-header">
-				  <h5 class="modal-title">User guide</h5>
+				  <h5 class="modal-title">'.$pageLanguage2['Userguide'].'</h5>
 				  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 				</div></br>
 				
 					<!-- Default Tabs -->
 					<ul class="nav nav-tabs d-flex" id="myTab" role="tablist">
 					<li class="nav-item flex-fill" role="presentation">
-						<button class="nav-link w-100 active" id="booking-tab" data-bs-toggle="tab" data-bs-target="#booking" type="button" role="tab" aria-controls="booking" aria-selected="true">Booking</button>
+						<button class="nav-link w-100 active" id="booking-tab" data-bs-toggle="tab" data-bs-target="#booking" type="button" role="tab" aria-controls="booking" aria-selected="true">'.$pageLanguage2['Booking'].'</button>
 					</li>
 					<li class="nav-item flex-fill" role="presentation">
-						<button class="nav-link w-100" id="checkRecord-tab" data-bs-toggle="tab" data-bs-target="#checkRecord" type="button" role="tab" aria-controls="checkRecord" aria-selected="false" tabindex="-1">Check Booking Record & Payment</button>
+						<button class="nav-link w-100" id="checkRecord-tab" data-bs-toggle="tab" data-bs-target="#checkRecord" type="button" role="tab" aria-controls="checkRecord" aria-selected="false" tabindex="-1">'.$pageLanguage2['Check Booking Record & Payment'].'</button>
 					</li>
 					<li class="nav-item flex-fill" role="presentation">
-						<button class="nav-link w-100" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="false" tabindex="-1">Modify Profile</button>
+						<button class="nav-link w-100" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="false" tabindex="-1">'.$pageLanguage2['Modify Profile'].'</button>
 					</li>
 					<li class="nav-item flex-fill" role="presentation">
-					<button class="nav-link w-100" id="comment-tab" data-bs-toggle="tab" data-bs-target="#comment" type="button" role="tab" aria-controls="comment" aria-selected="false" tabindex="-1">Comment & Rating</button>
+					<button class="nav-link w-100" id="comment-tab" data-bs-toggle="tab" data-bs-target="#comment" type="button" role="tab" aria-controls="comment" aria-selected="false" tabindex="-1">'.$pageLanguage2['Comment & Rating'].'</button>
 					</li>
 					';
 
 if ($type == "public_user") {
 	echo
 		' <li class="nav-item flex-fill" role="presentation">
-											<button class="nav-link w-100" id="addchild-tab" data-bs-toggle="tab" data-bs-target="#addchild" type="button" role="tab" aria-controls="addchild" aria-selected="false" tabindex="-1">Add child</button>
+											<button class="nav-link w-100" id="addchild-tab" data-bs-toggle="tab" data-bs-target="#addchild" type="button" role="tab" aria-controls="addchild" aria-selected="false" tabindex="-1">'.$pageLanguage2['Add child'].'</button>
 											</li>
 											';
 }
@@ -230,7 +288,7 @@ echo ' </div>
 					  <div class="accordion-item">
 						  <h2 class="accordion-header" id="headingOne">
 							  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-								  Check Booking Record
+								  '.$pageLanguage2['Check Booking Record'].'
 							  </button>
 						  </h2>
 						  <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample" style="">
@@ -244,7 +302,7 @@ echo ' </div>
 					  <div class="accordion-item">
 						  <h2 class="accordion-header" id="headingTwo">
 							  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-								  Payment
+							  '.$pageLanguage2['Payment'].'
 							  </button>
 						  </h2>
 						  <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample" style="">
@@ -273,7 +331,7 @@ echo ' </div>
 
 echo '</div>	
 				<div class="modal-footer">
-				  	<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+				  	<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">'.$pageLanguage2['Close'].'</button>
 				</div>
 			  </div>
 			</div>
