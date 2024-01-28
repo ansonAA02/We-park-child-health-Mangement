@@ -23,25 +23,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     function mail_setting()
     {
         $mail = new PHPMailer(true);
-        $mail->SMTPDebug = 4;
-
         $mail->IsSMTP();
-        $mail->Host = 'smtp.vtc.edu.hk';
-
-        $mail->SMTPAuth = true;
-
-        $mail->Username = 'wepark@vtc.edu.hk';
-
-        $mail->Password = 'Heidi@753';
-
-        $mail->SMTPSecure = false;
-        $mail->Port = '36';
-
-
+        $mail->Host = 'smtp.gmail.com';
         $mail->isHTML(true);
-
-
-        $mail->setFrom('wepark@vtc.edu.hk');
+        $mail->SMTPAuth = true;
+        $mail->Username = 'program114105.4915m.test@gmail.com';
+        $mail->Password = 'albqpowclifuhfam';
+        $mail->SMTPSecure = 'ssl';
+        $mail->Port = '465';
+        $mail->setFrom('program114105.4915m.test@gmail.com');
         $mail->CharSet = "GB2312"; //utf-8;
         $mail->headers = "Content-type: text/plain; charset=utf-8\r\n";
         return $mail;
@@ -61,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $mail->addAddress($school_mail, "applicant");
 
             $fileContent = file_get_contents("../staff/function/VerifyEmailContent.txt");
-            $body = "<pre>" . htmlspecialchars($fileContent) . "<b>" . $code . "</b>" . "</pre>";
+            $body = "<pre>" . htmlspecialchars_decode(htmlspecialchars($fileContent)) . "<b>" . $code . "</b>" . "</pre>";
 
             /*if ($fileContent === false) {
                 // 处理文件读取错误

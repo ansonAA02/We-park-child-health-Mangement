@@ -7,6 +7,7 @@
     <title>WePark</title>
     <script src="form_validation.js"></script>
 
+
     <?php
     include "non-function/library_css.php"
         ?>
@@ -90,7 +91,16 @@
         'please input date' =>"Please enter date",
         'please enter a start time before the end time'=>'Please enter a start time before the end time',
         'Please enter an end time that is later than the start time'=>'Please enter an end time that is later than the start time',
-        'please enter valid number of people'=>"Please enter valid number of people"
+        'please enter valid number of people'=>"Please enter valid number of people",
+
+        "submitted" =>"submitted", 
+        "approved"=>"approved",
+        "rejected"=>"rejected",
+        "cancelled"=>"cancelled",
+        
+        "c"=>"Communication Training",
+        "t"=>"Teacher Training",
+        "p"=>"Parent Training"
     );
         
 
@@ -145,8 +155,16 @@
         'please input date' =>"請輸入日期",
         'please enter a start time before the end time'=>'請輸入早於結束時間的開始時間',
         'Please enter an end time that is later than the start time'=>'請輸入晚於開始時間的結束時間',
-        'please enter valid number of people'=>"請輸入有效人數"
+        'please enter valid number of people'=>"請輸入有效人數",
 
+        "submitted" =>"已提交", 
+        "approved"=>"已認證",
+        "rejected"=>"已拒絕",
+        "cancelled"=>"已取消",
+
+        "c"=>"本地社區及海外交流",
+        "t"=>"老師培訓",
+        "p"=>"家長培訓"
     );
     
     $pageEnglish =array(
@@ -421,6 +439,7 @@
 
         }
     </style>
+    
     <script>
         $(document).ready(function () {
             var formType;
@@ -437,18 +456,26 @@
                 });
             });
 
-            /*$(".updateForm").on('click', function () {
-                $("body").addClass("no-scroll");
+            $(".updateForm").on('click', function () {
+                var form = $(this).closest('form')[0];
+
+                if (form.checkValidity()) {
+                    console.log('yes');
+                    $("body").addClass("no-scroll");
              
                 
-                $(".overlay").css('display', 'none');
-                var overlay = $("#loading-overlay");
-                overlay.css("display", "block");
+                    $(".overlay").css('display', 'none');
+                    var overlay = $("#loading-overlay");
+                    overlay.css("display", "block");
 
-                overlay.click(function (event) {
-                    event.stopPropagation();
-                });
-            });*/
+                    overlay.click(function (event) {
+                        event.stopPropagation();
+                    });
+                } else {
+                    
+                    console.log('no');
+                }
+            });
 
             $(".overlay").click(function () {
                 $("#" + formType).css('display', 'none');
@@ -650,6 +677,26 @@
                     } else {
                         var DetailLan = ["Detail","詳情"];
                         var CancelLan = ["Cancel","取消"];
+                        var tableStatusEnglish = {
+                                                        "submitted": "submitted",
+                                                        "approved": "approved",
+                                                        "rejected": "rejected",
+                                                        "cancelled": "cancelled",
+                                                        "c" :"Communication Training",
+                                                        "t":"Teacher Training",
+                                                        "p":"Parent Training"
+                                                    };
+                        var tableStatusChinese = {
+                                                        "submitted": "已提交",
+                                                        "approved": "已認證",
+                                                        "rejected": "已拒絕",
+                                                        "cancelled": "已取消",
+                                                        "c" :"社區及海外交流",
+                                                        "t":"老師培訓",
+                                                        "p":"家長培訓"
+                                                    };
+                        var statusTranslations = tableStatusEnglish;
+
                         var detail=DetailLan[0];
                         var cancel = CancelLan[0];
                         var lan=document.getElementById('languageControl').getAttribute('data-lang');
@@ -662,7 +709,9 @@
                             "<th class=sortingPointer scope='col'  data-column=application_status>Application Status</th>" +
                             "<th >Detail</th><th >Cancel</th></tr>");
                             detail=DetailLan[0];
-                        cancel = CancelLan[0];
+                            cancel = CancelLan[0];
+                            statusTranslations = tableStatusEnglish;
+
                         }else{
                             $("#formRecord").append("<tr><th class=sortingPointer scope='col' data-column=training_application_id>申請編碼</th>" +
                             "<th class=sortingPointer scope='col' data-column=training_type >訓練類型</th>" +
@@ -672,19 +721,20 @@
                             "<th class=sortingPointer scope='col'  data-column=application_status>申請狀態</th>" +
                             "<th >詳情</th><th >取消</th></tr>");
                             detail=DetailLan[1];
-                        cancel = CancelLan[1];
+                            cancel = CancelLan[1];
+                            statusTranslations =tableStatusChinese;
+
                         }
 
                         $.each(data, function (index, row) {
                             var newRow = "<tr>";
                             newRow += "<td><b>" + row.training_application_id + "</b></td>";
-                            newRow += "<td>" + (row.training_type ? row.training_type : '') + "</td>";
+                            newRow += "<td>" + (statusTranslations[row.training_type] ? statusTranslations[row.training_type] : '') + "</td>";
                             newRow += "<td>" + (row.school_name ? row.school_name : '') + "</td>";
 
                             newRow += "<td>" + (row.contact_person ? row.contact_person : '') + "</td>";
                             newRow += "<td>" + (row.contact_phone ? row.contact_phone : '') + "</td>";
-                            newRow += "<td>" + (row.application_status ? row.application_status : '') + "</td>";
-                            newRow += "<td><form></form><button class='viewDetail' value='" + (row.training_application_id ? row.training_application_id : '') + "' style='background-color: #6efd88;background-color: rgb(13, 110, 253); color: #fff; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;'>"+detail+"</button></td>";
+                            newRow += "<td>" + (statusTranslations[row.application_status] ? statusTranslations[row.application_status] : '') + "</td>";                            newRow += "<td><form></form><button class='viewDetail' value='" + (row.training_application_id ? row.training_application_id : '') + "' style='background-color: #6efd88;background-color: rgb(13, 110, 253); color: #fff; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;'>"+detail+"</button></td>";
                             if (row.application_status == "submitted") {
                                 var idWithoutEncoding = row.training_application_id; // 不使用 encodeURIComponent
                                 newRow += "<td>";
@@ -830,11 +880,11 @@
                                             $encoded_id = json_encode($id);
                                             echo "<tr>";
                                             echo "<td style='vertical-align: middle; height: 80px;'><b>" . $id . "</b></td>";
-                                            echo "<td style='vertical-align: middle;'>" . $row['training_type'] . "</td>";
+                                            echo "<td style='vertical-align: middle;'>" . $formLanguage[$row['training_type']] . "</td>";
                                             echo "<td style='vertical-align: middle;'>" . $row['school_name'] . "</td>";
                                             echo "<td style='vertical-align: middle;'>" . $row['contact_person'] . "</td>";
                                             echo "<td style='vertical-align: middle;'>" . $row['contact_phone'] . "</td>";
-                                            echo "<td style='vertical-align: middle;'>" . $row['application_status'] . "</td>";
+                                            echo "<td style='vertical-align: middle;'>" . $formLanguage[$row['application_status']] . "</td>";
                                             echo "<td style='vertical-align: middle;'><form></form><button class='viewDetail' value=" . $encoded_id . "> $pageLanguage[Detail]</button></td>";
 
 

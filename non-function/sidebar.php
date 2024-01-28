@@ -6,16 +6,18 @@ $barLanguageEnglish = array(
     "BookingRecord" => "Booking Record",
     "Rating" => "Rating",
     "MyForm" => "Training & Communication"
+
 );
 
 $barLanguageChinese = array(
-
     "Dashboard" => "儀表板",
     "News" => "消息",
     "Booking" => "預約",
     "BookingRecord" => "預約記錄",
     "Rating" => "評分",
     "MyForm" => "培訓及交流申請"
+
+    
 );
 
 if (!isset($_SESSION['Language'])) {

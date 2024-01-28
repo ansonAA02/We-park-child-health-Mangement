@@ -3,12 +3,30 @@
 		background-color: #81C443;
 		margin: 10px;
 		border-radius: 10px;
-		width: 150px;
 		text-align: center;
+		padding:10px;
 	}
 
 	.language{
 		cursor: pointer;
+	}
+	.mini{
+			display:flex;
+			list-style:none;
+			margin: 10px;
+	}
+
+	.oneMenu{
+		background-color: #81C443;
+		margin: 10px;
+		border-radius: 10px;
+		text-align: center;
+		padding:10px;
+		list-style:none;
+		color:white;
+		display:none;
+		cursor: pointer;
+
 	}
 
 	/* For screens with a maximum width of 1599px */
@@ -23,6 +41,25 @@
 		li {
 			width: auto;
 		}
+	}
+
+	@media (max-width: 1500px) {
+		.barStyle {
+			
+		}
+
+		.mini{
+			display:none;
+			list-style:none;
+			
+		}
+		.oneMenu{
+	
+		display:block;
+		
+	}
+
+
 	}
 </style>
 <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
@@ -70,7 +107,14 @@ $pageEnglish2 = array(
 	"Login"=>"Login",
 	"organization"=>"Organization",
 	"Check Booking Record"=>"Check Booking Record",
-	"Payment"=>"Payment"
+	"Payment"=>"Payment",
+
+	"Training Application"=>"Training Application",
+	
+    "Children's experience"=>"Children's experience",
+    "Teacher Training"=>"Teacher Training",
+    "Parent Training"=>"Parent Training",
+    "Local community and overseas exchange"=>"Local community and overseas exchange"
 );
 
 $pageTraditionalChinese2 = array(
@@ -89,7 +133,15 @@ $pageTraditionalChinese2 = array(
 	"Login"=>"登入",
 	"organization"=>"組織",
 	"Check Booking Record"=>"查看預約記錄",
-	"Payment"=>"付款"
+	"Payment"=>"付款",
+
+	"Training Application"=>"訓練申請",
+
+
+	"Children's experience"=>"兒童體驗",
+    "Teacher Training"=>"老師培訓",
+    "Parent Training"=>"家長培訓",
+    "Local community and overseas exchange"=>"本地社區及海外交流"
 
 
   );
@@ -112,14 +164,19 @@ echo '
 		  </a>  
 		</div><!-- End Logo -->
 		<!-- NEW -->
-          <ul style="display:flex; list-style:none; margin: 10px;">
-            <li id="bar" class="barStyle" style="background-color: #00BBFF;"><a href="childrens_experience_form.html" style="color: white;">兒童體驗</a></li>
-            <li id="bar" class="barStyle"><a href="teacher_training_form.php" style="color: white;">老師培訓</a> </li>
-            <li id="bar" class="barStyle"><a href="parent_training_form.php" style="color: white;">家長培訓</a></li>
-            <li id="bar" class="barStyle"><a href="communication_application_form.php" style="color:white;">本地社區及海外交流</a></li>
+			<ul class="oneMenu">
+			<li id="bar">'.$pageLanguage2["Training Application"].'</li>
+			</ul>
+          <ul class="mini">
+            <li id="bar" class="barStyle" style="background-color: #00BBFF;"><a href="childrenExperience.php" style="color: white;">'.$pageLanguage2["Children's experience"].'</a></li>
+            <li id="bar" class="barStyle"><a href="teacher_training_form.php" style="color: white;">'.$pageLanguage2["Teacher Training"].'</a> </li>
+            <li id="bar" class="barStyle"><a href="parent_training_form.php" style="color: white;">'.$pageLanguage2["Parent Training"].'</a></li>
+            <li id="bar" class="barStyle"><a href="communication_application_form.php" style="color:white;">'.$pageLanguage2["Local community and overseas exchange"].'</a></li>
             <!-- 添加其他导航链接 -->
           </ul>  
     <!-- NEW --> ';
+
+	
 
 				echo "<div style=display:flex;>
 				<div><form id=chinese  action='function/handleLanguageSession.php' method=post>
