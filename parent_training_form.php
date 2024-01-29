@@ -330,7 +330,7 @@
                     <input type="text" class="form-control" name="verification_code" id="verification_code"
                       placeholder="<?php echo $formLanguage['Verification code'];?>" required>
                       <div id="verificaiton-invalid-feedback">
-                    
+                      
                       </div>
                   </div>
 

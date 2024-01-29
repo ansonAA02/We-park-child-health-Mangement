@@ -35,7 +35,9 @@
   $_SESSION['ApllicationFormSorting'] = ["training_application_id", "DESC"];
   $orderByColumn = isset($_SESSION['ApllicationFormSorting'][0]) ? $_SESSION['ApllicationFormSorting'][0] : ''; // 檢查並獲取排序的欄位名稱
   $orderByDirection = isset($_SESSION['ApllicationFormSorting'][1]) ? $_SESSION['ApllicationFormSorting'][1] : ''; // 檢查並獲取排序的方向
-  
+  $trainingTypeTranslate = array( "c"=>"Communication Training",
+  "t"=>"Teacher Training",
+  "p"=>"Parent Training");
   ?>
   <style>
     /* 创建包装整个表格的 div */
@@ -189,7 +191,7 @@
       width: 100%;
       height: 100%;
       background-color: rgba(0, 0, 0, 0.5);
-      z-index: 9999;
+      z-index: 10002;
       display: none;
     }
 
@@ -271,16 +273,25 @@
         });
       });
 
-      $(".updateForm").on('click',function () {
-        $("body").addClass("no-scroll");
-        $("#" + formType).css('display', 'none');
-        $(".overlay").css('display', 'none');
-        var overlay = $("#loading-overlay");
-        overlay.css("display", "block");
+      $(".updateForm").on('click', function () {
+        var form = $(this).closest('form')[0];
 
-        overlay.click(function (event) {
-          event.stopPropagation();
-        });
+        if (form.checkValidity()) {
+              console.log('yes');
+                    $("body").addClass("no-scroll");
+             
+                
+                    $(".overlay").css('display', 'none');
+                    var overlay = $("#loading-overlay");
+                    overlay.css("display", "block");
+
+                    overlay.click(function (event) {
+                        event.stopPropagation();
+                    });
+                } else {
+                    
+                    console.log('no');
+                }
       });
 
       $(".overlay").click(function () {
@@ -541,6 +552,12 @@
           if (data.length === 0 || Object.keys(data[0]).length === 0) {
 
           } else {
+
+            var tableStatusEnglish = {
+                                        "c" :"Communication Training",
+                                        "t":"Teacher Training",
+                                        "p":"Parent Training"
+                                      };
             $("#formRecord").append("<tr><th class=sortingPointer scope='col' data-column=training_application_id>Training Application ID</th>" +
               "<th class=sortingPointer scope='col' data-column=training_type >Training Type</th>" +
               "<th class=sortingPointer scope='col' data-column=school_name >School Name</th>" +
@@ -554,7 +571,7 @@
 
               var newRow = "<tr>";
               newRow += "<td><b>" + (row.training_application_id ? row.training_application_id : '') + "</td>";
-              newRow += "<td>" + (row.training_type ? row.training_type : '') + "</td>";
+              newRow += "<td>" + (tableStatusEnglish[row.training_type] ? tableStatusEnglish[row.training_type] : '') + "</td>";
               newRow += "<td>" + (row.school_name ? row.school_name : '') + "</td>";
               newRow += "<td>" + (row.school_mail ? row.school_mail : '') + "</td>";
               newRow += "<td>" + (row.contact_person ? row.contact_person : '') + "</td>";
@@ -723,7 +740,7 @@
                       echo "<tr>";
                       echo "<td style='vertical-align: middle;'><b>" . $row['training_application_id'] . "</b></td>";
 
-                      echo "<td style='vertical-align: middle;'>" . $row['training_type'] . "</td>";
+                      echo "<td style='vertical-align: middle;'>" . $trainingTypeTranslate[$row['training_type']] . "</td>";
                       echo "<td style='vertical-align: middle;'>" . $row['school_name'] . "</td>";
                       echo "<td style='vertical-align: middle;'>" . $row['school_mail'] . "</td>";
                       echo "<td style='vertical-align: middle;'>" . $row['contact_person'] . "</td>";
@@ -784,16 +801,12 @@
   <div id="editVerfyEmail" class="popup justify-content-center">
     <?php
    $fileContent = file_get_contents("function/VerifyEmailContent.txt");
-   $fileContent = "<pre>" . htmlspecialchars($fileContent);
+   $fileContent = htmlspecialchars_decode($fileContent);
     ?>
     <span class="close-btn-EditVerifyEmail close-addFoodbtn">&times</span>
     <h3>Edit Verify Email Content</h3>
     <form action="function/handleEditApplicationVerfyEmail.php" method="post">
-      <textarea rows="10" cols="100" name="emailContent">
-        <?php
-        echo $fileContent;
-        ?>
-        </textarea></br>
+      <textarea rows="10" cols="100" name="emailContent"><?php echo $fileContent;?></textarea></br>
       <button class="searchButton">Edit</button>
     </form>
 
