@@ -89,7 +89,7 @@
     "Disabled or Full"=>"不適用或已滿",
     "Booking"=>"預約",
     "Event Name"=>"活動名稱：",
-    "Reservable number of people"=>"可預訂人數：",
+    "Reservable number of people"=>"已預訂人數：",
     "Start Time"=>"開始時間",
     "End Time"=>"結束時間",
     "Price"=>"價格",
@@ -289,7 +289,7 @@
          var lan = "zh-tw";
          var myToday = "今天";
          var eventName="活動名: ";
-         var ReservableNumberOfPeople="可預約人數: ";
+         var ReservableNumberOfPeople="已預約人數: ";
          var noChoiceChoose="沒有可用選項";
       }else{
         var lan = "en";
