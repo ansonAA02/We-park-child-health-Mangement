@@ -139,9 +139,6 @@
          'number of people' =>'人數',
          'local school visits'=>'本地學校互訪',
          'visit domestic schools'=>'到訪國內學校',
-         'visit overseas schools'=>'到訪海外學校',
-         'real-time online communication with overseas or domestic game experts'=>'實時網上海外或國內遊戲專家交流',
- 
 
         'please input school name'=>"請輸入學校名稱",
         'incorrect email format' =>"電郵格式不正確",
@@ -329,7 +326,7 @@
                     <input type="text" class="form-control" name="verification_code" id="verification_code"
                       placeholder="<?php echo $formLanguage['Verification code'];?>" required>
                       <div id="verificaiton-invalid-feedback">
-                
+                      
                       </div>
                   </div>
 
