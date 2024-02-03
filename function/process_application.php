@@ -32,10 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $mail->SMTPSecure = 'ssl';
         $mail->Port = '465';
         $mail->setFrom('program114105.4915m.test@gmail.com');
-<<<<<<< HEAD
         $mail->FromName = 'WePark';
-=======
->>>>>>> 6089b00bbf879c280871721598fa0461a1b7fd7c
         $mail->CharSet = "GB2312"; //utf-8;
         $mail->headers = "Content-type: text/plain; charset=utf-8\r\n";
         return $mail;

@@ -168,13 +168,13 @@
                             if (confirm(`Feeback:${freeback} will be shown. Are you sure?`)) {
                                 showComment(rowCheckbox);
                             } else {
-                                rowCheckbox.checked = true;
+                                rowCheckbox.checked = false;
                             }
                         } else if (isShowFeedback === "T") {
                             if (confirm(`Feeback:${freeback} will be unshown. Are you sure?`)) {
                                 unShowComment(rowCheckbox);
                             } else {
-                                rowCheckbox.checked = false;
+                                rowCheckbox.checked = true;
                             }
                         }
                     })

@@ -103,9 +103,12 @@
                         <thead>
                           <th></th>
                           <th>Name</th>
+                       <!--   <th>Contact Phone</th>-->
+
                           <th>Age</th>
                           <th>Gender</th>
                           <th>Special Need</th>
+
                         </thead>
                         <tbody id="childrenData">
                           <td>CHAN Tsz Lok</td>
@@ -367,7 +370,10 @@
           dom_status = null;
           if (bookingStatus == "Rejected") {
             dom_status = "<a class='badge rounded-pill bg-danger text-white w-100'>Rejected</a>";
-          } else if (bookingStatus == "Waiting Payment") {
+          } else if (bookingStatus == "Cancelled") {
+            dom_status = "<a class='badge rounded-pill bg-danger text-white w-100'>Cancelled</a>";
+          }
+          else if (bookingStatus == "Waiting Payment") {
             dom_status = "<a class='badge rounded-pill bg-warning text-dark w-100'>Waiting Payment</a>";
           } else if (bookingStatus == "Completed") {
             dom_status = "<a class='badge rounded-pill bg-info text-dark w-100'>Completed</a>";
@@ -483,7 +489,9 @@
               $('input#edit_price').val(res[0].price);
 
               $('#select_status').val(res[0].bookingStatus).change();
-              console.log("res" + res[0]);
+          
+              $('#select_payment_status').val(res[0].IsPaid).change();
+              //console.log("res" + res[0]);
             },
             error: function (err) {
 
@@ -592,7 +600,7 @@
           get_bookings();
         })
       })
-      
+
       $("#childrenModal").on("show.bs.modal", function (e) {
 
         var bookingId = e.relatedTarget.value;
@@ -649,6 +657,7 @@
           for (var child of childrenData) {
             var id = child.id;
             var name = child.lastName + " " + child.firstName;
+//            var phone = child.contact_phone;
             var age = child.age;
             var gender = child.gender;
             var specialNeed = child.specialNeed === null ? "N/A" : child.specialNeed;
@@ -662,6 +671,8 @@
             var tdAge = document.createElement("td");
             var tdGender = document.createElement("td");
             var tdSpecialNeed = document.createElement("td");
+            //var tdPhone = document.createElement("td");
+
             var tds = [tdCheckBox, tdName, tdAge, tdGender, tdSpecialNeed];
             tds.forEach((td) => {
               row.append(td);
@@ -671,6 +682,8 @@
             tdAge.textContent = age;
             tdGender.textContent = gender;
             tdSpecialNeed.textContent = specialNeed;
+          //  console.log(phone)
+           // tdPhone.textContent = phone;
           }
 
           function handleBtnAddChildren() {
@@ -740,6 +753,7 @@
                   console.log(data);
                   isUpdating = false;
                   $("#childrenModal").modal("hide");
+                  get_bookings()
                 })
             }
           }

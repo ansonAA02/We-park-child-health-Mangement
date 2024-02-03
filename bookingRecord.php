@@ -167,7 +167,7 @@
     "Completed" => "已完成",
     "Approved" => "已認證",
     "Waiting Approve" => "等待認證",
-
+    "Rejected" => "遭到拒絕",
     "Current Page"=>"當前頁數:",
     "Total Pages"=>"總頁數:"
   );
@@ -278,7 +278,7 @@
             while ($rc = mysqli_fetch_assoc($rs)) {
               $status = "";
               if ($rc['bookingStatus'] == "Rejected") {
-                $status = "<a class='badge rounded-pill bg-danger text-white w-75'>Rejected</a>";
+                $status = "<a class='badge rounded-pill bg-danger text-white w-75'>{$pageLanguage['Rejected']}</a>";
               } else if ($rc['bookingStatus'] == "Waiting Payment") {
                 $status = "<a class='badge rounded-pill bg-warning text-dark w-75'>{$pageLanguage['Waiting Payment']}</a>";
               } else if ($rc['bookingStatus'] == "Completed") {
@@ -317,13 +317,13 @@
           } else if ($type == "organization") {
             while ($rc = mysqli_fetch_assoc($rs2)) {
               $status = "";
-              if ($rc['bookingStatus'] == "Reject") {
-                $status = "<p class='badge rounded-pill bg-danger'>Rejected</p>";
+              if ($rc['bookingStatus'] == "Rejected") {
+                $status = "<p class='badge rounded-pill bg-danger'>{$pageLanguage['Rejected']}</p>";
               } else if ($rc['bookingStatus'] == "Waiting Payment") {
                 $status = "<p class='badge rounded-pill bg-warning text-dark'>{$pageLanguage['Waiting Payment']}</p>";
               } else if ($rc['bookingStatus'] == "Completed") {
                 $status = "<p class='badge rounded-pill bg-info text-dark'>{$pageLanguage['Completed']}</p>";
-              } else if ($rc['bookingStatus'] == "Approve") {
+              } else if ($rc['bookingStatus'] == "Approved") {
                 $status = "<p class='badge rounded-pill bg-success'>{$pageLanguage['Approved']}</p>";
               } else if ($rc['bookingStatus'] == "Waiting Approve") {
                 $status = "<p class='badge rounded-pill bg-secondary'>{$pageLanguage['Waiting Approve']}</p>";

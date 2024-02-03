@@ -30,10 +30,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $contact_phone = $_POST['contact_phone'];
 
 
-        print_r($firstName);
-        print_r($lastName);
-        print_r($age);
-        print_r($contact_phone);
+      //  print_r($firstName);
+       // print_r($lastName);
+       // print_r($age);
+       // print_r($contact_phone);
         $count = count($firstName) - 1;
         //echo "<script>alert('$eventId');</script>";
 
@@ -77,7 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $sql = "UPDATE `events` SET `participiants` = `participiants` - ($number-1) WHERE `eventId`='" . $eventId . "'";
             mysqli_query($conn, $sql);
         } else {
-    //        echo "<script>alert('The booking on this time slot is full , please select another time slot');window.location.href='../booking.php';</script>";
+            echo "<script>alert('The booking on this time slot is full , please select another time slot');window.location.href='../booking.php';</script>";
         }
 
     } else if ($type == "public_user") {
@@ -104,9 +104,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
     if (isset($_SESSION['Language']) && $_SESSION['Language'] == "English") {
-        //  echo "<script>alert(\"The booking is successfully! Please check your booking record and upload the receipt\");window.location.href='../booking.php';</script>";
+          echo "<script>alert(\"The booking is successfully! Please check your booking record and upload the receipt\");window.location.href='../booking.php';</script>";
     } else if (isset($_SESSION['Language']) && $_SESSION['Language'] == "Chinese") {
-        //  echo "<script>alert(\"預約成功！ 請檢查您的預約記錄並上傳收據\");window.location.href='../booking.php';</script>";
+          echo "<script>alert(\"預約成功！ 請檢查您的預約記錄並上傳收據\");window.location.href='../booking.php';</script>";
     }
 
 
