@@ -207,7 +207,7 @@
     </div> <!--End of Logo-->
     <!--Application form start-->
     <div class="justify-content-center">
-      <div class="bg-light rounded p-5 w-75 mx-auto">
+      <div class="bg-light rounded p-5 w-lg-100 w-xxl-75 mx-auto">
 
         <form name="teacher_application" id="application_form" class="g-3 needs-validation row" novalidate>
           <h5 class="card-title text-center fs-4"><?php echo $formLanguage['titleTeacher'];?></h5>

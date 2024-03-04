@@ -53,17 +53,17 @@
                 +
                 Add</button>
               <button style="" type="button" class="btn btn-dark" data-bs-toggle="modal"
-                data-bs-target="#editGamezoneModal" id="btnEditGamezone"> + Edit</button>
+                data-bs-target="#editGamezoneModal" id="btnEditGamezone"> <i class="bi bi-pencil"></i> Edit</button>
 
-              <button id="btnDelete" style="" type="button" class="btn btn-dark" data-bs-toggle="" data-bs-target="#"> +
+              <button id="btnDelete" style="" type="button" class="btn btn-danger" data-bs-toggle="" data-bs-target="#"> <i class="bi bi-trash"></i>
                 Delete</button>
-              <button id="btnSave" style="" type="button" class="btn btn-dark" data-bs-toggle="" data-bs-target="#"> +
+              <button id="btnSave" style="" type="button" class="btn btn-success" data-bs-toggle="" data-bs-target="#"> <i class="bi bi-save"></i>
                 save</button>
               <button id="btnMoveBackward" style="" type="button" class="btn btn-dark" data-bs-toggle=""
-                data-bs-target="#"> +
+                data-bs-target="#"> <
                 Move Backward</button>
               <button id="btnMoveForward" style="" type="button" class="btn btn-dark" data-bs-toggle=""
-                data-bs-target="#"> +
+                data-bs-target="#"> >
                 Move Forward</button>
 
 
@@ -172,56 +172,6 @@
         </div>
 
 
-        <!-- <div class="modal fade" id="modifyNews" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title">Modify News</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <form action="function/modifyNews.php" method="POST" enctype="multipart/form-data">
-              <div class="modal-body">
-                <div class="form-group">
-                  Select the News cover to upload:
-                  <input type="file" name="fileToUpload" id="fileToUpload" accept=".JPG, .JPEG, .PNG , .GIF"
-                    class="btn btn-default">
-                  <input type="hidden" id="newsId" name="newsId" value="">
-                  <br />
-                  <img id="blah" src="" width="400" />
-                  <script>
-                   /* fileToUpload.onchange = evt => {
-                      const [file] = fileToUpload.files
-                      if (file) {
-                        blah.src = URL.createObjectURL(file)
-                      }
-                    }*/
-                  </script>
-
-                </div><br />
-
-                <div class="form-group">
-                  <label for="newsTitle">Title</label>
-                  <textarea id="newsTitle" class="form-control" name="newsTitle" cols="40" rows="5" required
-                    style="min-height: 100px;"></textarea>
-                </div><br>
-
-
-                <div class="form-group">
-                  <label for="content">Content</label>
-                  <textarea id="content" class="form-control" name="content" cols="40" rows="5" required
-                    style="min-height: 100px;"></textarea>
-                </div>
-
-              </div>
-              <div class="modal-footer">
-                <button type="submit" class="btn btn-primary">Save changes</button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-              </div>
-
-            </form>
-          </div>
-        </div>
-      </div>--><!-- End Vertically centered Modal-->
 
         <div class="modal fade" id="addGamezoneModal" tabindex="-1">
           <div class="modal-dialog modal-dialog-centered modal-lg">
@@ -366,11 +316,15 @@
                 formEditGamezone.addEventListener("submit", function (e) {
                   e.preventDefault();
                   if (this.checkValidity()) {
-                    var title = document.getElementById("editTitle");
-                    var description = document.getElementById("editDescription");
-
-                    gamezones[currentPos].title = title.value;
-                    gamezones[currentPos].description = description.value;
+                    let titleEng = document.getElementById("editTitleEng").value;
+                    let descriptionEng = document.getElementById("editDescriptionEng").value;
+                    let titleChi = document.getElementById("editTitleChi").value;
+                    let descriptionChi = document.getElementById("editDescriptionChi").value;
+                    gamezones[currentPos]["English"].title = titleEng;
+                    gamezones[currentPos]["English"].description = descriptionEng;
+                    gamezones[currentPos]["Chinese"].title = titleChi;
+                    gamezones[currentPos]["Chinese"].description = descriptionChi;
+                    console.log(gamezones[currentPos])
                     var editFileToAdd = document.getElementById("editFileToAdd")
 
                     const [file] = editFileToAdd.files;
@@ -380,8 +334,7 @@
                         added_img_sequence.push(gamezones[currentPos].sequence)
                       }
                     }
-
-                    setup()
+                    setup();
                     $(".modal").modal("hide")
                   }
                 })
@@ -428,6 +381,7 @@
                     body: data
                   }).then((res) => res.text()).then((data) => {
                     console.log(data)
+                    alert("Homepage gamezones introduction has been saved.")
                     $(".modal").modal("hide");
 
                   })

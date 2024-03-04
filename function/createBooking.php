@@ -34,7 +34,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
        // print_r($lastName);
        // print_r($age);
        // print_r($contact_phone);
-        $count = count($firstName) - 1;
+        $count = count($firstName) ;
         //echo "<script>alert('$eventId');</script>";
 
         //count the booking number

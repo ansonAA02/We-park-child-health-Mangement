@@ -103,7 +103,7 @@
                         <thead>
                           <th></th>
                           <th>Name</th>
-                       <!--   <th>Contact Phone</th>-->
+                          <!--   <th>Contact Phone</th>-->
 
                           <th>Age</th>
                           <th>Gender</th>
@@ -489,7 +489,7 @@
               $('input#edit_price').val(res[0].price);
 
               $('#select_status').val(res[0].bookingStatus).change();
-          
+
               $('#select_payment_status').val(res[0].IsPaid).change();
               //console.log("res" + res[0]);
             },
@@ -601,19 +601,20 @@
         })
       })
 
+      //~~~~~~~childrenMOdal details~~~~~~~~~~~
+
       $("#childrenModal").on("show.bs.modal", function (e) {
+        var availableNumber = 0;
 
         var bookingId = e.relatedTarget.value;
         var title = document.getElementById("childrenTitle");
         var idToBeDeleted = [];
-        var availableNumber = 0;
         var childrenToBeAdded = [];
         var status = e.relatedTarget.getAttribute("data-status");
         var isUpdating = false;
         btnAddChildren.style.display = status === "Completed" || status === "Approved" ? "none" : "block"
         btnDeleteCheckedChildren.style.display = status === "Completed" || status === "Approved" ? "none" : "block"
 
-        availableNumber = get_availableNumber(bookingId);
         //console.log(availableNumber);
         title.textContent = bookingId;
         get_bookingChildren_data(bookingId);
@@ -657,7 +658,7 @@
           for (var child of childrenData) {
             var id = child.id;
             var name = child.lastName + " " + child.firstName;
-//            var phone = child.contact_phone;
+            //            var phone = child.contact_phone;
             var age = child.age;
             var gender = child.gender;
             var specialNeed = child.specialNeed === null ? "N/A" : child.specialNeed;
@@ -682,8 +683,8 @@
             tdAge.textContent = age;
             tdGender.textContent = gender;
             tdSpecialNeed.textContent = specialNeed;
-          //  console.log(phone)
-           // tdPhone.textContent = phone;
+            //  console.log(phone)
+            // tdPhone.textContent = phone;
           }
 
           function handleBtnAddChildren() {
