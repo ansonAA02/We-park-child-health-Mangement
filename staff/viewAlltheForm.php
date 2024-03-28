@@ -418,16 +418,13 @@
           }
         }
 
-        // 假設你有一組需要檢查的元素
         var elements = $('#pages li.pageNum');
 
         for (var i = 0; i < elements.length; i++) {
-          var value = $(elements[i]).attr('value'); // 獲取每個元素的值
+          var value = $(elements[i]).attr('value'); 
           if (value == nextIndex) {
-            // 找到值等於 nextIndex 的元素，設置為 active
             $(elements[i]).addClass('active');
           } else {
-            // 如果不是 nextIndex，確保移除 active 類別
             $(elements[i]).removeClass('active');
           }
         }
