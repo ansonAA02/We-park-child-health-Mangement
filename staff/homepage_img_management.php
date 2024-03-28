@@ -64,41 +64,44 @@
                 data-bs-target="#AddCoverImage"> +
                 Add</button>
               <button style="" type="button" class="btn btn-dark" data-bs-toggle="modal"
-                data-bs-target="#editCoverImageModal" id="btnEditCoverImage"> +
+                data-bs-target="#editCoverImageModal" id="btnEditCoverImage"> <i class="bi bi-pencil"></i>
                 Edit</button>
-              <button id="btnDelete" style="" type="button" class="btn btn-dark" data-bs-toggle="" data-bs-target="#"> +
+              <button id="btnDelete" style="" type="button" class="btn btn-danger" data-bs-toggle="" data-bs-target="#">
+                <i class="bi bi-trash"></i>
+
                 Delete</button>
-              <button id="btnSave" style="" type="button" class="btn btn-dark" data-bs-toggle="" data-bs-target="#"> +
+              <button id="btnSave" style="" type="button" class="btn btn-success" data-bs-toggle="" data-bs-target="#">
+                <i class="bi bi-save"></i>
                 save</button>
               <button id="btnMoveBackward" style="" type="button" class="btn btn-dark" data-bs-toggle=""
-                data-bs-target="#"> +
-                Move Backward</button>
-              <button id="btnMoveForward" style="" type="button" class="btn btn-dark" data-bs-toggle=""
-                data-bs-target="#"> +
-                Move Forward</button>
-              <div class="card m-2 p-2">
+                data-bs-target="#">
+                < Move Backward</button>
+                  <button id="btnMoveForward" style="" type="button" class="btn btn-dark" data-bs-toggle=""
+                    data-bs-target="#"> >
+                    Move Forward</button>
+                  <div class="card m-2 p-2">
 
-                <div class="card-header">
-                  <div class="d-flex justify-content-center align-items-center" id="btnControl">
-                    <button style="" type="button" class="btn btn-secondary m-2" id="previous">
-                      < </button>
-                        <div id="currentIndex"></div>
-                        <button style="" type="button" class="btn btn-secondary m-2" id="next">
-                          ></button>
-                  </div>
-                  <div class="btn-group" role="group" aria-label="Basic example">
-                    <button class=" btn btn-outline-primary btnSwitchLang active" value="English">English</button>
-                    <button class="btn btn-outline-primary btnSwitchLang" value="Chinese">Chinese</button>
-                  </div>
-                  <div class="d-flex justify-content-center align-items-center m-2 testimonial-group"
-                    id="thumbnailsContainer">
+                    <div class="card-header">
+                      <div class="d-flex justify-content-center align-items-center" id="btnControl">
+                        <button style="" type="button" class="btn btn-secondary m-2" id="previous">
+                          < </button>
+                            <div id="currentIndex"></div>
+                            <button style="" type="button" class="btn btn-secondary m-2" id="next">
+                              ></button>
+                      </div>
+                      <div class="btn-group" role="group" aria-label="Basic example">
+                        <button class=" btn btn-outline-primary btnSwitchLang active" value="English">English</button>
+                        <button class="btn btn-outline-primary btnSwitchLang" value="Chinese">Chinese</button>
+                      </div>
+                      <div class="d-flex justify-content-center align-items-center m-2 testimonial-group"
+                        id="thumbnailsContainer">
 
-                  </div>
-                </div>
+                      </div>
+                    </div>
 
-                <div class="card-body" id="imagesContainer">
+                    <div class="card-body" id="imagesContainer">
 
-                  <!-- <div> <img style="height:750px" class="w-100" src="../assets/img/gamezoneImg1703000107.JPG" />
+                      <!-- <div> <img style="height:750px" class="w-100" src="../assets/img/gamezoneImg1703000107.JPG" />
                     <div class="caption">
                       <center>
                         <h5 style="color: #ffffff;font-size: 55px;font-weight: 700;text-shadow: 2px 2px #000001;"
@@ -113,12 +116,12 @@
                       <a class="btn btn-lg btn-primary m-2" href="http://www.google.com.hk" target="_blank">Edit</a>
                     </div>
                   </div>-->
-                </div>
-                <script>
+                    </div>
+                    <script>
 
-                </script>
-                <!-- End Default Table Example -->
-              </div>
+                    </script>
+                    <!-- End Default Table Example -->
+                  </div>
             </div>
           </div>
         </div>
@@ -405,12 +408,13 @@
         })
 
         btnEditCurrentCoverImage.addEventListener("click", function () {
-
+          //console.log(currentPos);
           const { sequence, buttonLink, img_path } = homepage_img_infos[currentPos];
           const { English: { title: titleEng, buttonText: buttonTextEng, description: descriptionEng },
             Chinese: { title: titleChi, buttonText: buttonTextChi, description: descriptionChi } } = homepage_img_infos[currentPos];
 
-          if (typeof homepage_img_info.img_path === "object") {
+          //console.log(img_path)
+          if (typeof img_path === "object") {
             editBlah.src = URL.createObjectURL(img_path);
           } else {
             editBlah.src = "../" + img_path;
@@ -427,9 +431,7 @@
 
         formEditCoverImage.addEventListener("submit", function (e) {
           e.preventDefault()
-
           if (this.checkValidity()) {
-            $("#editCoverImageModal").modal("hide")
             $(".modal").modal("hide");
             var editFileToAdd = document.getElementById("editFileToAdd")
             const [file] = editFileToAdd.files;
@@ -440,7 +442,8 @@
                 added_img_sequence.push(homepage_img_infos[currentPos].sequence)
               }
             }
-            homepage_img_infos[currentPos].title = editTitle.value;
+            console.log(homepage_img_infos[currentPos]);
+           // homepage_img_infos[currentPos].title = editTitle.value;
             homepage_img_infos[currentPos].buttonLink = editButtonLink.value;
             homepage_img_infos[currentPos]["English"].title = editTitleEng.value;
             homepage_img_infos[currentPos]["English"].description = editDescriptionEng.value;
@@ -450,7 +453,6 @@
             homepage_img_infos[currentPos]["Chinese"].buttonText = editButtonTextChi.value;
             setup()
             this.reset();
-
           }
         })
 
@@ -469,9 +471,10 @@
             method: "POST",
             body: data
           }).then((res) => res.text()).then((data) => {
-            console.log(data)
+            //console.log(data)
+            alert("Homepage cover image has been saved!");
             $(".modal").modal("hide");
-
+            location.reload();
           })
         })
 
@@ -482,6 +485,7 @@
             create_homepage_img_info();
             formAddCoverImage.reset();
             blah.src = ""
+            $(".modal").modal("hide");
           }
         })
 

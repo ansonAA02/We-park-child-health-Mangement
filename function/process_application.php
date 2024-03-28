@@ -32,6 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $mail->SMTPSecure = 'ssl';
         $mail->Port = '465';
         $mail->setFrom('program114105.4915m.test@gmail.com');
+        $mail->FromName = 'WePark';
         $mail->CharSet = "GB2312"; //utf-8;
         $mail->headers = "Content-type: text/plain; charset=utf-8\r\n";
         return $mail;
@@ -76,6 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (isset($_POST['code']) && $_SESSION['code'] === trim($_POST['code'])) {
             echo "OK";
             $verified = true;
+            $loading = false;
         } else {
             echo "驗證碼不正確";
         }
@@ -85,7 +87,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //echo "\n";
 
     // if the code is same, then add into database.
-    if ($verified) {
+    if ($verified && isset($loading) && $loading === false) {
+        $loading = true;
         include './conn.php';
         if ($_POST['form'] === "parent_application") {
             $type = "p";
@@ -597,8 +600,9 @@ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
             $mail->Body = $body;
             $mail->addStringAttachment($pdfContent, "WePark-Application-$newID.pdf", 'base64', 'application/pdf');
             $mail->send();
-            session_unset();
-            session_destroy();
+            unset($_SESSION['code']);
+
+       //     session_destroy();
 
             header("Location:../application_confirm_page.html");
         } catch (Exception $e) {

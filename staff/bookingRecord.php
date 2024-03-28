@@ -56,7 +56,7 @@
             <!-- Modal -->
             <div class="modal fade" id="childrenModal" tabindex="-1" role="dialog" aria-labelledby="childrenModalrTitle"
               aria-hidden="true">
-              <div class="modal-dialog modal-dialog-centered" role="document">
+              <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
                 <div class="modal-content">
                   <div class="modal-header">
                     <h5 class="modal-title" id="childrenModalTitle">Manage Children <span id="childrenTitle"></span>
@@ -103,9 +103,12 @@
                         <thead>
                           <th></th>
                           <th>Name</th>
+                          <!--   <th>Contact Phone</th>-->
+
                           <th>Age</th>
                           <th>Gender</th>
                           <th>Special Need</th>
+
                         </thead>
                         <tbody id="childrenData">
                           <td>CHAN Tsz Lok</td>
@@ -235,6 +238,8 @@
                       <option value="Approved">Approved</option>
                       <option value="Rejected">Rejected</option>
                       <option value="Completed">Completed</option>
+                      <option value="Cancelled">Cancelled</option>
+
                     </select>
                   </div>
                   <div class="col">
@@ -319,7 +324,7 @@
 
       //display table
       function display_booking_data(booking_data) {
-        //console.log(booking_data)
+        console.log(booking_data)
         var tbody = document.getElementById("myTable");
         tbody.innerHTML = "";
         var index = page * row_each_page + 1
@@ -365,7 +370,10 @@
           dom_status = null;
           if (bookingStatus == "Rejected") {
             dom_status = "<a class='badge rounded-pill bg-danger text-white w-100'>Rejected</a>";
-          } else if (bookingStatus == "Waiting Payment") {
+          } else if (bookingStatus == "Cancelled") {
+            dom_status = "<a class='badge rounded-pill bg-danger text-white w-100'>Cancelled</a>";
+          }
+          else if (bookingStatus == "Waiting Payment") {
             dom_status = "<a class='badge rounded-pill bg-warning text-dark w-100'>Waiting Payment</a>";
           } else if (bookingStatus == "Completed") {
             dom_status = "<a class='badge rounded-pill bg-info text-dark w-100'>Completed</a>";
@@ -481,7 +489,9 @@
               $('input#edit_price').val(res[0].price);
 
               $('#select_status').val(res[0].bookingStatus).change();
-              console.log("res" + res[0]);
+
+              $('#select_payment_status').val(res[0].IsPaid).change();
+              //console.log("res" + res[0]);
             },
             error: function (err) {
 
@@ -567,15 +577,7 @@
           get_bookings();
         })
 
-        document.querySelectorAll(".sortable").forEach(function (dom) {
-          dom.addEventListener("click", function (event) {
-            order_by = event.target.getAttribute("data-attribute");
-            order_sequences[order_by] = order_sequences[order_by] === "ASC" ? "DESC" : "ASC";
-            order_sequence = order_sequences[order_by];
-            page = 1;
-            get_bookings();
-          })
-        })
+
 
         /*document.querySelector("tbody").addEventListener("click", function (event) {
           console.log(event.target)
@@ -585,171 +587,190 @@
         });*/
 
 
-        $("#childrenModal").on("show.bs.modal", function (e) {
 
-          var bookingId = e.relatedTarget.value;
-          var title = document.getElementById("childrenTitle");
-          var idToBeDeleted = [];
-          var availableNumber = 0;
-          var childrenToBeAdded = [];
-          var status = e.relatedTarget.getAttribute("data-status");
-          var isUpdating = false;
-          btnAddChildren.style.display = status === "Completed" || status === "Approved" ? "none" : "block"
-          btnDeleteCheckedChildren.style.display = status === "Completed" || status === "Approved" ? "none" : "block"
-
-          availableNumber = get_availableNumber(bookingId);
-          //console.log(availableNumber);
-          title.textContent = bookingId;
-          get_bookingChildren_data(bookingId);
-          get_availableNumber(bookingId);
-
-          function get_availableNumber(bookingId) {
-            fetch(`./function/get_availableNumber.php?bookingId=${bookingId}`)
-              .then((res) => res.text())
-              .then((data) => {
-                availableNumber = data;
-              }).catch(e => console.log(e))
-          }
-          function get_bookingChildren_data(bookingId) {
-            fetch(`./function/get_bookingChildren.php?bookingId=${bookingId}`)
-              .then((res) => res.json())
-              .then((data) => {
-                display_bookingChildren_data(data);
-              }).catch(e => console.log(e))
-          }
-
-          function display_bookingChildren_data(data) {
-            var childrenData = JSON.parse(JSON.stringify(data));
-            childrenData.sort((a, b) => {
-              if (a.lastName.toLowerCase() !== b.lastName.toLowerCase()) {
-                return a.lastName.toLowerCase().localeCompare(b.lastName.toLowerCase());
-              } else {
-                return a.firstName.toLowerCase().localeCompare(b.firstName.toLowerCase());
-              }
-
-            })
-            //data[0].firstName="on9"
-            //childrenData[0].firstName="on9"
-            //console.log(childrenData)
-            var tbody = document.getElementById("childrenData");
-            var display_total_number = document.getElementById("displayTotalChildrenNumber")
-            var displayAvailableNumber = document.getElementById("displayAvailableNumber");
-            displayAvailableNumber.textContent = availableNumber;
-            display_total_number.textContent = data.length;
-            tbody.innerHTML = "";
-
-            for (var child of childrenData) {
-              var id = child.id;
-              var name = child.lastName + " " + child.firstName;
-              var age = child.age;
-              var gender = child.gender;
-              var specialNeed = child.specialNeed === null ? "N/A" : child.specialNeed;
-              var row = document.createElement("tr");
-              var tdCheckBox = document.createElement("td")
-              var checkbox = document.createElement("input");
-              checkbox.setAttribute("type", "checkbox")
-              checkbox.value = id;
-              tdCheckBox.append(checkbox)
-              var tdName = document.createElement("td");
-              var tdAge = document.createElement("td");
-              var tdGender = document.createElement("td");
-              var tdSpecialNeed = document.createElement("td");
-              var tds = [tdCheckBox, tdName, tdAge, tdGender, tdSpecialNeed];
-              tds.forEach((td) => {
-                row.append(td);
-              })
-              tbody.append(row)
-              tdName.textContent = name;
-              tdAge.textContent = age;
-              tdGender.textContent = gender;
-              tdSpecialNeed.textContent = specialNeed;
-            }
-
-            function handleBtnAddChildren() {
-              if (availableNumber - 1 < 0) {
-                alert("Maximum has been reached")
-              } else {
-                frmAddChildren.style.display = "block"
-              }
-            }
-            btnAddChildren.addEventListener("click", handleBtnAddChildren)
-
-            btnUpdateBookingChildren.addEventListener("click", () => { handleUpdateBookingChildren(childrenToBeAdded, idToBeDeleted) })
-
-            frmAddChildren.addEventListener("submit", handleFrmAddChildren)
-
-            btnDeleteCheckedChildren.addEventListener("click", handleDeleteCheckedChildren)
-
-            function handleFrmAddChildren(e) {
-              e.preventDefault();
-
-              if (this.checkValidity()) {
-                var formData = new FormData(this);
-                var newChildData = {
-                  "id": (formData.get("firstName") + formData.get("lastName") + Date.now()).replace(" ", ""),
-                  "firstName": formData.get("firstName"),
-                  "lastName": formData.get("lastName"),
-                  "specialNeed": formData.get("specialNeed"),
-                  "gender": formData.get("gender"),
-                  "age": formData.get("age"),
-                  "contact_phone": formData.get("contact_phone")
-                }
-                childrenData.push(newChildData)
-                childrenToBeAdded.push(newChildData);
-                this.reset();
-                this.style.display = "none"
-                display_bookingChildren_data(childrenData);
-              }
-            }
-            function handleDeleteCheckedChildren(e) {
-              tbody.querySelectorAll("input[type='checkbox']:checked").forEach(checkbox => {
-                if (childrenToBeAdded.find((child) => child.id === checkbox.value) === undefined) {
-                  idToBeDeleted.push(checkbox.value)
-                  availableNumber++;
-                  var index = childrenData.findIndex(data => data.id === checkbox.value);
-                  childrenData.splice(index, 1);
-                }
-
-              })
-              removeAllEventListeners();
-              display_bookingChildren_data(childrenData);
-
-            }
-            function handleUpdateBookingChildren() {
-              if (!isUpdating) {
-                isUpdating = true;
-                var formData = new FormData();
-                formData.append("childrenToBeAdded", JSON.stringify(childrenToBeAdded))
-                formData.append("idToBeDeleted", JSON.stringify(idToBeDeleted));
-                formData.append("bookingId", bookingId);
-
-                fetch("./function/update_bookingChildren.php", {
-                  method: "POST",
-                  body: formData
-                })
-                  .then(res => res.text())
-                  .then((data) => {
-                    console.log(data);
-                    isUpdating = false;
-                    $("#childrenModal").modal("hide");
-                  })
-              }
-            }
-            function removeAllEventListeners() {
-              frmAddChildren.removeEventListener("submit", handleFrmAddChildren)
-              btnAddChildren.removeEventListener("click", handleBtnAddChildren)
-              btnUpdateBookingChildren.removeEventListener("click", () => { handleUpdateBookingChildren(childrenToBeAdded, idToBeDeleted) });
-              btnDeleteCheckedChildren.removeEventListener("click", handleDeleteCheckedChildren);
-            }
-            $("#childrenModal").on("hide.bs.modal", function (e) {
-              var frmAddChildren = document.getElementById("frmAddChildren");
-              frmAddChildren.style.display = "none";
-              removeAllEventListeners();
-            })
-          }
-        })
 
       }
+      document.querySelectorAll(".sortable").forEach(function (dom) {
+        dom.addEventListener("click", function (event) {
+          console.log("click")
+          order_by = event.target.getAttribute("data-attribute");
+          order_sequences[order_by] = order_sequences[order_by] === "ASC" ? "DESC" : "ASC";
+          order_sequence = order_sequences[order_by];
+          page = 1;
+          get_bookings();
+        })
+      })
+
+      //~~~~~~~childrenMOdal details~~~~~~~~~~~
+
+      $("#childrenModal").on("show.bs.modal", function (e) {
+        var availableNumber = 0;
+
+        var bookingId = e.relatedTarget.value;
+        var title = document.getElementById("childrenTitle");
+        var idToBeDeleted = [];
+        var childrenToBeAdded = [];
+        var status = e.relatedTarget.getAttribute("data-status");
+        var isUpdating = false;
+        btnAddChildren.style.display = status === "Completed" || status === "Approved" ? "none" : "block"
+        btnDeleteCheckedChildren.style.display = status === "Completed" || status === "Approved" ? "none" : "block"
+
+        //console.log(availableNumber);
+        title.textContent = bookingId;
+        get_bookingChildren_data(bookingId);
+        get_availableNumber(bookingId);
+
+        function get_availableNumber(bookingId) {
+          fetch(`./function/get_availableNumber.php?bookingId=${bookingId}`)
+            .then((res) => res.text())
+            .then((data) => {
+              availableNumber = data;
+            }).catch(e => console.log(e))
+        }
+        function get_bookingChildren_data(bookingId) {
+          fetch(`./function/get_bookingChildren.php?bookingId=${bookingId}`)
+            .then((res) => res.json())
+            .then((data) => {
+              display_bookingChildren_data(data);
+            }).catch(e => console.log(e))
+        }
+
+        function display_bookingChildren_data(data) {
+          var childrenData = JSON.parse(JSON.stringify(data));
+          childrenData.sort((a, b) => {
+            if (a.lastName.toLowerCase() !== b.lastName.toLowerCase()) {
+              return a.lastName.toLowerCase().localeCompare(b.lastName.toLowerCase());
+            } else {
+              return a.firstName.toLowerCase().localeCompare(b.firstName.toLowerCase());
+            }
+
+          })
+          //data[0].firstName="on9"
+          //childrenData[0].firstName="on9"
+          //console.log(childrenData)
+          var tbody = document.getElementById("childrenData");
+          var display_total_number = document.getElementById("displayTotalChildrenNumber")
+          var displayAvailableNumber = document.getElementById("displayAvailableNumber");
+          displayAvailableNumber.textContent = availableNumber;
+          display_total_number.textContent = data.length;
+          tbody.innerHTML = "";
+
+          for (var child of childrenData) {
+            var id = child.id;
+            var name = child.lastName + " " + child.firstName;
+            //            var phone = child.contact_phone;
+            var age = child.age;
+            var gender = child.gender;
+            var specialNeed = child.specialNeed === null ? "N/A" : child.specialNeed;
+            var row = document.createElement("tr");
+            var tdCheckBox = document.createElement("td")
+            var checkbox = document.createElement("input");
+            checkbox.setAttribute("type", "checkbox")
+            checkbox.value = id;
+            tdCheckBox.append(checkbox)
+            var tdName = document.createElement("td");
+            var tdAge = document.createElement("td");
+            var tdGender = document.createElement("td");
+            var tdSpecialNeed = document.createElement("td");
+            //var tdPhone = document.createElement("td");
+
+            var tds = [tdCheckBox, tdName, tdAge, tdGender, tdSpecialNeed];
+            tds.forEach((td) => {
+              row.append(td);
+            })
+            tbody.append(row)
+            tdName.textContent = name;
+            tdAge.textContent = age;
+            tdGender.textContent = gender;
+            tdSpecialNeed.textContent = specialNeed;
+            //  console.log(phone)
+            // tdPhone.textContent = phone;
+          }
+
+          function handleBtnAddChildren() {
+            if (availableNumber - 1 < 0) {
+              alert("Maximum has been reached")
+            } else {
+              frmAddChildren.style.display = "block"
+            }
+          }
+          btnAddChildren.addEventListener("click", handleBtnAddChildren)
+
+          btnUpdateBookingChildren.addEventListener("click", () => { handleUpdateBookingChildren(childrenToBeAdded, idToBeDeleted) })
+
+          frmAddChildren.addEventListener("submit", handleFrmAddChildren)
+
+          btnDeleteCheckedChildren.addEventListener("click", handleDeleteCheckedChildren)
+
+          function handleFrmAddChildren(e) {
+            e.preventDefault();
+
+            if (this.checkValidity()) {
+              var formData = new FormData(this);
+              var newChildData = {
+                "id": (formData.get("firstName") + formData.get("lastName") + Date.now()).replace(" ", ""),
+                "firstName": formData.get("firstName"),
+                "lastName": formData.get("lastName"),
+                "specialNeed": formData.get("specialNeed"),
+                "gender": formData.get("gender"),
+                "age": formData.get("age"),
+                "contact_phone": formData.get("contact_phone")
+              }
+              childrenData.push(newChildData)
+              childrenToBeAdded.push(newChildData);
+              this.reset();
+              this.style.display = "none"
+              display_bookingChildren_data(childrenData);
+            }
+          }
+          function handleDeleteCheckedChildren(e) {
+            tbody.querySelectorAll("input[type='checkbox']:checked").forEach(checkbox => {
+              if (childrenToBeAdded.find((child) => child.id === checkbox.value) === undefined) {
+                idToBeDeleted.push(checkbox.value)
+                availableNumber++;
+                var index = childrenData.findIndex(data => data.id === checkbox.value);
+                childrenData.splice(index, 1);
+              }
+
+            })
+            removeAllEventListeners();
+            display_bookingChildren_data(childrenData);
+
+          }
+          function handleUpdateBookingChildren() {
+            if (!isUpdating) {
+              isUpdating = true;
+              var formData = new FormData();
+              formData.append("childrenToBeAdded", JSON.stringify(childrenToBeAdded))
+              formData.append("idToBeDeleted", JSON.stringify(idToBeDeleted));
+              formData.append("bookingId", bookingId);
+
+              fetch("./function/update_bookingChildren.php", {
+                method: "POST",
+                body: formData
+              })
+                .then(res => res.text())
+                .then((data) => {
+                  console.log(data);
+                  isUpdating = false;
+                  $("#childrenModal").modal("hide");
+                  get_bookings()
+                })
+            }
+          }
+          function removeAllEventListeners() {
+            frmAddChildren.removeEventListener("submit", handleFrmAddChildren)
+            btnAddChildren.removeEventListener("click", handleBtnAddChildren)
+            btnUpdateBookingChildren.removeEventListener("click", () => { handleUpdateBookingChildren(childrenToBeAdded, idToBeDeleted) });
+            btnDeleteCheckedChildren.removeEventListener("click", handleDeleteCheckedChildren);
+          }
+          $("#childrenModal").on("hide.bs.modal", function (e) {
+            var frmAddChildren = document.getElementById("frmAddChildren");
+            frmAddChildren.style.display = "none";
+            removeAllEventListeners();
+          })
+        }
+      })
     });
   </script>
 

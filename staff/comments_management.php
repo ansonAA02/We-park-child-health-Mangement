@@ -60,7 +60,7 @@
                                             </th>
                                             <th class="sortable" data-attribute='bookingId' scope='col'>ID</th>
                                             <th class="sortable" scope='col' data-attribute='events.start'>Date</th>
-                                           <!-- <th class="sortable" scope='col' data-attribute='booking.email'>Email</th>-->
+                                            <!-- <th class="sortable" scope='col' data-attribute='booking.email'>Email</th>-->
                                             <th class="" scope='col' data-attribute='p.email'>User</th>
 
                                             <th class="text-wrap" scope='col'>Time Slot</th>
@@ -69,7 +69,8 @@
                                                 Rating(5)
                                             </th>
 
-                                            <th scope='col' class="sortable" data-attribute="freeback" style="width:20%">Feedback</th>
+                                            <th scope='col' class="sortable" data-attribute="freeback"
+                                                style="width:20%">Feedback</th>
                                         </tr>
                                     </thead>
                                     <tbody id='myTable'>
@@ -103,7 +104,7 @@
             var search_bar = document.getElementById("myInput");
             var keyword = search_bar.value;
             var order_by = "bookingId";
-            var order_sequences = { "bookingId": "DESC", "events.start": "DESC", "booking.email": "DESC", 'p.bookingStatus': "DESC", "rating": "DESC" ,"freeback":"DESC"}
+            var order_sequences = { "bookingId": "DESC", "events.start": "DESC", "booking.email": "DESC", 'p.bookingStatus': "DESC", "rating": "DESC", "freeback": "DESC" }
             var order_sequence = order_sequences[order_by];
 
 
@@ -137,7 +138,7 @@
 
             //display table
             function display_booking_data(booking_data) {
-                //console.log(booking_data)
+                console.log(booking_data)
                 var tbody = document.getElementById("myTable");
                 tbody.innerHTML = "";
                 var index = page * row_each_page + 1
@@ -167,13 +168,13 @@
                             if (confirm(`Feeback:${freeback} will be shown. Are you sure?`)) {
                                 showComment(rowCheckbox);
                             } else {
-                                rowCheckbox.checked = true;
+                                rowCheckbox.checked = false;
                             }
                         } else if (isShowFeedback === "T") {
                             if (confirm(`Feeback:${freeback} will be unshown. Are you sure?`)) {
                                 unShowComment(rowCheckbox);
                             } else {
-                                rowCheckbox.checked = false;
+                                rowCheckbox.checked = true;
                             }
                         }
                     })
@@ -191,24 +192,7 @@
                 })
 
                 /**********************page_item_******************** */
-                function create_page_item(index) {
-                    var page_item = document.createElement("li");
 
-                    page_item.textContent = index;
-
-                    page_item.classList = "page-item page-link text-center"
-
-                    if (index === page) {
-                        page_item.classList.add("active")
-                    }
-                    page_item.addEventListener("click", function (event) {
-                        if (!isNaN(parseInt(event.target.textContent)))
-                            page = parseInt(event.target.textContent);
-                        get_comments();
-                    })
-                    page_item.style = "width:50px";
-                    return page_item;
-                }
                 const { total_number } = booking_data[booking_data.length - 1]; // Access the last object in the array, which is COUNT(*)
                 var pages_num = parseInt(total_number) / row_each_page;
                 var pages = document.getElementById("pages");
@@ -259,7 +243,24 @@
                 pages.append(next);
             }
 
+            function create_page_item(index) {
+                var page_item = document.createElement("li");
 
+                page_item.textContent = index;
+
+                page_item.classList = "page-item page-link text-center"
+
+                if (index === page) {
+                    page_item.classList.add("active")
+                }
+                page_item.addEventListener("click", function (event) {
+                    if (!isNaN(parseInt(event.target.textContent)))
+                        page = parseInt(event.target.textContent);
+                    get_comments();
+                })
+                page_item.style = "width:50px";
+                return page_item;
+            }
             search_bar.addEventListener("input", function (event) {
                 page = 1;
                 keyword = event.target.value;
@@ -268,6 +269,7 @@
 
             document.querySelectorAll(".sortable").forEach(function (dom) {
                 dom.addEventListener("click", function (event) {
+                    console.log("click")
                     order_by = event.target.getAttribute("data-attribute");
                     order_sequences[order_by] = order_sequences[order_by] === "ASC" ? "DESC" : "ASC";
                     order_sequence = order_sequences[order_by];
