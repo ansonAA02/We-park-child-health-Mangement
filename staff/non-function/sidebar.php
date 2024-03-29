@@ -66,6 +66,18 @@
                     <span>Booking Record</span>
                 </a>
             </li>
+            <li class="nav-item">';
+
+            if($_SERVER['SCRIPT_NAME']=='/FYP-WePark/staff/watchManagement.php'){
+              echo '<a class="nav-link" href="watchManagement.php">';
+             }else{
+              echo '<a class="nav-link collapsed" href="watchManagement.php">';
+             }
+
+               echo'<i class="bi bi-bookmark-check"></i>
+                  <span>WatchManagement</span>
+              </a>
+          </li>
 
             
             <li class="nav-item">';
