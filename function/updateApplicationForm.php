@@ -47,6 +47,7 @@ if (isset($_POST['form'])) {
         $mail->SMTPSecure = 'ssl';
         $mail->Port = '465';
         $mail->setFrom('program114105.4915m.test@gmail.com');
+        $mail->FromName = 'WePark';
         $mail->CharSet = "GB2312"; //utf-8;
         $mail->headers = "Content-type: text/plain; charset=utf-8\r\n";
         return $mail;
