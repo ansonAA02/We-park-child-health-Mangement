@@ -19,4 +19,4 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
     mysqli_query($conn, $sql);
 }
-//header("Location: ../watchWithChildren.php");
+header("Location: ../watchWithChildren.php");

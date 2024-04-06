@@ -50,6 +50,14 @@
 
     }
 
+    .heartBeatText {
+       border: none;
+        outline: none;
+        width: 30px;
+        font-weight: bold;
+    }
+
+
     .formList {
         background-color: #fff;
         /* 背景颜色 */
@@ -62,7 +70,7 @@
         /* 最大宽度 */
         /* 向右移动 50px */
 
-        max-height: 500px;
+        max-height: 800px;
         /* 超過 500px 高度時出現滾動條 */
         overflow: auto;
         /* 添加滾動 */
@@ -236,6 +244,9 @@
     </style>
     <script>
     $(document).ready(function() {
+
+      
+
         $('#assignChildren').on('change', function() {
             var input = this.value;
             var datalistOptions = $('#children option'); // 使用 jQuery 選擇器
@@ -306,7 +317,7 @@
             if (!isFind) {
                 // If the input is not a valid option, clear the input
                 this.value = '';
-                alert("The children is invalid, please select it on the list.");
+                alert("The watch is invalid, please select it on the list.");
             }
         });
 
@@ -435,7 +446,8 @@
                         }
                     }
 
-                    pagesHTML += '<li class="page-item page-link" id="next"  value="'+(totalPages+1)+'">»</li>' +
+                    pagesHTML += '<li class="page-item page-link" id="next"  value="' + (
+                            totalPages + 1) + '">»</li>' +
                         '</ul>';
                     $('#page').html(pagesHTML);
                     var count = 0;
@@ -497,7 +509,7 @@
                 $('#pages li.pageNum').eq(lastIndex).addClass('active');
             }
 
-            
+
         });
         $('#page').on('click', '#next', function() {
             //currentPage =getCurrentPageIndex();
@@ -568,8 +580,8 @@
                             return false;
                         }
                     });
-                    
-                    
+
+
 
 
                 },
@@ -583,7 +595,12 @@
     });
     </script>
 
-
+    <?php
+  include "non-function/library_css.php"
+    ?>
+        <?php
+  include "function/watchHandleForHeartBeat.php"
+    ?>
     <!-- Content -->
     <main id="main" class="main">
         <div id="loading-overlay" class="loading-overlay">
@@ -593,7 +610,6 @@
         <div class="pagetitle">
             <h1 style="max-width: 1500px;margin: 0 auto;">Watch & Children</h1>
         </div><!-- End Page Title -->
-
 
 
         <div class="card table-responsive" style="max-width: 1500px;margin: 0 auto;">
@@ -635,7 +651,8 @@
                                         <th class="sortingPointer" scope='col' data-column="contact_person">
                                             Lowest-Highest Heart
                                             Beat</th>
-
+                                        <th class="sortingPointer" scope='col' data-column="contact_person">
+                                            Heart Beat</th>
                                         <th class="sortingPointer" scope='col' data-column="application_status">Location
                                         </th>
                                         <th class="sortingPointer" scope='col' data-column="application_status">Modify
@@ -653,8 +670,8 @@
                   if ($result->num_rows > 0) {
                     while ($row = $result->fetch_assoc()) {
 
-                      $watchsql = "SELECT * FROM watch WHERE watchID = $row[watchID] ";
-                      $watchresult = $conn->query($watchsql);
+                        $watchsql = "SELECT * FROM watch WHERE watchID = '" . $row['watchID'] . "'";
+                        $watchresult = $conn->query($watchsql);
                       $watchName = $watchresult->fetch_assoc();
 
                       $childrensql = "SELECT * FROM children WHERE id = '$row[childrenID]' ";
@@ -666,6 +683,9 @@
                       echo "<td style='vertical-align: middle;'><b>" . ($children['lastName'] .$children['firstName']). "</b></td>";
                       echo "<td style='vertical-align: middle;'><b>" . $row['matchWithChildrenTime'] . "</b></td>";
                       echo "<td style='vertical-align: middle;'><b>" . $row['lowestHeartBeat'] ." - ". $row['highestHeartBeat'] . "</b></td>";
+                      echo "<td style='vertical-align: middle;'><b><input type=text class= heartBeatText 
+                      data-watch-id='{$row['watchChildrenID']}' id=H".$watchName['MacAddress']." max=".$row['highestHeartBeat']." min=".$row['lowestHeartBeat']." >bpm</b></td>";
+
                       echo "<td style='vertical-align: middle;'><b>" . $row['locationName'] . "</b></td>";        
                       echo "<td><button type='button' value=$row[watchChildrenID] class='modify btn btn-primary' data-bs-toggle='modal' data-bs-target='#modifyWatchChildren'
                       style='background-color: #6efd88;background-color: rgb(13, 110, 253); color: #fff; border: none; padding: 10px 20px; border-radius: 5px;'>Modify</button></td>";
@@ -865,7 +885,8 @@
                                     WHERE NOT EXISTS (
                                         SELECT 1 FROM watchChildren wc
                                         WHERE wc.watchID = w.watchID
-                                    )";                                    $result = $conn->query($sql);
+                                    )";                                   
+                                     $result = $conn->query($sql);
                                     if ($result->num_rows > 0) {
                                       while ($row = $result->fetch_assoc()) {
                                        
@@ -951,6 +972,9 @@
             </div>
         </div>
     </main>
+
+
+
     <!-- End Content -->
 
     <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
