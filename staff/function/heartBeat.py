@@ -6,6 +6,9 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app)
 
+
+
+
 async def discover_devices():
     devices = await BleakScanner.discover()
     return devices

@@ -91,11 +91,15 @@
                 })
                 .then(data => {
                     if (data && data.heart_rate) {
-                        // 将心率数据放入相应的文本框中
-                        const macAddress = data.mac_address; // 获取JSON对象中的MAC地址
+
+                        const macAddress = data.mac_address;
                         var inputElement = document.getElementById("H" + macAddress);
-                        inputElement.value = `${data.heart_rate}`;
-                        inputElement.dispatchEvent(new Event('change'));
+
+                        const heartRate = Number(data.heart_rate);
+                        if (typeof data.heart_rate === 'number') {
+                            inputElement.value = `${heartRate}`;
+                            inputElement.dispatchEvent(new Event('change'));
+                        }
                     } else {
                         //console.log(`无法获取设备 ${mac} 的心率数据`);
                     }
@@ -127,10 +131,9 @@
                 }
 
 
-                // 清除表格内容
                 $('#heartBeatAccidentTable tbody').empty();
 
-                // 遍历数据并填充表格
+
                 $.each(data, function(index, row) {
                     var html = "<tr>";
                     html += "<td><b>" + row.watchName + "</b></td>";
@@ -155,7 +158,11 @@
                     html += "</tr>";
 
                     $('#heartBeatAccidentTable tbody').append(html);
+
                 });
+                if (data.length > 0) {
+                    //document.getElementById('alertButton').click(); // 'myButton' 是按钮的 ID
+                }
 
             },
             error: function(jqXHR, textStatus, errorThrown) {
@@ -212,6 +219,25 @@
         }
     }
 
+    function playAlertSound() {
+        var context = new(window.AudioContext || window.webkitAudioContext)();
+        var oscillator = context.createOscillator();
+        var contextGain = context.createGain();
+
+        oscillator.connect(contextGain);
+        contextGain.connect(context.destination);
+
+        oscillator.type = "square";
+        oscillator.frequency.value = 1000;
+
+        oscillator.start();
+        contextGain.gain.exponentialRampToValueAtTime(0.00001, context.currentTime + 1); // 1秒后声音淡出
+
+        setTimeout(function() {
+            oscillator.stop();
+        }, 1500);
+    }
+
     // Save scroll position when user leaves the page
     window.addEventListener('beforeunload', saveScrollPosition);
 
@@ -226,6 +252,7 @@
             <div class="pagetitle">
                 <h1 style="max-width: 1500px;margin: 0 auto;">Heart Beat Accident</h1>
             </div><!-- End Page Title -->
+            <button id="alertButton" onclick="playAlertSound()" style="display: none;">Play Sound</button>
 
             <div id="overlay" class="overlay"></div>
 
@@ -296,11 +323,18 @@
                 </div>
 
             </div>
+            
+
+
 
 
 
         </main>
     </div>
+
 </body>
+
+
+
 
 </html>
