@@ -32,7 +32,7 @@
   ?>
 
   <?php
-  $_SESSION['WatchFormSorting'] = ["watchID", "ASC"];
+  $_SESSION['WatchFormSorting'] = ["watchID", "DESC"];
   $orderByColumn = isset($_SESSION['WatchFormSorting'][0]) ? $_SESSION['WatchFormSorting'][0] : ''; // 檢查並獲取排序的欄位名稱
   $orderByDirection = isset($_SESSION['WatchFormSorting'][1]) ? $_SESSION['WatchFormSorting'][1] : ''; // 檢查並獲取排序的方向
   $trainingTypeTranslate = array( "c"=>"Communication Training",
@@ -330,7 +330,7 @@
         };
         $.ajax({
           type: "POST",
-          url: "function/handleViewApplicationPageNum.php",
+          url: "function/handleViewWatchPageNum.php",
           data: dataToSend,
           dataType: "json",
           success: function (data) {
@@ -470,7 +470,7 @@
         console.log(getCurrentPageIndex());
         // 使用 AJAX 發送資料到 PHP 檔案
         $.ajax({
-          url: 'function/handleApplicationSorting.php',
+          url: 'function/handleWatchSorting.php',
           method: 'POST',
           data: { columnData: column }, // 將資料作為物件傳遞
           success: function (response) {
@@ -540,7 +540,7 @@
 
       $.ajax({
         type: "POST",
-        url: "function/handleViewApplication.php",
+        url: "function/handleViewWatch.php",
         data: dataToSend,
         dataType: "json",
         success: function (data) {
@@ -550,31 +550,26 @@
 
           } else {
 
-            var tableStatusEnglish = {
-                                        "c" :"Communication Training",
-                                        "t":"Teacher Training",
-                                        "p":"Parent Training"
-                                      };
-            $("#formRecord").append("<tr><th class=sortingPointer scope='col' data-column=training_application_id>Training Application ID</th>" +
-              "<th class=sortingPointer scope='col' data-column=training_type >Training Type</th>" +
-              "<th class=sortingPointer scope='col' data-column=school_name >School Name</th>" +
-              "<th class=sortingPointer scope='col' data-column=school_mail >School Email</th>" +
-              "<th class=sortingPointer scope='col' data-column=contact_person >Contact Person</th>" +
-              "<th class=sortingPointer scope='col' data-column=contact_phone >Contact Phone</th>" +
-              "<th class=sortingPointer scope='col'  data-column=application_status>Application Status</th>" +
+           
+            $("#formRecord").append("<tr><th class=sortingPointer scope='col' data-column=Watch_ID>Watch ID</th>" +
+              "<th class=sortingPointer scope='col' data-column=Watch_Name >Watch Name</th>" +
+              "<th class=sortingPointer scope='col' data-column=Status>Status</th>" +
+              "<th class=sortingPointer scope='col' data-column=Model_Number >Model Number</th>" +
+              "<th class=sortingPointer scope='col' data-column=Serial_Number >Serial Number</th>" +
+              "<th class=sortingPointer scope='col' data-column=MacAddress >MacAddress</th>" +
               "<th >Detail</th></tr>");
 
             $.each(data, function (index, row) {
 
               var newRow = "<tr>";
-              newRow += "<td><b>" + (row.training_application_id ? row.training_application_id : '') + "</td>";
-              newRow += "<td>" + (tableStatusEnglish[row.training_type] ? tableStatusEnglish[row.training_type] : '') + "</td>";
-              newRow += "<td>" + (row.school_name ? row.school_name : '') + "</td>";
-              newRow += "<td>" + (row.school_mail ? row.school_mail : '') + "</td>";
-              newRow += "<td>" + (row.contact_person ? row.contact_person : '') + "</td>";
-              newRow += "<td>" + (row.contact_phone ? row.contact_phone : '') + "</td>";
-              newRow += "<td>" + (row.application_status ? row.application_status : '') + "</td>";
-              newRow += "<td><button class='viewDetail' value='" + (row.training_application_id ? row.training_application_id : '') + "' style='background-color: #6efd88;background-color: rgb(13, 110, 253); color: #fff; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;'> Detail</button></td>";
+              newRow += "<td><b>" + (row.watchID ? row.watchID : '') + "</td>";
+             
+              newRow += "<td>" + (row.watchName ? row.watchName : '') + "</td>";
+              newRow += "<td>" + (row.status ? row.status : '') + "</td>";
+              newRow += "<td>" + (row.modelNumber ? row.modelNumber : '') + "</td>";
+              newRow += "<td>" + (row.serialNumber ? row.serialNumber : '') + "</td>";
+              newRow += "<td>" + (row.MacAddress ? row.MacAddress : '') + "</td>";
+              newRow += "<td><button class='viewDetail' value='" + (row.watchID ? row.watchID : '') + "' style='background-color: #6efd88;background-color: rgb(13, 110, 253); color: #fff; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;'> Detail</button></td>";
     newRow += "</tr>";
               $("#formRecord").append(newRow);
 
@@ -608,7 +603,7 @@
               console.log(getCurrentPageIndex());
               // 使用 AJAX 發送資料到 PHP 檔案
               $.ajax({
-                url: 'function/handleApplicationSorting.php',
+                url: 'function/handleWatchSorting.php',
                 method: 'POST',
                 data: { columnData: column }, // 將資料作為物件傳遞
                 success: function (response) {
@@ -699,7 +694,14 @@
           <div class="row">
 
             <div class="col">
-              <button class="editButton" id="editVerfyEmailButton">Edit Verify Email Content</button><br><br>
+            <div class="row justify-content-end mt-3">
+                        <div class="col-auto">
+                            <button type="button" class="btn btn-primary editButton" data-bs-toggle="modal"
+                                data-bs-target="#verticalycentered">Add New Watch</button>
+                        </div>
+
+                        
+                    </div>
               <input class="form-control" id="search" type="text" placeholder="Search.."><br>
             </div>
 
@@ -820,7 +822,7 @@
         echo '    <span class="close-addFoodbtn" data-param1="' . $row['watchID'] . '">&times;</span>';
 
         ?>
-        <form name="WatchManagement" action="function/updateApplicationForm.php" method="POST"
+        <form name="WatchManagement" action="function/updateWatchForm.php" method="POST"
           class="g-3 needs-validation row" novalidate>
           <h5 class="card-title text-center fs-4">Watch Details</h5>
           <h5 class="card-title text-center fs-4">
@@ -829,14 +831,14 @@
           <div class="col-12"> <label for="Watch_Name">Watch Name</label>
             <input type="text" class="form-control" name="Watch_Name" id="Watch_Name" placeholder=""
               value="<?php echo $row['watchName']; ?>" required>
-            <div class="invalid-feedback">
+            <div class="invalid-feedback">Mo;
               請輸入手錶名字
             </div>
           </div>
 
           <div class="col-12 form-group">
             <label for="Model_Number" class="form-label">Model Number                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            Number</label>
-            <input type="text" class="form-control" name="Model_Number " id="Model_Number "
+            <input type="text" class="form-control" name="Model_Number" id="Model_Number "
               value="<?php echo $row['modelNumber']; ?>" placeholder="" required>
             <div class="invalid-feedback">
             請輸入手錶型號
@@ -853,7 +855,7 @@
           <div class="col-12 form-group">
             <label for="MacAddress">MacAddress</label>
             <input type="text" class="form-control " name="MacAddress" id="MacAddress" placeholder=""
-              value="<?php echo $row['MacAddress']; ?>" pattern="\d{8}" required>
+              value="<?php echo $row['MacAddress']; ?>" required>
             <div class="invalid-feedback">
               請輸入MAC位址
             </div>
@@ -867,6 +869,59 @@
         </form>
         </div>
 
+
+
+        <div class="modal fade" id="verticalycentered" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Add New Watch</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form action="function/addWatch.php" method="POST">
+                            <div class="modal-body">
+
+                                
+                            <input type="hidden" name="addwatch" value="addwatch" />
+
+                                <div class="form-group mb-3">
+                                    <label>Watch Name</label>
+                                    <input type="text" class="form-control" id="Watch_Name" name="Watch_Name"
+                                        placeholder="Watch Name" required>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label>Model Number</label>
+                                    <input type="text" class="form-control" id="Model_Number" name="Model_Number"
+                                        placeholder="sn11" 
+                                         required>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label>Serial Number</label>
+                                    <input type="text" class="form-control" id="Serial_Number" name="Serial_Number"
+                                        placeholder="model11" required>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label>MacAddress</label>
+                                    <input type="text" class="form-control" id="MacAddress" name="MacAddress" placeholder="56:78:...."
+                                        min="2" max="100" required>
+                                </div>
+                                
+
+                            </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-primary" type="submit">Add New Watch</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                    </form>
+                </div>
+            </div>
+        </div>
 
         <?php
       }
