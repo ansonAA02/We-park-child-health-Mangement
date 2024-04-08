@@ -50,6 +50,14 @@
 
     }
 
+    .heartBeatText {
+        border: none;
+        outline: none;
+        width: 30px;
+        font-weight: bold;
+    }
+
+
     .formList {
         background-color: #fff;
         /* 背景颜色 */
@@ -62,7 +70,7 @@
         /* 最大宽度 */
         /* 向右移动 50px */
 
-        max-height: 500px;
+        max-height: 800px;
         /* 超過 500px 高度時出現滾動條 */
         overflow: auto;
         /* 添加滾動 */
@@ -75,10 +83,7 @@
         background-color: white;
     }
 
-    table {
-        width: 100%;
-        border-collapse: collapse;
-    }
+  
 
     th,
     td {
@@ -236,6 +241,9 @@
     </style>
     <script>
     $(document).ready(function() {
+
+
+
         $('#assignChildren').on('change', function() {
             var input = this.value;
             var datalistOptions = $('#children option'); // 使用 jQuery 選擇器
@@ -306,7 +314,7 @@
             if (!isFind) {
                 // If the input is not a valid option, clear the input
                 this.value = '';
-                alert("The children is invalid, please select it on the list.");
+                alert("The watch is invalid, please select it on the list.");
             }
         });
 
@@ -409,15 +417,7 @@
                     var recordsPerPage = 8; //
                     var totalPages = totalRecords / 8; // 
                     console.log("Error: AA" + data.length);
-                    $("#formRecord").html(""); // 清空表格内容
-                    $("#formRecord").append(
-                        "<tr><th class=sortingPointer scope='col' data-column=training_application_id> Watch ID</th>" +
-                        "<th class=sortingPointer scope='col' data-column=training_type >Children Name</th>" +
-                        "<th class=sortingPointer scope='col' data-column=school_name >Match Time</th>" +
-                        "<th class=sortingPointer scope='col' data-column=contact_person >Lowest-Highest Heart Beat</th>" +
-                        "<th class=sortingPointer scope='col' data-column=contact_phone >Location</th>" +
-                        "<th class=sortingPointer scope='col'  data-column=application_status>Modify</th></tr>"
-                    );
+                    $("#formRecord tbody").empty();
 
                     var pagesHTML =
                         '<ul class="pagination justify-content-center" id="pages">' +
@@ -435,7 +435,8 @@
                         }
                     }
 
-                    pagesHTML += '<li class="page-item page-link" id="next"  value="'+(totalPages+1)+'">»</li>' +
+                    pagesHTML += '<li class="page-item page-link" id="next"  value="' + (
+                            totalPages + 1) + '">»</li>' +
                         '</ul>';
                     $('#page').html(pagesHTML);
                     var count = 0;
@@ -460,7 +461,13 @@
                                 "<td><button type='button' value='" + row
                                 .watchChildrenID +
                                 "' class='modify btn btn-primary' data-bs-toggle='modal' data-bs-target='#modifyWatchChildren' style='background-color: #6efd88;background-color: rgb(13, 110, 253); color: #fff; border: none; padding: 10px 20px; border-radius: 5px;'>Modify</button></td>" +
-                                "</tr>";
+                                "<td>" +
+                                "<form id='checkoutID" + row.watchChildrenID + "' action='function/handleCheckOutChildrenPerOne.php' method='post'>" +
+                                    "<input type='hidden' name='checkOutWatchID' value='" + row.watchChildrenID + "' />" +
+                                    "<button type='button' class='btn btn-warning' onclick='checkoutChildPerOne(\"" + row.watchChildrenID + "\",\"" + row.lastName + row.firstName + "\")'><i class='bi bi-door-open-fill'></i></button>" +
+                                "</form>" +
+                            "</td>" +
+                                +"</tr>";
                             $("#formRecord").append(newRowHtml);
                             count++;
                         }
@@ -497,7 +504,7 @@
                 $('#pages li.pageNum').eq(lastIndex).addClass('active');
             }
 
-            
+
         });
         $('#page').on('click', '#next', function() {
             //currentPage =getCurrentPageIndex();
@@ -527,15 +534,8 @@
                 data: dataToSend,
                 dataType: "json",
                 success: function(data) {
-                    $("#formRecord").html(""); // 清空表格内容
-                    $("#formRecord").append(
-                        "<tr><th class=sortingPointer scope='col' data-column=training_application_id> Watch ID</th>" +
-                        "<th class=sortingPointer scope='col' data-column=training_type >Children Name</th>" +
-                        "<th class=sortingPointer scope='col' data-column=school_name >Match Time</th>" +
-                        "<th class=sortingPointer scope='col' data-column=contact_person >Lowest-Highest Heart Beat</th>" +
-                        "<th class=sortingPointer scope='col' data-column=contact_phone >Location</th>" +
-                        "<th class=sortingPointer scope='col'  data-column=application_status>Modify</th></tr>"
-                    );
+                    $("#formRecord tbody").empty();
+               
                     var count = 0;
                     var low = pageNum * 8;
                     var high = low + 8;
@@ -555,21 +555,27 @@
                                 "<td style='vertical-align: middle;'><b>" + row
                                 .lowestHeartBeat + " - " + row.highestHeartBeat +
                                 "</b></td>" +
+                                "<td><b><input type='text' class='heartBeatText' data-watch-id='" + row.watchChildrenID + "' id='H" + row.watchID + "' max='" + row.highestHeartBeat + "' min='" + row.lowestHeartBeat + "'> bpm</b></td>"+
                                 "<td style='vertical-align: middle;'><b>" + row
                                 .locationName + "</b></td>" +
                                 "<td><button type='button' value='" + row
                                 .watchChildrenID +
                                 "' class='modify btn btn-primary' data-bs-toggle='modal' data-bs-target='#modifyWatchChildren' style='background-color: #6efd88;background-color: rgb(13, 110, 253); color: #fff; border: none; padding: 10px 20px; border-radius: 5px;'>Modify</button></td>" +
-                                "</tr>";
-                            $("#formRecord").append(newRowHtml);
+                                "<td>" +
+                                "<form id='checkoutID" + row.watchChildrenID + "' action='function/handleCheckOutChildrenPerOne.php' method='post'>" +
+                                    "<input type='hidden' name='checkOutWatchID' value='" + row.watchChildrenID + "' />" +
+                                    "<button type='button' class='btn btn-warning' onclick='checkoutChildPerOne(\"" + row.watchChildrenID + "\",\"" + row.lastName + row.firstName + "\")'><i class='bi bi-door-open-fill'></i></button>" +
+                                "</form>" +
+                            "</td>" +"</tr>";
+                            $("#formRecord tbody").append(newRowHtml);
                         }
                         count++;
                         if (count == high) {
                             return false;
                         }
                     });
-                    
-                    
+
+
 
 
                 },
@@ -581,9 +587,16 @@
 
         }
     });
+
+    
     </script>
 
-
+    <?php
+  include "non-function/library_css.php"
+    ?>
+    <?php
+  include "function/watchHandleForHeartBeat.php"
+    ?>
     <!-- Content -->
     <main id="main" class="main">
         <div id="loading-overlay" class="loading-overlay">
@@ -595,11 +608,10 @@
         </div><!-- End Page Title -->
 
 
-
         <div class="card table-responsive" style="max-width: 1500px;margin: 0 auto;">
             <div class="card-body" style="background-color: white;">
                 <br>
-
+                <h4 id="connectStatusHeader">Connetc Status:<span id="connectStatus">OFF</span></h4>
                 <div class="container">
                     <div class="row justify-content-end mt-3">
                         <div class="col-auto">
@@ -611,8 +623,78 @@
                             <button type="button" class="btn btn-primary editButton" data-bs-toggle="modal"
                                 data-bs-target="#addWatchChildren">Assign Watch</button>
                         </div>
+                        <div class="col-auto">
+                        <button id="runPythonScript" class="btn btn-success">Connect</button>
+                        </div>
+                        <div class="col-auto">
+                        <button id="stopPythonScript" class="btn btn-danger">Stop Connect</button>
+                        </div>
                     </div>
                 </div>
+               
+                <script>
+            document.getElementById('runPythonScript').addEventListener('click', function() {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', 'function/callHeatBeatPython.php', true);
+                document.getElementById('connectStatus').textContent = 'ON';
+
+                xhr.onload = function() {
+                    if (xhr.status === 200) {
+                        var response = JSON.parse(xhr.responseText);
+                        if (response.error) {
+                            console.error(response.error);
+
+                        } else {
+                            console.log('Python Output:', response.output);
+
+                        }
+                    } else {
+                        console.error('Request failed.  Returned status of ' + xhr.status);
+                    }
+                };
+                xhr.send();
+            });
+
+            document.getElementById('stopPythonScript').addEventListener('click', function() {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', 'function/stopCallHeartBeatPython.php', true);
+                document.getElementById('connectStatus').textContent = 'OFF';
+
+                xhr.onload = function() {
+                    if (xhr.status === 200) {
+                        try {
+                            var response = JSON.parse(xhr.responseText);
+                            if (response.success) {
+                                console.log(response.message);
+
+                            } else {
+                                console.error(response.message);
+                            }
+                        } catch (e) {
+                            console.error('Error parsing response as JSON:', xhr.responseText);
+                        }
+                    } else {
+                        console.error('Request failed. Returned status of ' + xhr.status);
+                    }
+                };
+                xhr.onerror = function() {
+                    console.error('Network error occurred during the request.');
+                };
+                xhr.send();
+            });
+            function checkoutChildPerOne(id, name) {
+                var confirmation = confirm("Do you want to check out " + name + "?");
+                if (confirmation) {
+                    var form = document.getElementById('checkoutID' + id);
+                    if (form) {
+                        form.submit();
+                    } else {
+                        console.error('Form not found');
+                    }
+                }
+            }
+
+            </script>
 
                 <h5 class="card-title"></h5>
 
@@ -624,8 +706,9 @@
 
                         <div class="col">
                             <div class='table-responsive formList'>
+                                
                                 <table class='table' id="formRecord">
-
+                                    <thead>
                                     <tr>
                                         <th class="sortingPointer" data-column="training_application_id" scope='col'>
                                             Watch ID</th>
@@ -635,12 +718,17 @@
                                         <th class="sortingPointer" scope='col' data-column="contact_person">
                                             Lowest-Highest Heart
                                             Beat</th>
-
+                                        <th class="sortingPointer" scope='col' data-column="contact_person">
+                                            Heart Beat</th>
                                         <th class="sortingPointer" scope='col' data-column="application_status">Location
                                         </th>
                                         <th class="sortingPointer" scope='col' data-column="application_status">Modify
                                         </th>
+                                        <th class="sortingPointer" scope='col' data-column="application_status">Check-Out
+                                        </th>
                                     </tr>
+                                </thead>
+                                <tbody>
                                     <?php
                   $searchKeyword = "";
                   if (isset($_POST["searchText"])) {
@@ -653,8 +741,8 @@
                   if ($result->num_rows > 0) {
                     while ($row = $result->fetch_assoc()) {
 
-                      $watchsql = "SELECT * FROM watch WHERE watchID = $row[watchID] ";
-                      $watchresult = $conn->query($watchsql);
+                        $watchsql = "SELECT * FROM watch WHERE watchID = '" . $row['watchID'] . "'";
+                        $watchresult = $conn->query($watchsql);
                       $watchName = $watchresult->fetch_assoc();
 
                       $childrensql = "SELECT * FROM children WHERE id = '$row[childrenID]' ";
@@ -666,10 +754,18 @@
                       echo "<td style='vertical-align: middle;'><b>" . ($children['lastName'] .$children['firstName']). "</b></td>";
                       echo "<td style='vertical-align: middle;'><b>" . $row['matchWithChildrenTime'] . "</b></td>";
                       echo "<td style='vertical-align: middle;'><b>" . $row['lowestHeartBeat'] ." - ". $row['highestHeartBeat'] . "</b></td>";
+                      echo "<td style='vertical-align: middle;'><b><input type=text class= heartBeatText 
+                      data-watch-id='{$row['watchChildrenID']}' id=H".$watchName['MacAddress']." max=".$row['highestHeartBeat']." min=".$row['lowestHeartBeat']." >bpm</b></td>";
+
                       echo "<td style='vertical-align: middle;'><b>" . $row['locationName'] . "</b></td>";        
                       echo "<td><button type='button' value=$row[watchChildrenID] class='modify btn btn-primary' data-bs-toggle='modal' data-bs-target='#modifyWatchChildren'
-                      style='background-color: #6efd88;background-color: rgb(13, 110, 253); color: #fff; border: none; padding: 10px 20px; border-radius: 5px;'>Modify</button></td>";
-                      
+                      >Modify</button></td>";
+                      echo "<td>
+                      <form id=checkoutID".$row['watchChildrenID']." action=function/handleCheckOutChildrenPerOne.php method=post>
+                        <input type=hidden name=checkOutWatchID value=".$row['watchChildrenID']." />
+                        
+                      </form>
+                      <button type='button' class='btn btn-warning' onclick='checkoutChildPerOne(\"" . $row['watchChildrenID'] . "\",\"" . $children['lastName'] . $children['firstName'] . "\")'><i class='bi bi-door-open-fill'></i></button></td>";
                       echo "</tr>";
                       $counter = $counter + 1;
                       if ($counter == 8) {
@@ -680,6 +776,7 @@
                     echo "0 results";
                   }
                   ?>
+                  </tbody>
                                 </table>
                             </div>
                             <?php
@@ -865,7 +962,8 @@
                                     WHERE NOT EXISTS (
                                         SELECT 1 FROM watchChildren wc
                                         WHERE wc.watchID = w.watchID
-                                    )";                                    $result = $conn->query($sql);
+                                    )";                                   
+                                     $result = $conn->query($sql);
                                     if ($result->num_rows > 0) {
                                       while ($row = $result->fetch_assoc()) {
                                        
@@ -951,6 +1049,9 @@
             </div>
         </div>
     </main>
+
+
+
     <!-- End Content -->
 
     <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i

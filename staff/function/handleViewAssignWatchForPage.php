@@ -8,7 +8,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     WatchChildren.*, 
                     Watch.watchName, 
                     Children.firstName, 
-                    Children.lastName
+                    Children.lastName,
+                    watch.watchID
                 FROM 
                     WatchChildren
                 JOIN 
