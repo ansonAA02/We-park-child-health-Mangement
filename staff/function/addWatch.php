@@ -2,24 +2,28 @@
 session_start();
 require_once("conn.php");
 
-if(isset($_POST['add_email'])){    
+if(isset($_POST['addwatch'])){    
     extract($_POST);
 
-    $sql = "SELECT MAX(staffID) FROM `staff` ";
+    // 获取当前最大的 watchID
+    $sql = "SELECT MAX(watchID) AS maxWatchID FROM `watch`";
     $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
     $rc = mysqli_fetch_assoc($rs);
-    $staffID = $rc["MAX(staffID)"];
-    $get_numbers = str_replace("s", "", $staffID);
-    $id_increase = $get_numbers + 1;
-    $get_string = str_pad($id_increase, 9, 0, STR_PAD_LEFT);
-    $staffID = "s" . $get_string;
 
-    $sql = "INSERT INTO staff (staffID,email,firstName,lastName,phone,age,gender,isActivated, isDeleted) VALUES ('$staffID','$add_email','$add_firstName','$add_lastName','$add_phone','$add_age','$add_gender', 'F', 'F')";
-    mysqli_query($conn, $sql);
+    // 提取数字部分并递增
+    $maxIdNum = intval(substr($rc["maxWatchID"], 1)) + 1;
+    $newWatchID = 'W' . str_pad($maxIdNum, 3, '0', STR_PAD_LEFT);
 
-    $sql2 = "INSERT INTO user (email,password,type,iconPath) VALUES ('$add_email','$add_email','staff', NULL)";
-    mysqli_query($conn, $sql2);
+    // 使用预处理语句插入新记录
+    $stmt = $conn->prepare("INSERT INTO watch (watchID, watchName, status, modelNumber, serialNumber, MacAddress) VALUES (?, ?, 'inactive', ?, ?, ?)");
+    $stmt->bind_param("sssss", $newWatchID, $Watch_Name, $Model_Number, $Serial_Number, $MacAddress);
+    
+    if($stmt->execute()){
+        echo "<script>alert('Added Watch Successfully');history.back();</script>";
+    } else {
+        echo "<script>alert('Failed to add watch');history.back();</script>";
+    }
 
-    echo "<script>alert('Added Staff Successfully');history.back();</script>";
+    $stmt->close();
 }
 ?>
