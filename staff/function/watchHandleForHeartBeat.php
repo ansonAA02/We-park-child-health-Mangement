@@ -100,6 +100,22 @@
                             inputElement.value = `${heartRate}`;
                             inputElement.dispatchEvent(new Event('change'));
                         }
+
+                        $.ajax({
+                                type: "POST",
+                                url: "function/handleUpdateHeartBeatInRealTime.php",
+                                data: {
+                                    macAdd: macAddress,
+                                    heartBeat: data.heart_rate
+                                },
+                                success: function(response) {
+                                    //console.log("成功发送数据到 PHP 文件");
+                                    //console.log("PHP 文件返回的响应：" + response);
+                                },
+                                error: function(jqXHR, textStatus, errorThrown) {
+                                    //console.error("发送数据到 PHP 文件失败：" + errorThrown);
+                                }
+                            });
                     } else {
                         //console.log(`无法获取设备 ${mac} 的心率数据`);
                     }

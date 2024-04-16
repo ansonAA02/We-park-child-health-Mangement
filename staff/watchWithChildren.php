@@ -717,9 +717,9 @@
                                         <th class="" data-column="school_mail" scope='col'>Match Time</th>
                                         <th class="sortingPointer" scope='col' data-column="contact_person">
                                             Lowest-Highest Heart
-                                            Beat</th>
+                                            Rate</th>
                                         <th class="sortingPointer" scope='col' data-column="contact_person">
-                                            Heart Beat</th>
+                                            Heart Rate</th>
                                         <th class="sortingPointer" scope='col' data-column="application_status">Location
                                         </th>
                                         <th class="sortingPointer" scope='col' data-column="application_status">Modify
@@ -912,13 +912,13 @@
 
                                 </div>
                                 <div class="form-group mb-3">
-                                    <label for="fruit">Lowest Heart Beat:</label>
+                                    <label for="fruit">Lowest Heart Rate:</label>
                                     <input type="number" class="form-control" id="assignLowestHeartBeat"
                                         name="assignLowestHeartBeat" placeholder="60" value="60" min="60" max="100"
                                         required>
                                 </div>
                                 <div class="form-group mb-3">
-                                    <label for="fruit">Highest Heart Beat:</label>
+                                    <label for="fruit">Highest Heart Rate:</label>
                                     <input type="number" class="form-control" id="assignHighHeartBeat"
                                         name="assignHighHeartBeat" placeholder="100" value="100" min="60" max="100"
                                         required>
@@ -994,7 +994,7 @@
 
                     </div>
                     <div class="modal-footer">
-                        <button class="btn btn-primary" type="submit">Add New Child</button>
+                        <button class="btn btn-primary" type="submit">Assign Watch</button>
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     </div>
                     </form>
@@ -1026,13 +1026,13 @@
 
                                 </div>
                                 <div class="form-group mb-3">
-                                    <label for="modifyLowestHeartBeat">Lowest Heart Beat:</label>
+                                    <label for="modifyLowestHeartBeat">Lowest Heart Rate:</label>
                                     <input type="number" class="form-control" id="modifyLowestHeartBeat"
                                         name="massignLowestHeartBeat" placeholder="60" value="60" min="60" max="100"
                                         required>
                                 </div>
                                 <div class="form-group mb-3">
-                                    <label for="modifyHighHeartBeat">Highest Heart Beat:</label>
+                                    <label for="modifyHighHeartBeat">Highest Heart Rate:</label>
                                     <input type="number" class="form-control" id="modifyHighHeartBeat"
                                         name="massignHighHeartBeat" placeholder="100" value="100" min="60" max="100"
                                         required>
