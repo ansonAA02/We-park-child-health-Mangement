@@ -1,0 +1,62 @@
+[
+    {
+        "sequence": 2,
+        "img_path": "assets\/img\/play2.jpg",
+        "English": {
+            "title": "Kids Graffiti",
+            "description": "Simple in design, yet artistic. Kids can paint and paint with their bare hands. Unlike drawing and writing, kids can use the large canvas to create anything they want."
+        },
+        "Chinese": {
+            "title": "兒童塗鴉",
+            "description": "設計簡單，但又不失藝術感。 孩子可以徒手畫畫。 與繪畫和寫作不同，孩子們可以使用大畫布來創造他們想要的任何東西。"
+        }
+    },
+    {
+        "sequence": 4,
+        "img_path": "assets\/img\/play1.jpg",
+        "English": {
+            "title": "Sand playing",
+            "description": "Helps children acquire the fine-motor skills needed to wield a small shovel and construct a castle or lake."
+        },
+        "Chinese": {
+            "title": "玩沙遊戲",
+            "description": "幫助孩子獲得使用小鏟子和建造城堡或湖泊所需的精細運動技能。"
+        }
+    },
+    {
+        "sequence": 7,
+        "img_path": "assets\/img\/gamezoneImg17090609437.JPG",
+        "English": {
+            "title": "Title",
+            "description": "Description"
+        },
+        "Chinese": {
+            "title": "Title(Chinese)",
+            "description": "Description(Chinese)"
+        }
+    },
+    {
+        "sequence": 9,
+        "img_path": "assets\/img\/play3.jpg",
+        "English": {
+            "title": "Mud playing",
+            "description": "Mud play is a wonderful activity for kids to engage in that not only helps them create priceless childhood memories but also helps them learn, unwind, and express their creativity."
+        },
+        "Chinese": {
+            "title": "玩泥沙",
+            "description": "幫助孩子獲得使用小鏟子和建造城堡或湖泊所需的精細運動技能。"
+        }
+    },
+    {
+        "sequence": 10,
+        "img_path": "assets\/img\/gamezoneImg17065799089.png",
+        "English": {
+            "title": "title",
+            "description": "Description"
+        },
+        "Chinese": {
+            "title": "Title(Chinese)",
+            "description": "Description(Chinese)"
+        }
+    }
+]

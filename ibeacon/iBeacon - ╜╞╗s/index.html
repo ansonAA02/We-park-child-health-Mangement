@@ -1,0 +1,94 @@
+<!--<!DOCTYPE html>
+<html>
+<head>
+    <title>BLE RSSI</title>
+</head>
+<body>
+
+<div>
+    <table>
+        <tr>
+            <th>设备 ID</th>
+            <th>RSSI</th>
+        </tr>
+        <tr>
+            <td>
+                <div id="rssi-99:99:99:99:99:99"></div>
+            </td>
+            <td>
+                <div id="rssi-value-99:99:99:99:99:99"></div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div id="rssi-AA:AA:AA:AA:AA:AA"></div>
+            </td>
+            <td>
+                <div id="rssi-value-AA:AA:AA:AA:AA:AA"></div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div id="rssi-BB:BB:BB:BB:BB:BB"></div>
+            </td>
+            <td>
+                <div id="rssi-value-BB:BB:BB:BB:BB:BB"></div>
+            </td>
+        </tr>
+    </table>
+    </div>
+    
+    <script>
+        setInterval(function () {
+            fetch('/ble-data').then(function (response) {
+                return response.json(); //解析JSON
+            }).then(function (json) {
+                //遍历JSON对象的每一对键值对，以显示RSSI值
+                Object.keys(json).forEach(function (key) {
+                    //获取当前设备的RSSI值
+                    var rssi = json[key];
+                    //将当前设备的ID与RSSI值分别分配给两个变量
+                    var id = "rssi-value-" + key;
+                    var divId = "rssi-" + key;
+                    //使用获取到的当前设备信息设置HTML元素
+                    document.getElementById(id).innerHTML = rssi;
+                    document.getElementById(divId).innerHTML = key;
+                });
+            });
+        }, 1000);
+    </script>
+
+</body>
+</html>-->
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BLE RSSI</title>
+</head>
+<body>
+    <h1>BLE RSSI</h1>
+    <p>RSSI 1: <span id="rssi"></span> dBm</p>
+    <p>RSSI 2: <span id="rssi2"></span> dBm</p>
+    <p>RSSI 3: <span id="rssi3"></span> dBm</p>
+    <p>RSSI 4: <span id="rssi4"></span> dBm</p>
+    <p>RSSI 5: <span id="rssi5"></span> dBm</p>
+    
+
+    <script>
+        setInterval(function() {　//setInterval -> 定期從服務器獲取數據並更新網頁內容
+            fetch('/ble-data').then(function(response) { //fetch -> send the get request to the service
+                return response.text(); //return the response text
+            }).then(function(text) { //get the response text and output to the websites
+                document.getElementById("rssi").innerHTML = text; 
+            });
+        }, 1000);
+    </script>
+    
+</body>
+</html>
+
+

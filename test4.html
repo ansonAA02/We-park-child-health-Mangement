@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Canvas 隨機座標</title>
+</head>
+
+<body>
+    <canvas id="myCanvas"></canvas>
+    <script>
+        var canvas = document.getElementById("myCanvas");
+
+        var ctx = canvas.getContext("2d");
+
+        canvas.width = 1000;
+        canvas.height = 1000;
+
+        var img = new Image();
+        img.src = "assets/img/icon.png";
+        var x = Math.floor(Math.random() * canvas.width);
+        var y = Math.floor(Math.random() * canvas.height);
+        img.onload = function () {
+            ctx.drawImage(img, x, y);
+        }
+
+        setInterval(function () {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            x = Math.floor(Math.random() * canvas.width);
+            y = Math.floor(Math.random() * canvas.height);
+
+            ctx.drawImage(img, x, y);
+        }, 1000);
+
+    </script>
+</body>
+
+</html>
