@@ -3,7 +3,7 @@
 include 'conn.php';
 // 
 $pythonScriptPath = 'scan_devices.py';
-$output = shell_exec("python $pythonScriptPath");
+$output = shell_exec("python.exe $pythonScriptPath");
 $devices = json_decode($output, true);
 
 // 准备查询以检查 MAC 地址是否存在

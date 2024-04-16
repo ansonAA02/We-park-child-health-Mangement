@@ -946,7 +946,7 @@
 
         document.getElementById('scanBtn').addEventListener('click', function() {
           var xhr = new XMLHttpRequest();
-          xhr.open('GET', 'function/call_scan_devices.php', true);
+          xhr.open('GET', 'call_scan_devices.php', true);
           var list = document.getElementById('devicesList');
           var closeBtn = document.getElementById('closeBtn');
           list.innerHTML = '<li class="list-group-item">Loading...</li>';
