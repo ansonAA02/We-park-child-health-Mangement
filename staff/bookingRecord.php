@@ -146,7 +146,7 @@
                         <center>Manage</center>
                       </th>
                       <th scope='col'>
-                        <center>Check In</center>
+                        <center>Check In/Out</center>
                       </th>
                     </tr>
                   </thead>
@@ -372,7 +372,7 @@
 
           var tdViewReceipt = document.createElement("td");
           var tdManage = document.createElement("td");
-          var tdCheckIn = document.createElement("td");
+          var tdCheckInOut = document.createElement("td");
           tdPaymentStatus.classList = "text-center"
           tdPaymentStatus.textContent = isPaid === "T" ? "Paid" : "Not Paid";
           dom_status = null;
@@ -380,8 +380,7 @@
             dom_status = "<a class='badge rounded-pill bg-danger text-white w-100'>Rejected</a>";
           } else if (bookingStatus == "Cancelled") {
             dom_status = "<a class='badge rounded-pill bg-danger text-white w-100'>Cancelled</a>";
-          }
-          else if (bookingStatus == "Waiting Payment") {
+          } else if (bookingStatus == "Waiting Payment") {
             dom_status = "<a class='badge rounded-pill bg-warning text-dark w-100'>Waiting Payment</a>";
           } else if (bookingStatus == "Completed") {
             dom_status = "<a class='badge rounded-pill bg-info text-dark w-100'>Completed</a>";
@@ -389,14 +388,23 @@
             dom_status = "<a class='badge rounded-pill bg-success text-white w-100'>Approved</a>";
           } else if (bookingStatus == "Waiting Approve") {
             dom_status = "<a class='badge rounded-pill bg-secondary text-white w-100'>Waiting Approve</a>";
+          } else if (bookingStatus == "Checked In") {
+            dom_status = "<a class='badge rounded-pill bg-primary text-white w-100'>Checked In</a>";
           }
           tdStatus.classList = "justify-content-center h-100"
           tdStatus.innerHTML = dom_status;
-          tdCheckIn.innerHTML = `<form action='function/handleCheckInChildren.php' method='POST'><input type='hidden' name='bookingId' value='${bookingId}' /><button type="submit" 
-          class="bi bi-box-arrow-in-right btn btn-success ${bookingStatus !== "Approved" ? "disabled" : ""}"></button></form>`;
 
+          if (bookingStatus === "Approved") {
+            tdCheckInOut.innerHTML = `<center><form action='function/handleCheckInChildren.php' method='POST'><input type='hidden' name='bookingId' value='${bookingId}' />
+          <button type="submit" class="bi bi-box-arrow-in-right btn btn-success " ${bookingStatus !== "Approved" ? "disabled" : ""}></button></form></center>`;
+          } else if (bookingStatus === "Checked In") {
+            tdCheckInOut.innerHTML = `<center><form action='function/handleCheckOutByBookingId.php' method='POST'><input type='hidden' name='bookingId' value='${bookingId}' />
+          <button type="submit" class="bi bi-box-arrow-in-right btn btn-success " ${bookingStatus !== "Checked In" ? "disabled" : ""}></button></form></center>`;
+          } else{
+            tdCheckInOut.innerHTML= "<center>N/A</center>";
+          }
 
-          var tds = [tdStatus, tdPaymentStatus, tdViewReceipt, tdManage, tdCheckIn]
+          var tds = [tdStatus, tdPaymentStatus, tdViewReceipt, tdManage, tdCheckInOut]
           tds.forEach((td) => {
             row.append(td);
           })

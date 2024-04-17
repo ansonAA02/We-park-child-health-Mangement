@@ -1,11 +1,11 @@
 <?php
 
-if ($_SERVER["REQUEST_METHOD"] === "POST" || $_SERVER["REQUEST_METHOD"] === "GET") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
     include "./conn.php";
     if ($conn->connect_error) {
         die("Connection failed: " . $conn->connect_error);
     }
-    $bookingId = $_GET["bookingId"];
+    $bookingId = $_POST["bookingId"];
     $sqlUpdateWatchStatus = "UPDATE watch
         JOIN booking_children ON booking_children.watchId = watch.watchId
         SET watch.isOccupied = false
@@ -13,11 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" || $_SERVER["REQUEST_METHOD"] === "GET
     $stmt = $conn->prepare($sqlUpdateWatchStatus);
 
     $stmt->bind_param("s", $bookingId);
-    if ($stmt->execute()) {
-        echo "Update watch Status successful.";
-    } else {
-        echo "Error executing the statement: " . mysqli_error($conn);
-    }
+    $stmt->execute();
 
     $sqlUpdateBookingStatus = "UPDATE booking
         SET `booking`.`bookingStatus` = 'Completed'
@@ -25,11 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" || $_SERVER["REQUEST_METHOD"] === "GET
     $stmt = $conn->prepare($sqlUpdateBookingStatus);
 
     $stmt->bind_param("s", $bookingId);
-    if ($stmt->execute()) {
-        echo "Update Booking Status successful.";
-    } else {
-        echo "Error executing the statement: " . mysqli_error($conn);
-    }
+    $stmt->execute();
 
     $sqlDeleteChildren = "DELETE watchchildren FROM `watchchildren`
         JOIN `booking_children` ON `booking_children`.`childrenId` = `watchchildren`.`childrenId`
@@ -42,11 +34,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" || $_SERVER["REQUEST_METHOD"] === "GET
         $stmt->bind_param("s", $bookingId);
 
         // Execute the statement
-        if ($stmt->execute()) {
-            echo "Delete Children successful.";
-        } else {
-            echo "Error executing the statement: " . $stmt->error;
-        }
+        $stmt->execute();
+
 
         // Close the statement
         $stmt->close();
@@ -56,6 +45,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" || $_SERVER["REQUEST_METHOD"] === "GET
 
     // Close the database connection
     $conn->close();
+    header("location:../bookingRecord.php");
 }
 
 ?>
