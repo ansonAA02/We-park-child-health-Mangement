@@ -5,6 +5,7 @@ $email = $_POST['email'];
 $password = $_POST['pw'];
 $phone = $_POST['phone'];
 $type = $_POST['role'];
+$hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
 if ($type == "public_user") {
     $firstName = $_POST['first_name'];
@@ -17,7 +18,7 @@ if ($type == "public_user") {
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $sql = "INSERT INTO user (email,password,type) VALUES ('$email','$password','$type')";
+    $sql = "INSERT INTO user (email,password,type) VALUES ('$email','$hashedPassword','$type')";
     if (!mysqli_query($conn, $sql)) {
         echo $conn->error;
     }

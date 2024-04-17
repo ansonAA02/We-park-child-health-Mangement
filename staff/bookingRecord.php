@@ -108,13 +108,11 @@
                           <th>Age</th>
                           <th>Gender</th>
                           <th>Special Need</th>
+                          <th>Watch Id</th>
 
                         </thead>
                         <tbody id="childrenData">
-                          <td>CHAN Tsz Lok</td>
-                          <td>9</td>
-                          <td>M</td>
-                          <td>on9</td>
+
                         </tbody>
                       </table>
                     </div>
@@ -147,7 +145,9 @@
                       <th scope='col'>
                         <center>Manage</center>
                       </th>
-                      <th scope='col'></th>
+                      <th scope='col'>
+                        <center>Check In</center>
+                      </th>
                     </tr>
                   </thead>
                   <tbody id='myTable'>
@@ -158,6 +158,7 @@
                   <ul class="pagination justify-content-center" id="pages">
 
                   </ul>
+
                 </nav>
                 <!-- Default Table -->
 
@@ -271,11 +272,11 @@
     </div>
 
 
-
   </div>
 
 
   <script>
+
     $(document).ready(function () {
       /************************************************* table seperate page ************************************************/
       var row_each_page = 8;
@@ -296,6 +297,12 @@
       var btnUpdateBookingChildren = document.getElementById("btnUpdateBookingChildren")
       //childrenModal End
 
+      function createElementToRow(row, type, textContent) {
+        var td = document.createElement(type);
+        td.textContent = textContent;
+        row.append(td);
+        return td;
+      }
 
       get_bookings();
       function get_bookings() {
@@ -322,6 +329,7 @@
         });
       }
 
+
       //display table
       function display_booking_data(booking_data) {
         console.log(booking_data)
@@ -336,35 +344,35 @@
           const end_time = end && end.split(' ')[1];
           var row = document.createElement("tr");
           row.classList.add("align-middle")
-          function createElementToRow(type, textContent) {
-            var td = document.createElement(type);
-            td.textContent = textContent;
-            row.append(td);
-            return td;
-          }
-          var tdIndex = createElementToRow("th", bookingId);
-          var td_booking_date = createElementToRow("td", date);
-          var tdEmail = createElementToRow("td", email);
-          var tdPhone = createElementToRow("td", phone1 === null || phone1 === "" ? phone2 : phone1);
-          var tdTimeSlot = createElementToRow("td", start_time + "-" + end_time);
-          var tdChildrenNumber = createElementToRow("td", null);
+
+
+          let tdIndex = createElementToRow(row, "th", bookingId);
+          var td_booking_date = createElementToRow(row, "td", date);
+          var tdEmail = createElementToRow(row, "td", email);
+          var tdPhone = createElementToRow(row, "td", phone1 === null || phone1 === "" ? phone2 : phone1);
+          var tdTimeSlot = createElementToRow(row, "td", start_time + "-" + end_time);
+          var tdChildrenNumber = createElementToRow(row, "td", null);
+
+          //setting button to display data from booking_children
           var btnDisplayChildren = document.createElement("button");
           btnDisplayChildren.value = bookingId;
           btnDisplayChildren.classList = "btn btn-outline-primary m-1"
           btnDisplayChildren.setAttribute("data-bs-toggle", "modal")
           btnDisplayChildren.setAttribute("data-bs-target", "#childrenModal")
+          btnDisplayChildren.setAttribute("data-status", bookingStatus)
           btnDisplayChildren.textContent = number
           btnDisplayChildren.style.width = "60px"
-          btnDisplayChildren.value = bookingId;
-          btnDisplayChildren.setAttribute("data-status", bookingStatus)
 
           tdChildrenNumber.value = bookingId;
           tdChildrenNumber.append(btnDisplayChildren)
+
+
           var tdStatus = document.createElement("td");
           var tdPaymentStatus = document.createElement("td");
 
           var tdViewReceipt = document.createElement("td");
           var tdManage = document.createElement("td");
+          var tdCheckIn = document.createElement("td");
           tdPaymentStatus.classList = "text-center"
           tdPaymentStatus.textContent = isPaid === "T" ? "Paid" : "Not Paid";
           dom_status = null;
@@ -384,7 +392,11 @@
           }
           tdStatus.classList = "justify-content-center h-100"
           tdStatus.innerHTML = dom_status;
-          var tds = [tdStatus, tdPaymentStatus, tdViewReceipt, tdManage]
+          tdCheckIn.innerHTML = `<form action='function/handleCheckInChildren.php' method='POST'><input type='hidden' name='bookingId' value='${bookingId}' /><button type="submit" 
+          class="bi bi-box-arrow-in-right btn btn-success ${bookingStatus !== "Approved" ? "disabled" : ""}"></button></form>`;
+
+
+          var tds = [tdStatus, tdPaymentStatus, tdViewReceipt, tdManage, tdCheckIn]
           tds.forEach((td) => {
             row.append(td);
           })
@@ -604,22 +616,19 @@
       //~~~~~~~childrenMOdal details~~~~~~~~~~~
 
       $("#childrenModal").on("show.bs.modal", function (e) {
-        var availableNumber = 0;
-
-        var bookingId = e.relatedTarget.value;
-        var title = document.getElementById("childrenTitle");
-        var idToBeDeleted = [];
-        var childrenToBeAdded = [];
-        var status = e.relatedTarget.getAttribute("data-status");
-        var isUpdating = false;
+        let availableNumber = 0;
+        let bookingId = e.relatedTarget.value;
+        let title = document.getElementById("childrenTitle");
+        let idToBeDeleted = [];
+        let childrenToBeAdded = [];
+        let status = e.relatedTarget.getAttribute("data-status");
+        let isUpdating = false;
         btnAddChildren.style.display = status === "Completed" || status === "Approved" ? "none" : "block"
         btnDeleteCheckedChildren.style.display = status === "Completed" || status === "Approved" ? "none" : "block"
 
-        //console.log(availableNumber);
         title.textContent = bookingId;
         get_bookingChildren_data(bookingId);
         get_availableNumber(bookingId);
-
         function get_availableNumber(bookingId) {
           fetch(`./function/get_availableNumber.php?bookingId=${bookingId}`)
             .then((res) => res.text())
@@ -631,50 +640,55 @@
           fetch(`./function/get_bookingChildren.php?bookingId=${bookingId}`)
             .then((res) => res.json())
             .then((data) => {
+              console.log(data)
               display_bookingChildren_data(data);
             }).catch(e => console.log(e))
         }
 
         function display_bookingChildren_data(data) {
-          var childrenData = JSON.parse(JSON.stringify(data));
+          let childrenData = data
+          console.log(data.length)
           childrenData.sort((a, b) => {
             if (a.lastName.toLowerCase() !== b.lastName.toLowerCase()) {
               return a.lastName.toLowerCase().localeCompare(b.lastName.toLowerCase());
             } else {
               return a.firstName.toLowerCase().localeCompare(b.firstName.toLowerCase());
             }
-
           })
-          //data[0].firstName="on9"
-          //childrenData[0].firstName="on9"
-          //console.log(childrenData)
-          var tbody = document.getElementById("childrenData");
-          var display_total_number = document.getElementById("displayTotalChildrenNumber")
-          var displayAvailableNumber = document.getElementById("displayAvailableNumber");
+
+          let tbody = document.getElementById("childrenData");
+          let display_total_number = document.getElementById("displayTotalChildrenNumber")
+          let displayAvailableNumber = document.getElementById("displayAvailableNumber");
           displayAvailableNumber.textContent = availableNumber;
-          display_total_number.textContent = data.length;
+          display_total_number.textContent = childrenData.length;
           tbody.innerHTML = "";
 
           for (var child of childrenData) {
-            var id = child.id;
-            var name = child.lastName + " " + child.firstName;
+            let id = child.id;
+            let name = child.lastName + " " + child.firstName;
             //            var phone = child.contact_phone;
-            var age = child.age;
-            var gender = child.gender;
-            var specialNeed = child.specialNeed === null ? "N/A" : child.specialNeed;
-            var row = document.createElement("tr");
-            var tdCheckBox = document.createElement("td")
-            var checkbox = document.createElement("input");
-            checkbox.setAttribute("type", "checkbox")
-            checkbox.value = id;
-            tdCheckBox.append(checkbox)
-            var tdName = document.createElement("td");
-            var tdAge = document.createElement("td");
-            var tdGender = document.createElement("td");
-            var tdSpecialNeed = document.createElement("td");
+            let age = child.age;
+            let gender = child.gender;
+            let specialNeed = child.specialNeed === null ? "N/A" : child.specialNeed;
+            let watchId = child.watchId === null ? "Not Assigned" : child.watchId;
+
+            let row = document.createElement("tr");
+            let tdCheckBox = document.createElement("td")
+            let tdWatchId = document.createElement("td");
+            tdWatchId.textContent = watchId;
+            if (status === "Waiting Approve") {
+              let checkbox = document.createElement("input");
+              checkbox.setAttribute("type", "checkbox")
+              checkbox.value = id;
+              tdCheckBox.append(checkbox)
+            }
+            let tdName = document.createElement("td");
+            let tdAge = document.createElement("td");
+            let tdGender = document.createElement("td");
+            let tdSpecialNeed = document.createElement("td");
             //var tdPhone = document.createElement("td");
 
-            var tds = [tdCheckBox, tdName, tdAge, tdGender, tdSpecialNeed];
+            let tds = [tdCheckBox, tdName, tdAge, tdGender, tdSpecialNeed, tdWatchId];
             tds.forEach((td) => {
               row.append(td);
             })

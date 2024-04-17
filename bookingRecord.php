@@ -112,6 +112,8 @@
     "Search..."=>"Search...",
     
     //status
+    "Rejected"=>"Rejected",
+
     "Waiting Payment"=>"Waiting Payment",
     "Completed"=>"Completed",
     "Approved"=>"Approved",
