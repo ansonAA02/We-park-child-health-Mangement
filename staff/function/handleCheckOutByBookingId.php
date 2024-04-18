@@ -8,8 +8,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $bookingId = $_POST["bookingId"];
     $sqlUpdateWatchStatus = "UPDATE watch
         JOIN booking_children ON booking_children.watchId = watch.watchId
-        SET watch.isOccupied = false
-        WHERE bookingId = ? AND isOccupied = true";
+        SET `watch`.`status` = 'activate'
+        WHERE bookingId = ? AND `watch`.`status` = 'in use'";
     $stmt = $conn->prepare($sqlUpdateWatchStatus);
 
     $stmt->bind_param("s", $bookingId);

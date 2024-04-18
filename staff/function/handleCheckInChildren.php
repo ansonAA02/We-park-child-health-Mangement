@@ -2,21 +2,21 @@
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     include "./conn.php";
+    $bookingId = $_POST["bookingId"];
     if ($conn->connect_error) {
         die("Connection failed: " . $conn->connect_error);
     }
-    $sql = "SELECT watchId FROM watch WHERE `isOccupied` = false";
+    $sql = "SELECT watchId FROM watch WHERE `watch`.`status` = 'activate";
     $result = mysqli_query($conn, $sql);
     $watchIds = [];
     $childrenIds = [];
-    $bookingId = $_POST["bookingId"];
     if ($result) {
         while ($row = mysqli_fetch_assoc($result)) {
             $watchId = $row['watchId'];
             $watchIds[] = $watchId;
         }
     } else {
-       // echo "Error executing the query: " . mysqli_error($connection);
+        // echo "Error executing the query: " . mysqli_error($connection);
     }
     $sqlBookingChildren = "SELECT `booking_children`.`childrenId`  FROM `booking_children`
     WHERE `booking_children`.`bookingId` = ?";
@@ -31,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         while ($row = mysqli_fetch_assoc($resultBookingChildren)) {
             $childId = $row['childrenId'];
             $childrenIds[] = $childId;
-          //  echo $childId;
+            //  echo $childId;
         }
         //print_r($watchIds);
         //echo "<br />";
@@ -57,7 +57,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             //echo "Query executed successfully. Affected rows: " . $conn->affected_rows;
         }
 
-        $changeWatchStatusSQL = "UPDATE watch SET `isOccupied` =  true  WHERE `watchID` = '" . $watchIds[$i] . "'";
+        $changeWatchStatusSQL = "UPDATE watch SET `status` =  'in use'  WHERE `watchID` = '" . $watchIds[$i] . "'";
 
         $result = $conn->query($changeWatchStatusSQL);
         if ($result === false) {
@@ -74,6 +74,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } else {
             //echo "Query executed successfully. Affected rows: " . $conn->affected_rows;
         }
+    }
+    $sqlUpdateBookingStatus = "UPDATE booking SET `booking`.`bookingStatus` = 'Checked In' WHERE `booking`.`bookingId` = ?";
+    $stmt = $conn->prepare($sqlUpdateBookingStatus);
+    $stmt->bind_param("s", $bookingId);
+
+    if ($stmt->execute()) {
+        echo "<script>Alert('Checked In')</script>";
+    } else {
+        echo "<script>Alert('Fail Check In')</script>";
     }
     $conn->close();
     header("Location:../bookingRecord.php");

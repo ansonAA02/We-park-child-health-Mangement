@@ -79,13 +79,11 @@
 
   <?php
   session_start();
-  require_once("./function/conn.php");
+  require_once ("./function/conn.php");
   include 'non-function/header.php';
   include 'non-function/sidebar.php';
-  require_once("./function/conn.php");
-
+  require_once ("./function/conn.php");
   if (!isset($_SESSION['Language'])) {
-
     $_SESSION['Language'] = "English";
   }
   ?>
@@ -192,7 +190,7 @@
 
           <!-- Comment -->
           <?php
-          require_once("function/conn.php");
+          require_once ("function/conn.php");
           $sql = "SELECT booking.email,user.type,booking.freeback FROM booking JOIN user ON booking.email=user.email WHERE booking.freeback IS NOT NULL AND booking.freeback != '' AND booking.isShowFeedback = 'T' "; //GROUP BY booking.email ORDER BY booking.lastModificationTime  DESC 
           $rs = mysqli_query($conn, $sql) or die(mysqli_error($conn));
           while ($rc = mysqli_fetch_assoc($rs)) {
