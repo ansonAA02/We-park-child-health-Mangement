@@ -456,6 +456,9 @@
                                 "<td style='vertical-align: middle;'><b>" + row
                                 .lowestHeartBeat + " - " + row.highestHeartBeat +
                                 "</b></td>" +
+                                "<td><b><input type='text' class='heartBeatText' data-watch-id='" + row.watchChildrenID + "' id='H" + row.watchID + "' max='" + row.highestHeartBeat + "' min='" + row.lowestHeartBeat + "'> bpm</b></td>"+
+
+
                                 "<td style='vertical-align: middle;'><b>" + row
                                 .locationName + "</b></td>" +
                                 "<td><button type='button' value='" + row
@@ -556,8 +559,12 @@
                                 .lowestHeartBeat + " - " + row.highestHeartBeat +
                                 "</b></td>" +
                                 "<td><b><input type='text' class='heartBeatText' data-watch-id='" + row.watchChildrenID + "' id='H" + row.watchID + "' max='" + row.highestHeartBeat + "' min='" + row.lowestHeartBeat + "'> bpm</b></td>"+
+                                
+                                
                                 "<td style='vertical-align: middle;'><b>" + row
-                                .locationName + "</b></td>" +
+                                .locationName + "</b></td>"
+                                
+                                +
                                 "<td><button type='button' value='" + row
                                 .watchChildrenID +
                                 "' class='modify btn btn-primary' data-bs-toggle='modal' data-bs-target='#modifyWatchChildren' style='background-color: #6efd88;background-color: rgb(13, 110, 253); color: #fff; border: none; padding: 10px 20px; border-radius: 5px;'>Modify</button></td>" +
@@ -958,11 +965,8 @@
                                 <datalist id="watch">
                                     <?php 
                                     
-                                    $sql = "SELECT * FROM watch w
-                                    WHERE NOT EXISTS (
-                                        SELECT 1 FROM watchChildren wc
-                                        WHERE wc.watchID = w.watchID
-                                    )";                                   
+                                    $sql = "SELECT * FROM watch
+                                    WHERE status = 'activate'";                                   
                                      $result = $conn->query($sql);
                                     if ($result->num_rows > 0) {
                                       while ($row = $result->fetch_assoc()) {

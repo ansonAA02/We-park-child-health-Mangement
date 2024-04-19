@@ -1,15 +1,26 @@
 <?php
 include 'conn.php';
 
-if($_SERVER["REQUEST_METHOD"] == "POST"){
-    $childID =$_POST['assignChild'];
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $childID = $_POST['assignChild'];
     $watchID = $_POST['assignWatch'];
     $LowestHeartBeat = $_POST['assignLowestHeartBeat'];
     $HighHeartBeat = $_POST['assignHighHeartBeat'];
-    echo $childID."  ".$watchID."  ".$LowestHeartBeat."  ".$HighHeartBeat;
-    
+    echo $childID . "  " . $watchID . "  " . $LowestHeartBeat . "  " . $HighHeartBeat;
+
     $sql = "INSERT INTO watchchildren (childrenID, watchID, matchWithChildrenTime,heartBeat, lowestHeartBeat, highestHeartBeat, locationName,heartBeatAccidentTime,locationAccidentTime,accidentMessage) VALUES ('$childID','$watchID',null,70,'$LowestHeartBeat','$HighHeartBeat','Waiting room',null,null,null)";
     mysqli_query($conn, $sql);
+    $sql = "UPDATE watch SET `status` = 'in use' WHERE watchID = '$watchID'";
+    if (mysqli_query($conn, $sql)) {
+        if (mysqli_affected_rows($conn) > 0) {
+            echo "Record updated successfully";
+        } else {
+            echo "No records were updated";
+        }
+    } else {
+        echo "Error updating record: " . mysqli_error($conn);
+    }
+
     mysqli_close($conn);
 }
 header("Location: ../watchWithChildren.php");

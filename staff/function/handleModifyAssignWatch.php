@@ -10,6 +10,16 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
     $watchChildrenID = $_POST['mwcHide'];
 
+    $sql = "SELECT watchID FROM watchchildren WHERE watchChildrenID = '$watchChildrenID'";
+    $result = mysqli_query($conn, $sql);
+ 
+    if ($row = mysqli_fetch_assoc($result)) {
+        $watchIDForRelease = $row['watchID'];
+        echo $watchIDForRelease;
+        $sql = "UPDATE watch SET `status` = 'activate' WHERE watchID = '$watchIDForRelease'";
+        mysqli_query($conn, $sql);
+    }
+
     $sql = "UPDATE watchchildren SET 
             childrenID = '$childID',
             watchID = '$watchID',
@@ -17,6 +27,9 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
             highestHeartBeat = '$HighHeartBeat'
             WHERE watchChildrenID = '$watchChildrenID'";
 
+    mysqli_query($conn, $sql);
+
+    $sql = "UPDATE watch SET `status` = 'in use' WHERE watchID = '$watchID'";
     mysqli_query($conn, $sql);
 }
 header("Location: ../watchWithChildren.php");
