@@ -5,8 +5,7 @@ if (isset($_POST['checkOutWatchID'])) {
     echo $watchChildrenID;
     $sql = "SELECT watchID FROM watchchildren WHERE watchChildrenID = '$watchChildrenID'";
     $result = mysqli_query($conn, $sql);
-    $sql = "SELECT watchID FROM watchchildren WHERE watchChildrenID = '$watchChildrenID'";
-    $result = mysqli_query($conn, $sql);
+ 
     if ($row = mysqli_fetch_assoc($result)) {
         $watchID = $row['watchID'];
         echo $watchID;

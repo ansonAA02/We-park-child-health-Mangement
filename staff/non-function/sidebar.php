@@ -88,18 +88,6 @@ echo '<i class="bi bi-table"></i>
           <li class="nav-item">';
 
 
-if ($_SERVER['SCRIPT_NAME'] == '/FYP-WePark/staff/watchWithChildren.php') {
-  echo '<a class="nav-link" href="watchWithChildren.php">';
-} else {
-  echo '<a class="nav-link collapsed" href="watchWithChildren.php">';
-}
-
-echo '<i class="bi bi-table"></i>
-                <span>Watch & Children</span>
-            </a>
-        </li>
-
-        <li class="nav-item">';
 
 
 if ($_SERVER['SCRIPT_NAME'] == '/FYP-WePark/staff/watchManagement.php') {
