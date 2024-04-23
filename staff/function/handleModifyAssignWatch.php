@@ -33,4 +33,4 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     $sql = "UPDATE watch SET `status` = 'in use' WHERE watchID = '$watchID'";
     mysqli_query($conn, $sql);
 }
-header("Location: ../watchWithChildren.php");
+ header("Location: ../watchWithChildren.php");
