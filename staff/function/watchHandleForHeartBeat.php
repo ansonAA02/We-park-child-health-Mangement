@@ -150,7 +150,7 @@
                     $('#heartBeatAccidentTable tbody').empty();
                     $.each(data, function (index, row) {
                         var emailFormID = "#Email" + row.watchChildrenID;
-                        
+
 
                         var html = "<tr>";
                         html += "<td><b>" + row.watchName + "</b></td>";
@@ -189,7 +189,63 @@
                 }
             });
         }
+        $(document).ready(function () {
+            $("#searchForAccidentChild").on("input", function () {
+                var inputValue = $(this).val();  // Get the value of the input field
 
+                // Define the data to send
+                var dataToSend = {
+                    keyword: inputValue
+                };
+
+                // Execute AJAX POST request
+                $.ajax({
+                    type: "POST",
+                    url: "function/getAccidentChildrenForChildren.php",
+                    data: dataToSend,  // Data sent to the server
+                    success: function (data) {
+                        console.log("get data:", data);
+                        var showHeartBeatAccidentInput = document.getElementById("showHeartBeatAccident");
+                        var mainElement = document.getElementById("heatBeatAccidentBlock");
+
+                        // Toggle the display based on data length
+                        if (showHeartBeatAccidentInput && mainElement) {
+                            mainElement.style.display = data.length > 0 ? "block" : "none";
+                        }
+
+                        // Clear and repopulate the table body
+                        $('#heartBeatAccidentTable tbody').empty();
+                        $.each(data, function (index, row) {
+                            var emailFormID = "#Email" + row.watchChildrenID;
+    
+                            var html = "<tr>";
+                            html += "<td><b>" + row.watchName + "</b></td>";
+                            html += "<td><b>" + (row.lastName + row.firstName) + "</b></td>";
+                            html += "<td><b>" + row.contact_phone + "</b></td>";
+                            html += "<td><b>" + row.lowestHeartBeat + " - " + row.highestHeartBeat + "</b></td>";
+                            html += "<td><b>" + row.heartBeatAccidentTime + "</b></td>";
+                            html += "<td><b>" + row.accidentMessage + " in " + row.locationName + "</b></td>";
+    
+                            html += "<td>";
+                            html += "<form id='handle" + row.watchChildrenID + "' method='post' action='function/handleHandleHeartBeatSafe.php'>";
+                            html += "<input type='hidden' name='watchChildrenIDForHandle' value='" + row.watchChildrenID + "'/>";
+                            html += "</form>";
+                            html += "<button type='button' onclick=\"submitForm('" + row.watchChildrenID + "', '" + row.lastName + row.firstName + "')\" class='btn btn-primary'>Handled</button>";
+                            html += "</td>";
+                            html += "<td><button type='button' class='btn btn-primary' data-bs-toggle='modal' data-bs-target='" + emailFormID + "'>Email</button></td>";
+    
+                            html += "</tr>";
+    
+                            $('#heartBeatAccidentTable tbody').append(html);
+                        });
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        console.error("Fail" + errorThrown);
+                    }
+                });
+            });
+
+        });
 
 
 
@@ -262,6 +318,8 @@
 
         // Restore scroll position when the page is loaded
         window.addEventListener('load', restoreScrollPosition);
+
+
     </script>
     <div id="heatBeatAccidentBlock">
         <main id="main" class="main">
@@ -299,7 +357,9 @@
                     }
 
                     ?>
-
+                    <div class="col">
+                        <input class="form-control" id="searchForAccidentChild" type="text" placeholder="Search..."><br>
+                    </div>
                     <table id="heartBeatAccidentTable" class='table'>
                         <thead>
                             <tr>
@@ -345,8 +405,8 @@
                 </div>
 
             </div>
-                <?php
-                $sql = "SELECT *
+            <?php
+            $sql = "SELECT *
             FROM watchchildren
             INNER JOIN watch ON watchchildren.watchID = watch.watchID
             INNER JOIN children ON watchchildren.childrenID = children.id
@@ -354,40 +414,40 @@
             ORDER BY heartBeatAccidentTime ASC";
 
 
-                $result = mysqli_query($conn, $sql);
-                while ($row = mysqli_fetch_assoc($result)) {
-                    $emialFormID = 'Email' . $row['watchChildrenID'];
+            $result = mysqli_query($conn, $sql);
+            while ($row = mysqli_fetch_assoc($result)) {
+                $emialFormID = 'Email' . $row['watchChildrenID'];
 
-                    echo "<div class='modal fade' id='" . $emialFormID . "' tabindex='-1'>"
-                        ?>
-                    <div class="modal-dialog modal-dialog-centered">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title">Email Parent:<?php echo $row['email']; ?></h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                            </div>
-                            <div class="modal-body">
-                                <form action="function/handleHeartRateIssueEmail.php" method="POST">
-                                    <div class="modal-body">
-                                        <textarea class="form-control"
-                                            name="emailMessage">We are Wepark, <?php echo ($row['lastName'] . $row['firstName']); ?> has some health issue. <?php echo $row['accidentMessage'] . "."; ?></textarea>
-                                    </div>
-                                    <input type="hidden" name="parentEmail" value="<?php echo $row['email']; ?>">
-                            </div>
-                            <div class="modal-footer">
-                                <input type="hidden" id="mwcHide" name="mwcHide">
-                                <input class="btn btn-primary" type="submit" value="Send">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            </div>
-                            </form>
+                echo "<div class='modal fade' id='" . $emialFormID . "' tabindex='-1'>"
+                    ?>
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Email Parent:<?php echo $row['email']; ?></h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
+                        <div class="modal-body">
+                            <form action="function/handleHeartRateIssueEmail.php" method="POST">
+                                <div class="modal-body">
+                                    <textarea class="form-control"
+                                        name="emailMessage">We are Wepark, <?php echo ($row['lastName'] . $row['firstName']); ?> has some health issue. <?php echo $row['accidentMessage'] . "."; ?></textarea>
+                                </div>
+                                <input type="hidden" name="parentEmail" value="<?php echo $row['email']; ?>">
+                        </div>
+                        <div class="modal-footer">
+                            <input type="hidden" id="mwcHide" name="mwcHide">
+                            <input class="btn btn-primary" type="submit" value="Send">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                        </form>
                     </div>
                 </div>
+        </div>
 
-                <?php
-                }
-                ?>
-   
+        <?php
+            }
+            ?>
+
 
 
     </main>

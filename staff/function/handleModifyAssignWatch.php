@@ -6,9 +6,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     $watchID = $_POST['massignWatch'];
     $LowestHeartBeat = $_POST['massignLowestHeartBeat'];
     $HighHeartBeat = $_POST['massignHighHeartBeat'];
-    echo $childID . "  " . $watchID . "  " . $LowestHeartBeat . "  " . $HighHeartBeat;
 
     $watchChildrenID = $_POST['mwcHide'];
+    echo $watchChildrenID ." ".$childID . "  " . $watchID . "  " . $LowestHeartBeat . "  " . $HighHeartBeat;
+
 
     $sql = "SELECT watchID FROM watchchildren WHERE watchChildrenID = '$watchChildrenID'";
     $result = mysqli_query($conn, $sql);
