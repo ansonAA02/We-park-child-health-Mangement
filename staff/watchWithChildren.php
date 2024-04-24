@@ -353,23 +353,17 @@
 
             $("#formRecord").on('click', '.modify', function () {
                 //console.log($(this).attr('name'));          
-<<<<<<< HEAD
                 childrenWatchID = $(this).val();
-=======
                 var childrenWatchID = $(this).val();
->>>>>>> dc5e8db6dfaccb8289071e15ba828d0d86f0e317
                 $.ajax({
                     url: "./function/getEditChildrenDetail.php?childrenId=" + childrenWatchID,
                     method: "GET",
                     dataType: "json",
                     success: function (res) {
-<<<<<<< HEAD
                         console.log(res);
                         $('input').val("");
-=======
                         console.log(res+"  "+childrenWatchID);
                        
->>>>>>> dc5e8db6dfaccb8289071e15ba828d0d86f0e317
                         $('#mwcHide').val(childrenWatchID);
                         $('#modifyChildren').val(res[0].childrenID);
                         $('#modifyWatch').val(res[0].watchID);
@@ -477,11 +471,8 @@
                                         .locationName + "</b></td>" +
                                     "<td><button type='button' value='" + row
                                         .watchChildrenID +
-<<<<<<< HEAD
                                     "' class='modify btn btn-primary' data-bs-toggle='modal' data-bs-target='#modifyWatchChildren' style='background-color: #6efd88;background-color: rgb(13, 110, 253); color: #fff; border: none; padding: 10px 20px; border-radius: 5px;'>Modify</button></td>" +
-=======
                                     "' class='modify btn btn-primary' data-bs-toggle='modal' data-bs-target='#modifyWatchChildren' >Modify</button></td>" +
->>>>>>> dc5e8db6dfaccb8289071e15ba828d0d86f0e317
                                     "<td>" +
                                     "<form id='checkoutID" + row.watchChildrenID + "' action='function/handleCheckOutChildrenPerOne.php' method='post'>" +
                                     "<input type='hidden' name='checkOutWatchID' value='" + row.watchChildrenID + "' />" +
@@ -583,12 +574,9 @@
                                         .locationName + "</b></td>"
 
                                     +
-<<<<<<< HEAD
                                     "<td><button type='button' value='" + row
                                         .watchChildrenID +
-=======
                                     "<td><button type='button' value='" + row.watchChildrenID +
->>>>>>> dc5e8db6dfaccb8289071e15ba828d0d86f0e317
                                     "' class='modify btn btn-primary' data-bs-toggle='modal' data-bs-target='#modifyWatchChildren' style='background-color: #6efd88;background-color: rgb(13, 110, 253); color: #fff; border: none; padding: 10px 20px; border-radius: 5px;'>Modify</button></td>" +
                                     "<td>" +
                                     "<form id='checkoutID" + row.watchChildrenID + "' action='function/handleCheckOutChildrenPerOne.php' method='post'>" +
@@ -614,14 +602,10 @@
                 });
 
 
-<<<<<<< HEAD
             }
         });
 
 
-=======
-            }
-        });
         //control connect text
         window.onbeforeunload = function () {
             var status = document.getElementById('connectStatus').textContent;
@@ -634,7 +618,6 @@
             }
         });
 
->>>>>>> dc5e8db6dfaccb8289071e15ba828d0d86f0e317
     </script>
 
     <?php
@@ -740,11 +723,8 @@
                         }
                     }
 
-<<<<<<< HEAD
-=======
 
 
->>>>>>> dc5e8db6dfaccb8289071e15ba828d0d86f0e317
                 </script>
 
                 <h5 class="card-title"></h5>
@@ -813,13 +793,8 @@
                                                 echo "<td style='vertical-align: middle;'><b><input type=text class= heartBeatText 
                       data-watch-id='{$row['watchChildrenID']}' id=H" . $watchName['MacAddress'] . " max=" . $row['highestHeartBeat'] . " min=" . $row['lowestHeartBeat'] . " >bpm</b></td>";
 
-<<<<<<< HEAD
                                                 echo "<td style='vertical-align: middle;'><b id='L" . $watchName['MacAddress'] . "'>" . $row['locationName'] . "</b></td>";
-                                                echo "<td><button type='button' value=$row[watchChildrenID] class='modify btn btn-primary' data-bs-toggle='modal' data-bs-target='#modifyWatchChildren'
-=======
-                                                echo "<td style='vertical-align: middle;'><b>" . $row['locationName'] . "</b></td>";
                                                 echo "<td><button type='button' value='$row[watchChildrenID]' class='modify btn btn-primary' data-bs-toggle='modal' data-bs-target='#modifyWatchChildren'
->>>>>>> dc5e8db6dfaccb8289071e15ba828d0d86f0e317
                       >Modify</button></td>";
                                                 echo "<td>
                       <form id=checkoutID" . $row['watchChildrenID'] . " action=function/handleCheckOutChildrenPerOne.php method=post>
@@ -1117,10 +1092,7 @@
     <?php
     include "non-function/library_js.php";
     ?>
-<<<<<<< HEAD
     <script>
-=======
->>>>>>> dc5e8db6dfaccb8289071e15ba828d0d86f0e317
 
         const fetch_watch_location = async () => {
             try {
