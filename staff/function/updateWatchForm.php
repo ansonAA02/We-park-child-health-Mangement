@@ -24,7 +24,7 @@ $sql = "UPDATE watch
             modelNumber = '$Model_Number',
             serialNumber = '$Serial_Number',
            MacAddress = '$MacAddress',
-            status='active'
+            status='in activate'
         WHERE watchID = '$id'";
     mysqli_query($conn, $sql);
 }
