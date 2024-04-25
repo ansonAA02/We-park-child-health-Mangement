@@ -23,9 +23,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt->bind_param("s", $bookingId);
     $stmt->execute();
 
-    $sqlDeleteChildren = "DELETE watchchildren FROM `watchchildren`
-        JOIN `booking_children` ON `booking_children`.`childrenId` = `watchchildren`.`childrenId`
-        WHERE `booking_children`.`bookingId` = ?";
+    $sqlDeleteChildren = "DELETE `watchchildren` FROM `watchchildren`
+    LEFT JOIN `booking_children` ON `booking_children`.`watchId` = `watchchildren`.`watchId`
+    WHERE `booking_children`.`bookingId` = ?";
     $stmt = $conn->prepare($sqlDeleteChildren);
 
     // Check if the statement was prepared successfully

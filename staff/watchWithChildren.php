@@ -362,8 +362,8 @@
                     success: function (res) {
                         console.log(res);
                         $('input').val("");
-                        console.log(res+"  "+childrenWatchID);
-                       
+                        console.log(res + "  " + childrenWatchID);
+
                         $('#mwcHide').val(childrenWatchID);
                         $('#modifyChildren').val(res[0].childrenID);
                         $('#modifyWatch').val(res[0].watchID);
@@ -1114,11 +1114,17 @@
 
             console.log(data)
             data.forEach((watchData) => {
-                console.log(watchData)
                 let element = document.getElementById("L" + watchData.MacAddress);
-                console.log(element)
+
                 if (element !== null) {
                     element.textContent = watchData.locationName;
+                    let isNull = watchData.locationName == null;
+                    if (isNull) {
+                        element.parentElement.classList = "bg-danger"
+                    } else {
+                        element.parentElement.classList = ""
+
+                    }
                 }
             })
         };

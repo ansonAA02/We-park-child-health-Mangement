@@ -40,8 +40,10 @@ foreach ($urls as $url) {
 }
 print_r($data);
 echo "<br />";
+$updateQuery = "UPDATE `watchChildren` SET `locationName` = NULL";
+$conn->query($updateQuery);
 
-foreach ($data as $macAddress=>$d) {
+foreach ($data as $macAddress => $d) {
     $updteLocation = "UPDATE watchchildren
     LEFT JOIN watch ON watch.watchId = watchchildren.watchId
     SET watchchildren.locationName = '" . $d['location'] . "'
@@ -56,5 +58,6 @@ foreach ($data as $macAddress=>$d) {
 }
 //echo (($data));
 $conn->close();
+exit();
 
 ?>
