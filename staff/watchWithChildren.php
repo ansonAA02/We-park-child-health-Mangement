@@ -21,12 +21,7 @@
 </head>
 
 <body>
-    <script>
-        const updateChildrenLocation = async () => {
-            await fetch("function/update_location_by_rssi.php")
-        }
-        setInterval(updateChildrenLocation, 1000);
-    </script>
+
     <?php
     include "function/check_login.php";
     include "non-function/header.php";
@@ -353,17 +348,14 @@
 
             $("#formRecord").on('click', '.modify', function () {
                 //console.log($(this).attr('name'));          
-                childrenWatchID = $(this).val();
                 var childrenWatchID = $(this).val();
                 $.ajax({
                     url: "./function/getEditChildrenDetail.php?childrenId=" + childrenWatchID,
                     method: "GET",
                     dataType: "json",
                     success: function (res) {
-                        console.log(res);
-                        $('input').val("");
-                        console.log(res + "  " + childrenWatchID);
-
+                        console.log(res+"  "+childrenWatchID);
+                       
                         $('#mwcHide').val(childrenWatchID);
                         $('#modifyChildren').val(res[0].childrenID);
                         $('#modifyWatch').val(res[0].watchID);
@@ -471,7 +463,6 @@
                                         .locationName + "</b></td>" +
                                     "<td><button type='button' value='" + row
                                         .watchChildrenID +
-                                    "' class='modify btn btn-primary' data-bs-toggle='modal' data-bs-target='#modifyWatchChildren' style='background-color: #6efd88;background-color: rgb(13, 110, 253); color: #fff; border: none; padding: 10px 20px; border-radius: 5px;'>Modify</button></td>" +
                                     "' class='modify btn btn-primary' data-bs-toggle='modal' data-bs-target='#modifyWatchChildren' >Modify</button></td>" +
                                     "<td>" +
                                     "<form id='checkoutID" + row.watchChildrenID + "' action='function/handleCheckOutChildrenPerOne.php' method='post'>" +
@@ -574,8 +565,6 @@
                                         .locationName + "</b></td>"
 
                                     +
-                                    "<td><button type='button' value='" + row
-                                        .watchChildrenID +
                                     "<td><button type='button' value='" + row.watchChildrenID +
                                     "' class='modify btn btn-primary' data-bs-toggle='modal' data-bs-target='#modifyWatchChildren' style='background-color: #6efd88;background-color: rgb(13, 110, 253); color: #fff; border: none; padding: 10px 20px; border-radius: 5px;'>Modify</button></td>" +
                                     "<td>" +
@@ -604,8 +593,6 @@
 
             }
         });
-
-
         //control connect text
         window.onbeforeunload = function () {
             var status = document.getElementById('connectStatus').textContent;
@@ -793,7 +780,7 @@
                                                 echo "<td style='vertical-align: middle;'><b><input type=text class= heartBeatText 
                       data-watch-id='{$row['watchChildrenID']}' id=H" . $watchName['MacAddress'] . " max=" . $row['highestHeartBeat'] . " min=" . $row['lowestHeartBeat'] . " >bpm</b></td>";
 
-                                                echo "<td style='vertical-align: middle;'><b id='L" . $watchName['MacAddress'] . "'>" . $row['locationName'] . "</b></td>";
+                                                echo "<td style='vertical-align: middle;'><b>" . $row['locationName'] . "</b></td>";
                                                 echo "<td><button type='button' value='$row[watchChildrenID]' class='modify btn btn-primary' data-bs-toggle='modal' data-bs-target='#modifyWatchChildren'
                       >Modify</button></td>";
                                                 echo "<td>
@@ -1092,45 +1079,7 @@
     <?php
     include "non-function/library_js.php";
     ?>
-    <script>
 
-        const fetch_watch_location = async () => {
-            try {
-                const response = await fetch("./function/get_watchChildren.php");
-                if (response.ok) {
-                    const data = await response.json();
-                    changeLocation(data);
-                } else {
-                    // Handle the error if the response is not OK
-                    console.error("Error:", response.status);
-                }
-            } catch (error) {
-                // Handle any network or fetch-related errors
-                console.error("Error:", error);
-            }
-        };
-
-        const changeLocation = async (data) => {
-
-            console.log(data)
-            data.forEach((watchData) => {
-                let element = document.getElementById("L" + watchData.MacAddress);
-
-                if (element !== null) {
-                    element.textContent = watchData.locationName;
-                    let isNull = watchData.locationName == null;
-                    if (isNull) {
-                        element.parentElement.classList = "bg-danger"
-                    } else {
-                        element.parentElement.classList = ""
-
-                    }
-                }
-            })
-        };
-
-        setInterval(fetch_watch_location, 1000);
-    </script>
 
 </body>
 

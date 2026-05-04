@@ -507,7 +507,7 @@
 
               $('input#edit_participiants').val(res[0].number);
               $('input#edit_price').val(res[0].price);
-              console.log(res[0].bookingStatus)
+
               $('#select_status').val(res[0].bookingStatus).change();
 
               $('#select_payment_status').val(res[0].IsPaid).change();

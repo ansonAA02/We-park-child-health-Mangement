@@ -255,7 +255,6 @@
     .no-scroll {
       overflow: hidden;
     }
-    
   </style>
 
   <script>
@@ -340,7 +339,7 @@
           success: function(data) {
             var totalRecords = data.length;; // 
             var recordsPerPage = 10;
-            var totalPages =totalRecords / recordsPerPage;
+            var totalPages = Math.ceil(totalRecords / recordsPerPage);
 
             /* console.log(totalPages);
              console.log(77777777777777);*/
@@ -353,7 +352,7 @@
               var pagesHTML = '<ul class="pagination justify-content-center" id="pages">' +
                 '<li class="page-item page-link" id="last">«</li>';
 
-              for (var i = 0; i < totalPages; i++) {
+              for (var i = 0; i < 3; i++) {
                 if (i == totalPages) {
                   break;
                 }
@@ -710,9 +709,11 @@
 
                 <div class="col-auto">
                   <button id="scanBtn" class="btn btn-primary">Detect Devices</button>
-                  <button id="closeBtn" class="btn btn-secondary " style="display:none;">Stop detect</button>
+                  <button id="closeBtn" class="btn btn-secondary" style="display:none;">Close</button>
                 </div>
-              
+                <div class="col-auto">
+                  <button id="stopPythonScript" class="btn btn-danger">Stop Connect</button>
+                </div>
               </div>
 
               <h5 class="mt-4">Detected Devices</h5> <!-- 添加标题 -->
@@ -762,7 +763,7 @@
                       echo "<td style='vertical-align: middle;'>" . $row['serialNumber'] . "</td>";
                       echo "<td style='vertical-align: middle;'>" . $row['MacAddress'] . "</td>";
                       echo "<td style='vertical-align: middle;'><button class='viewDetail btn btn-info' value='" . $row['watchID'] . "'>Detail</button></td>";
-                      echo "<td style='vertical-align: middle;'><button class='deleteWatch btn btn-danger' data-id='" . $row['watchID'] . "' style='background-color: red;background-color: red; color: #fff; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;'>Delete</button></td>";
+                      echo "<td style='vertical-align: middle;'><button class='deleteWatch btn btn-danger' data-id='" . $row['watchID'] . "'>Delete</button></td>";
 
                       echo "</tr>";
                       $counter = $counter + 1;
@@ -789,7 +790,7 @@
               echo '<nav id="page" aria-label="...">
             <ul class="pagination justify-content-center" id="pages">
             <li class="page-item page-link" id="last">«</li>';
-              for ($i = 0; $i <  $totalPages ; $i++) {
+              for ($i = 0; $i < 3; $i++) {
                 if ($i == 0) {
                   echo '<li class="pageNum page-item page-link text-center active" style="width: 50px;" value="' . $i . '">' . $i + 1 . '</li>';
                 } else {
@@ -857,7 +858,7 @@
         </div>
         <div class="col-12 form-group">
           <label for="MacAddress">MacAddress</label>
-          <input type="text" class="form-control" name="MacAddress" id="MacAddress" placeholder="" value="<?php echo $row['MacAddress']; ?>" readonly>
+          <input type="text" class="form-control " name="MacAddress" id="MacAddress" placeholder="" value="<?php echo $row['MacAddress']; ?>" required>
           <div class="invalid-feedback">
             請輸入MAC位址
           </div>
@@ -865,7 +866,7 @@
 
         <input type="hidden" name="form" value="teacher_application" />
         <input type="hidden" name="watchId" value="<?php echo $row['watchID']; ?>" />
-        <button class="updateForm btn btn-primary col-12 mt-3" type="submit">Update</button>
+        <button class="updateForm btn btn-primary col-12 mt-3" type="submit">更新</button>
 
         </div>
       </form>
@@ -889,22 +890,22 @@
 
                   <div class="form-group mb-3">
                     <label>Watch Name</label>
-                    <input type="text" class="form-control" id="Watch_Name_i" name="Watch_Name" placeholder="Watch Name" readonly>
+                    <input type="text" class="form-control" id="Watch_Name_i" name="Watch_Name" placeholder="Watch Name" required>
                   </div>
 
                   <div class="form-group mb-3">
                     <label>Model Number</label>
-                    <input type="text" class="form-control" id="Model_Number" name="Model_Number" placeholder="ASK-B19" required>
+                    <input type="text" class="form-control" id="Model_Number" name="Model_Number" placeholder="sn11" required>
                   </div>
 
                   <div class="form-group mb-3">
                     <label>Serial Number</label>
-                    <input type="text" class="form-control" id="Serial_Number" name="Serial_Number" placeholder="SMBTQ249981321" required>
+                    <input type="text" class="form-control" id="Serial_Number" name="Serial_Number" placeholder="model11" required>
                   </div>
 
                   <div class="form-group mb-3">
                     <label>MacAddress</label>
-                    <input type="text" class="form-control" id="MacAddress_i" name="MacAddress" placeholder="56:78:...." min="2" max="100" readonly >
+                    <input type="text" class="form-control" id="MacAddress_i" name="MacAddress" placeholder="56:78:...." min="2" max="100" required>
                   </div>
 
 
@@ -920,7 +921,29 @@
         </div>
       </div>
       <script>
-       
+        document.getElementById('stopPythonScript').addEventListener('click', function() {
+          var xhr = new XMLHttpRequest();
+          xhr.open('GET', '../function/stopPythonScript.php', true); // Modify this URL to your actual PHP script path that will handle stopping Python script
+
+          xhr.onload = function() {
+            if (xhr.status === 200) {
+              // Handle a successful response from the server
+              console.log('Python script stopped successfully.');
+              alert('Connection has been successfully stopped.');
+            } else {
+              // Handle errors if the server response was not ok
+              console.error('Failed to stop the Python script: ' + xhr.status);
+            }
+          };
+
+          xhr.onerror = function() {
+            // Handle network errors
+            console.error('Network error trying to send request.');
+          };
+
+          xhr.send();
+        });
+
         document.getElementById('scanBtn').addEventListener('click', function() {
           var xhr = new XMLHttpRequest();
           xhr.open('GET', 'call_scan_devices.php', true);
@@ -945,7 +968,7 @@
 
                   var addButton = document.createElement('button');
                   addButton.className = 'btn btn-primary btn-sm';
-                  addButton.textContent = 'Add new Watch';
+                  addButton.textContent = 'Add';
                   addButton.onclick = function() {
                     var modal = new bootstrap.Modal(document.getElementById('verticalycentered'));
                     modal.show();
@@ -1003,37 +1026,13 @@
                     row.remove(); // 如果成功，移除行
                     alert('Watch deleted successfully.');
                   } else {
-                    alert('Child is assigned with watch, cannot delete');
+                    alert('An error occurred. Please try again.');
                   }
                 }
               });
             }
           });
         });
-
-        document.getElementById('stopPythonScript').addEventListener('click', function() {
-          var xhr = new XMLHttpRequest();
-          xhr.open('GET', 'function/stopPythonScript.php', true); // Modify this URL to your actual PHP script path that will handle stopping Python script
-
-          xhr.onload = function() {
-            if (xhr.status === 200) {
-              // Handle a successful response from the server
-              console.log('Python script stopped successfully.');
-              alert('Connection has been successfully stopped.');
-            } else {
-              // Handle errors if the server response was not ok
-              console.error('Failed to stop the Python script: ' + xhr.status);
-            }
-          };
-
-          xhr.onerror = function() {
-            // Handle network errors
-            console.error('Network error trying to send request.');
-          };
-
-          xhr.send();
-        });
-
       </script>
 
   <?php

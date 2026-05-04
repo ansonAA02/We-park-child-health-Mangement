@@ -1,11 +1,11 @@
 <?php
-// 强制结束所有名为 python.exe 的进程
-exec('taskkill /IM python.exe /F', $output, $returnVar);
+// Assuming you have the process ID stored somewhere when you start your Python script
+$pid = file_get_contents('scan_devices.py'); // Ensure you have the correct path and filename where PID is stored
 
-// 检查命令执行的返回值
-if ($returnVar === 0) {
-    echo "All Python processes have been terminated successfully.";
+if ($pid) {
+    exec("kill $pid"); // Use kill command to stop the Python process
+    echo 'Python script stopped successfully.';
 } else {
-    echo "Failed to terminate Python processes.";
+    echo 'No running Python script found.';
 }
 ?>

@@ -10,9 +10,9 @@ CORS(app)
 
 device_name = "HUAWEI Band HR-D5B"
 data = {}
-sensorName = "sensor1"
+sensorName = "sensor2"
 rssiData = {sensorName: {}}
-mac_addresses = ["C8:06:E2:3C:DD:5B"]
+mac_addresses = ["C8:06:E2:3C:DD:5B","C8:06:E2:3A:57:6D","C8:06:E2:3C:23:4C"]
 connected_address = []
 
 

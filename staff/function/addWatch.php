@@ -15,7 +15,7 @@ if(isset($_POST['addwatch'])){
     $newWatchID = 'W' . str_pad($maxIdNum, 3, '0', STR_PAD_LEFT);
 
     // 使用预处理语句插入新记录
-    $stmt = $conn->prepare("INSERT INTO watch (watchID, watchName, status, modelNumber, serialNumber, MacAddress) VALUES (?, ?, 'activate', ?, ?, ?)");
+    $stmt = $conn->prepare("INSERT INTO watch (watchID, watchName, status, modelNumber, serialNumber, MacAddress) VALUES (?, ?, 'inactive', ?, ?, ?)");
     $stmt->bind_param("sssss", $newWatchID, $Watch_Name, $Model_Number, $Serial_Number, $MacAddress);
     
     if($stmt->execute()){
